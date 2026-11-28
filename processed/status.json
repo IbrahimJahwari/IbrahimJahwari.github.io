@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-11-28T20:47:11Z",
- "latest_run_utc": "2026-11-28T20:46:00Z",
- "latest_observation_utc": "2026-11-28T20:41:00.000Z",
- "runs_today": 86,
+ "generated_utc": "2026-11-28T21:00:26Z",
+ "latest_run_utc": "2026-11-28T21:00:00Z",
+ "latest_observation_utc": "2026-11-28T20:56:00.000Z",
+ "runs_today": 87,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.115,
+ "median_crowding": 0.104,
  "lines_not_good_service": [
   "central",
   "circle",
@@ -15,12 +15,13 @@
   "jubilee",
   "liberty",
   "metropolitan",
+  "mildmay",
   "northern",
   "piccadilly",
   "victoria",
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 4,
+ "stations_with_lift_out": 5,
  "failed_source_calls_today": 0
 }
