@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-11-29T07:16:23Z",
- "latest_run_utc": "2026-11-29T07:16:00Z",
- "latest_observation_utc": "2026-11-29T07:11:00.000Z",
- "runs_today": 31,
+ "generated_utc": "2026-11-29T07:31:45Z",
+ "latest_run_utc": "2026-11-29T07:31:00Z",
+ "latest_observation_utc": "2026-11-29T07:26:00.000Z",
+ "runs_today": 32,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.029,
+ "median_crowding": 0.04,
  "lines_not_good_service": [
   "circle",
   "district",
@@ -18,6 +18,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 7,
+ "stations_with_lift_out": 6,
  "failed_source_calls_today": 0
 }
