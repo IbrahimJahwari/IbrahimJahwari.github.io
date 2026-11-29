@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-11-29T15:46:35Z",
- "latest_run_utc": "2026-11-29T15:46:00Z",
- "latest_observation_utc": "2026-11-29T15:41:00.000Z",
- "runs_today": 66,
+ "generated_utc": "2026-11-29T16:01:56Z",
+ "latest_run_utc": "2026-11-29T16:01:00Z",
+ "latest_observation_utc": "2026-11-29T15:56:00.000Z",
+ "runs_today": 67,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.148,
+ "median_crowding": 0.143,
  "lines_not_good_service": [
   "circle",
   "district",
