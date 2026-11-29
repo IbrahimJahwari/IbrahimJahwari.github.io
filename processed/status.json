@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-11-29T09:46:22Z",
- "latest_run_utc": "2026-11-29T09:46:00Z",
- "latest_observation_utc": "2026-11-29T09:41:00.000Z",
- "runs_today": 41,
+ "generated_utc": "2026-11-29T10:01:49Z",
+ "latest_run_utc": "2026-11-29T10:01:00Z",
+ "latest_observation_utc": "2026-11-29T09:56:00.000Z",
+ "runs_today": 42,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.081,
+ "median_crowding": 0.086,
  "lines_not_good_service": [
   "circle",
   "district",
@@ -14,7 +14,6 @@
   "jubilee",
   "liberty",
   "metropolitan",
-  "mildmay",
   "northern",
   "waterloo-city",
   "windrush"
