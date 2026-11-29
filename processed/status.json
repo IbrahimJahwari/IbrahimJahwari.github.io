@@ -1,13 +1,12 @@
 {
- "generated_utc": "2026-11-29T04:02:26Z",
- "latest_run_utc": "2026-11-29T04:01:00Z",
- "latest_observation_utc": "2026-11-29T03:56:00.000Z",
- "runs_today": 18,
+ "generated_utc": "2026-11-29T04:16:26Z",
+ "latest_run_utc": "2026-11-29T04:16:00Z",
+ "latest_observation_utc": "2026-11-29T04:11:00.000Z",
+ "runs_today": 19,
  "stations_total": 272,
- "stations_with_data": 162,
- "median_crowding": 0.007,
+ "stations_with_data": 159,
+ "median_crowding": 0.005,
  "lines_not_good_service": [
-  "bakerloo",
   "circle",
   "district",
   "dlr",
@@ -20,6 +19,7 @@
   "northern",
   "suffragette",
   "tram",
+  "waterloo-city",
   "weaver",
   "windrush"
  ],
