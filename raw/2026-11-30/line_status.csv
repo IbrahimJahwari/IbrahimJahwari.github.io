@@ -736,3 +736,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-11-30T08:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-11-30T08:16:00Z,weaver,overground,0,10,Good Service,
 2026-11-30T08:16:00Z,windrush,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,bakerloo,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays between North Acton and Ealing Broadway/West Ruislip and between Leytonstone and Epping/Hainault via Newbury Park due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-11-30T08:31:00Z,circle,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,district,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,dlr,dlr,0,10,Good Service,
+2026-11-30T08:31:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-11-30T08:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,jubilee,tube,0,9,Minor Delays,Jubilee Line: Minor delays westbound/northbound only due to an earlier person ill on a train at London Bridge GOOD SERVICE on the rest of the line.
+2026-11-30T08:31:00Z,liberty,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,lioness,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,metropolitan,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,mildmay,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays due to a points failure at Kennington and train cancellations.
+2026-11-30T08:31:00Z,piccadilly,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,suffragette,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,tram,tram,0,10,Good Service,
+2026-11-30T08:31:00Z,victoria,tube,0,9,Minor Delays,Victoria Line: No service between Blackhorse Road and Walthamstow Central while we respond to a fire alert at Walthamstow Central and MINOR DELAYS on the rest of the line due to an earlier faulty train at Warren Street. London Buses are accepting valid tickets via any reasonable route.
+2026-11-30T08:31:00Z,victoria,tube,1,3,Part Suspended,Victoria Line: No service between Blackhorse Road and Walthamstow Central while we respond to a fire alert at Walthamstow Central and MINOR DELAYS on the rest of the line due to an earlier faulty train at Warren Street. London Buses are accepting valid tickets via any reasonable route.
+2026-11-30T08:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-11-30T08:31:00Z,weaver,overground,0,10,Good Service,
+2026-11-30T08:31:00Z,windrush,overground,0,10,Good Service,
