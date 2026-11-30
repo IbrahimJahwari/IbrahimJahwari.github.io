@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-11-30T05:31:41Z",
- "latest_run_utc": "2026-11-30T05:31:00Z",
- "latest_observation_utc": "2026-11-30T05:26:00.000Z",
- "runs_today": 24,
+ "generated_utc": "2026-11-30T05:46:24Z",
+ "latest_run_utc": "2026-11-30T05:46:00Z",
+ "latest_observation_utc": "2026-11-30T05:41:00.000Z",
+ "runs_today": 25,
  "stations_total": 272,
  "stations_with_data": 171,
- "median_crowding": 0.007,
+ "median_crowding": 0.016,
  "lines_not_good_service": [
   "circle",
-  "hammersmith-city",
+  "northern",
   "waterloo-city"
  ],
  "stations_with_lift_out": 6,
