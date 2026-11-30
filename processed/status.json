@@ -1,18 +1,19 @@
 {
- "generated_utc": "2026-11-30T18:16:34Z",
- "latest_run_utc": "2026-11-30T18:16:00Z",
- "latest_observation_utc": "2026-11-30T18:11:00.000Z",
- "runs_today": 76,
+ "generated_utc": "2026-11-30T18:31:54Z",
+ "latest_run_utc": "2026-11-30T18:31:00Z",
+ "latest_observation_utc": "2026-11-30T18:26:00.000Z",
+ "runs_today": 77,
  "stations_total": 272,
- "stations_with_data": 244,
- "median_crowding": 0.189,
+ "stations_with_data": 219,
+ "median_crowding": 0.237,
  "lines_not_good_service": [
   "central",
   "district",
   "jubilee",
+  "metropolitan",
   "northern",
   "tram"
  ],
- "stations_with_lift_out": 11,
+ "stations_with_lift_out": 12,
  "failed_source_calls_today": 0
 }
