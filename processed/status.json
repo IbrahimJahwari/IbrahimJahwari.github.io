@@ -1,14 +1,13 @@
 {
- "generated_utc": "2026-11-30T19:46:38Z",
- "latest_run_utc": "2026-11-30T19:46:00Z",
- "latest_observation_utc": "2026-11-30T19:41:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-11-30T20:02:10Z",
+ "latest_run_utc": "2026-11-30T20:02:00Z",
+ "latest_observation_utc": "2026-11-30T19:56:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
- "stations_with_data": 239,
- "median_crowding": 0.102,
+ "stations_with_data": 173,
+ "median_crowding": 0.135,
  "lines_not_good_service": [
   "central",
-  "district",
   "jubilee",
   "mildmay",
   "northern"
