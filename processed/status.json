@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-01T00:46:45Z",
- "latest_run_utc": "2026-12-01T00:46:00Z",
- "latest_observation_utc": "2026-12-01T00:41:00.000Z",
- "runs_today": 4,
+ "generated_utc": "2026-12-01T01:02:10Z",
+ "latest_run_utc": "2026-12-01T01:01:00Z",
+ "latest_observation_utc": "2026-12-01T00:56:00.000Z",
+ "runs_today": 5,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.02,
+ "median_crowding": 0.013,
  "lines_not_good_service": [
   "central",
   "jubilee",
@@ -13,6 +13,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 15,
+ "stations_with_lift_out": 14,
  "failed_source_calls_today": 0
 }
