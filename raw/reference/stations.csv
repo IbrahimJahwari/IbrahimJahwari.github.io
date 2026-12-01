@@ -3,7 +3,7 @@ naptan,name,hub_code,lat,lon,lines,lifts,has_typical
 940GZZLUACT,Acton Town,,51.503057,-0.280462,district;piccadilly,2,True
 940GZZLUACY,Archway,,51.565478,-0.134819,northern,0,True
 940GZZLUADE,Aldgate East,,51.515037,-0.072384,district;hammersmith-city,0,True
-940GZZLUAGL,Angel,,51.53184,-0.10635,northern,0,True
+940GZZLUAGL,Angel,,51.532624,-0.105898,northern,0,True
 940GZZLUALD,Aldgate,,51.514246,-0.075689,circle;metropolitan,0,True
 940GZZLUALP,Alperton,,51.540627,-0.29961,piccadilly,0,True
 940GZZLUAMS,Amersham,HUBAMR,51.674126,-0.607714,metropolitan,0,True
@@ -22,7 +22,7 @@ naptan,name,hub_code,lat,lon,lines,lifts,has_typical
 940GZZLUBLR,Blackhorse Road,HUBBHO,51.586919,-0.04115,victoria,0,True
 940GZZLUBMY,Bermondsey,,51.49775,-0.063993,jubilee,1,True
 940GZZLUBND,Bond Street,HUBBDS,51.514304,-0.149723,central;jubilee,1,True
-940GZZLUBNK,Bank,HUBBAN,51.513132,-0.090047,central;northern;waterloo-city,5,True
+940GZZLUBNK,Bank,HUBBAN,51.51225,-0.087792,central;northern;waterloo-city,5,True
 940GZZLUBOR,Borough,,51.501199,-0.09337,northern,2,True
 940GZZLUBOS,Boston Manor,,51.495635,-0.324939,piccadilly,0,True
 940GZZLUBSC,Barons Court,,51.490311,-0.213427,district;piccadilly,0,True
@@ -76,7 +76,7 @@ naptan,name,hub_code,lat,lon,lines,lifts,has_typical
 940GZZLUERB,Edgware Road (Bakerloo),,51.520299,-0.17015,bakerloo,2,True
 940GZZLUERC,Edgware Road (Circle Line),,51.519858,-0.167832,circle;district;hammersmith-city,0,True
 940GZZLUESQ,Euston Square,,51.525604,-0.135829,circle;hammersmith-city;metropolitan,,True
-940GZZLUEUS,Euston,HUBEUS,51.527999,-0.133785,northern;victoria,0,True
+940GZZLUEUS,Euston,HUBEUS,51.528089,-0.132066,northern;victoria,0,True
 940GZZLUFBY,Fulham Broadway,,51.480081,-0.195422,district,2,True
 940GZZLUFCN,Farringdon,HUBZFD,51.520252,-0.104913,circle;hammersmith-city;metropolitan,4,True
 940GZZLUFLP,Fairlop,,51.595618,0.091004,central,0,True
@@ -119,7 +119,7 @@ naptan,name,hub_code,lat,lon,lines,lifts,has_typical
 940GZZLUHWE,Hounslow East,,51.473213,-0.356474,piccadilly,2,True
 940GZZLUHWT,Hounslow West,,51.473469,-0.386544,piccadilly,0,True
 940GZZLUHWY,Holloway Road,,51.552697,-0.113244,piccadilly,2,True
-940GZZLUICK,Ickenham,,51.56177,-0.442225,metropolitan;piccadilly,0,True
+940GZZLUICK,Ickenham,,51.561992,-0.442001,metropolitan;piccadilly,0,True
 940GZZLUKBN,Kilburn,,51.547183,-0.204248,jubilee,1,True
 940GZZLUKBY,Kingsbury,,51.584845,-0.27879,jubilee,2,True
 940GZZLUKEN,Kenton,HUBKNT,51.581756,-0.31691,bakerloo,0,True
