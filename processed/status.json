@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-01T15:01:57Z",
- "latest_run_utc": "2026-12-01T15:01:00Z",
- "latest_observation_utc": "2026-12-01T14:56:00.000Z",
- "runs_today": 62,
+ "generated_utc": "2026-12-01T15:16:29Z",
+ "latest_run_utc": "2026-12-01T15:16:00Z",
+ "latest_observation_utc": "2026-12-01T15:11:00.000Z",
+ "runs_today": 63,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.131,
+ "median_crowding": 0.138,
  "lines_not_good_service": [
   "lioness",
   "northern",
   "piccadilly"
  ],
- "stations_with_lift_out": 18,
+ "stations_with_lift_out": 19,
  "failed_source_calls_today": 0
 }
