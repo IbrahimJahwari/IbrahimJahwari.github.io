@@ -1509,3 +1509,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-01T18:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-01T18:16:00Z,weaver,overground,0,10,Good Service,
 2026-12-01T18:16:00Z,windrush,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,bakerloo,tube,0,9,Minor Delays,Bakerloo Line: Minor delays due to train cancellations.
+2026-12-01T18:31:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays between North Acton and Ealing Broadway/West Ruislip and between Leytonstone and Epping/Hainault via Newbury Park due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-01T18:31:00Z,circle,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,district,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,dlr,dlr,0,10,Good Service,
+2026-12-01T18:31:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-01T18:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,jubilee,tube,0,9,Minor Delays,Jubilee Line: Minor delays due to train cancellations.
+2026-12-01T18:31:00Z,liberty,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,lioness,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,mildmay,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,northern,tube,0,9,Minor Delays,Northern Line: Severe delays between Camden Town and Battersea Power Station via Charing Cross southbound only due to a points failure at Kennington. MINOR DELAYS between Kennington and Morden while we remove an obstruction from the track at Morden. GOOD SERVICE on the rest of the line.
+2026-12-01T18:31:00Z,northern,tube,1,6,Severe Delays,Northern Line: Severe delays between Camden Town and Battersea Power Station via Charing Cross southbound only due to a points failure at Kennington. MINOR DELAYS between Kennington and Morden while we remove an obstruction from the track at Morden. GOOD SERVICE on the rest of the line.
+2026-12-01T18:31:00Z,piccadilly,tube,0,6,Severe Delays,"Piccadilly Line: No service between Cockfosters and King's Cross St. Pancras westbound only and SEVERE DELAYS on the rest of the line while we fix a faulty train at Finsbury Park. Tickets will be accepted on London Buses, Weaver line and Great Northern services. NO SERVICE between Rayners Lane and Uxbridge all day to prevent damage to train wheels caused by expected significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line."
+2026-12-01T18:31:00Z,piccadilly,tube,1,3,Part Suspended,"Piccadilly Line: No service between Cockfosters and King's Cross St. Pancras westbound only and SEVERE DELAYS on the rest of the line while we fix a faulty train at Finsbury Park. Tickets will be accepted on London Buses, Weaver line and Great Northern services. NO SERVICE between Rayners Lane and Uxbridge all day to prevent damage to train wheels caused by expected significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line."
+2026-12-01T18:31:00Z,suffragette,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,tram,tram,0,10,Good Service,
+2026-12-01T18:31:00Z,victoria,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-01T18:31:00Z,weaver,overground,0,10,Good Service,
+2026-12-01T18:31:00Z,windrush,overground,0,10,Good Service,
