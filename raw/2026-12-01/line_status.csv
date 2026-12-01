@@ -1872,3 +1872,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-01T22:31:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-01T22:31:00Z,weaver,overground,0,10,Good Service,
 2026-12-01T22:31:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: Monday 30 November, Tuesday 1, Wednesday 2 and Thursday 3 December, after 2215 each evening, no service between Sydenham and West Croydon. West Croydon trains will divert to and depart from Crystal Palace. Use local buses via any reasonable route or Southern Railway trains between Sydenham and Norwood Junction. Tickets will also be accepted on Southern Railway trains between Crystal Palace and East Croydon (via Norwood Junction), and on two Southern Railway rail replacement buses departing Norwood Junction at 2318 and 0013 for West Croydon via Selhurst (and onward to Sutton). Last through trains: Highbury & Islington to West Croydon 2147; West Croydon to Highbury & Islington 2246"
+2026-12-01T22:46:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays while we fix a signal failure at Piccadilly Circus. Tickets are being accepted on London Buses, Lioness line and Thameslink."
+2026-12-01T22:46:00Z,central,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,circle,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,district,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,dlr,dlr,0,10,Good Service,
+2026-12-01T22:46:00Z,elizabeth,elizabeth-line,0,9,Minor Delays,Minor delays between Maidenhead and Reading while we fix a points failure at Twyford. GOOD SERVICE on the rest of the line.
+2026-12-01T22:46:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,jubilee,tube,0,9,Minor Delays,Jubilee Line: Minor delays due to train cancellations.
+2026-12-01T22:46:00Z,liberty,overground,0,10,Good Service,
+2026-12-01T22:46:00Z,lioness,overground,0,10,Good Service,
+2026-12-01T22:46:00Z,metropolitan,tube,0,6,Severe Delays,"Metropolitan Line: Severe delays between Harrow-on-the-Hill and Amersham/Chesham/ Watford while we fix a signal failure and a tree on the track earlier at Chorleywood. Tickets will be accepted on London Buses, Lioness line, London Northwestern and Chiltern Railways services. GOOD SERVICE on the rest of the line."
+2026-12-01T22:46:00Z,mildmay,overground,0,10,Good Service,
+2026-12-01T22:46:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays due to a points failure at Kennington and an earlier obstruction on the track at Morden.
+2026-12-01T22:46:00Z,piccadilly,tube,0,6,Severe Delays,"Piccadilly Line: No service between Rayners Lane and Uxbridge all day to prevent damage to train wheels caused by expected significant leaf fall. Please use the Metropolitan line to complete your journey. SEVERE DELAYS between Acton Town and Rayners Lane / Heathrow Terminals and MINOR DELAYS on the rest of the line due to an earlier faulty train at Finsbury Park. Tickets will be accepted on London Buses, Elizabeth line, South Western Railway, Weaver line and Great Northern services."
+2026-12-01T22:46:00Z,piccadilly,tube,1,9,Minor Delays,"Piccadilly Line: No service between Rayners Lane and Uxbridge all day to prevent damage to train wheels caused by expected significant leaf fall. Please use the Metropolitan line to complete your journey. SEVERE DELAYS between Acton Town and Rayners Lane / Heathrow Terminals and MINOR DELAYS on the rest of the line due to an earlier faulty train at Finsbury Park. Tickets will be accepted on London Buses, Elizabeth line, South Western Railway, Weaver line and Great Northern services."
+2026-12-01T22:46:00Z,piccadilly,tube,2,3,Part Suspended,"Piccadilly Line: No service between Rayners Lane and Uxbridge all day to prevent damage to train wheels caused by expected significant leaf fall. Please use the Metropolitan line to complete your journey. SEVERE DELAYS between Acton Town and Rayners Lane / Heathrow Terminals and MINOR DELAYS on the rest of the line due to an earlier faulty train at Finsbury Park. Tickets will be accepted on London Buses, Elizabeth line, South Western Railway, Weaver line and Great Northern services."
+2026-12-01T22:46:00Z,suffragette,overground,0,10,Good Service,
+2026-12-01T22:46:00Z,tram,tram,0,10,Good Service,
+2026-12-01T22:46:00Z,victoria,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-01T22:46:00Z,weaver,overground,0,10,Good Service,
+2026-12-01T22:46:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: Monday 30 November, Tuesday 1, Wednesday 2 and Thursday 3 December, after 2215 each evening, no service between Sydenham and West Croydon. West Croydon trains will divert to and depart from Crystal Palace. Use local buses via any reasonable route or Southern Railway trains between Sydenham and Norwood Junction. Tickets will also be accepted on Southern Railway trains between Crystal Palace and East Croydon (via Norwood Junction), and on two Southern Railway rail replacement buses departing Norwood Junction at 2318 and 0013 for West Croydon via Selhurst (and onward to Sutton). Last through trains: Highbury & Islington to West Croydon 2147; West Croydon to Highbury & Islington 2246"
