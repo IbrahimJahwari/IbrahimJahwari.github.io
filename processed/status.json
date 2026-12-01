@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-01T08:02:20Z",
- "latest_run_utc": "2026-12-01T08:02:00Z",
- "latest_observation_utc": "2026-12-01T07:56:00.000Z",
- "runs_today": 33,
+ "generated_utc": "2026-12-01T08:16:41Z",
+ "latest_run_utc": "2026-12-01T08:16:00Z",
+ "latest_observation_utc": "2026-12-01T08:11:00.000Z",
+ "runs_today": 34,
  "stations_total": 272,
- "stations_with_data": 247,
- "median_crowding": 0.165,
+ "stations_with_data": 243,
+ "median_crowding": 0.24,
  "lines_not_good_service": [
-  "district",
+  "central",
   "dlr",
   "northern",
   "piccadilly"
