@@ -1,15 +1,17 @@
 {
- "generated_utc": "2026-12-02T13:02:17Z",
- "latest_run_utc": "2026-12-02T13:02:00Z",
- "latest_observation_utc": "2026-12-02T12:56:00.000Z",
- "runs_today": 54,
+ "generated_utc": "2026-12-02T13:16:44Z",
+ "latest_run_utc": "2026-12-02T13:16:00Z",
+ "latest_observation_utc": "2026-12-02T13:11:00.000Z",
+ "runs_today": 55,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.136,
+ "median_crowding": 0.131,
  "lines_not_good_service": [
   "central",
   "circle",
   "district",
+  "hammersmith-city",
+  "metropolitan",
   "mildmay",
   "northern",
   "piccadilly"
