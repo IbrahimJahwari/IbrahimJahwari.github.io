@@ -465,3 +465,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-03T05:31:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
 2026-12-03T05:31:00Z,weaver,overground,0,10,Good Service,
 2026-12-03T05:31:00Z,windrush,overground,0,10,Good Service,
+2026-12-03T05:46:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,central,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,circle,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,district,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,dlr,dlr,0,10,Good Service,
+2026-12-03T05:46:00Z,elizabeth,elizabeth-line,0,6,Severe Delays,No service between Whitechapel and Stratford while we fix a track fault at Stratford. SEVERE DELAYS between Stratford and Shenfield. GOOD SERVICE on the rest of the line. Tickets are being accepted on London Underground.
+2026-12-03T05:46:00Z,elizabeth,elizabeth-line,1,3,Part Suspended,No service between Whitechapel and Stratford while we fix a track fault at Stratford. SEVERE DELAYS between Stratford and Shenfield. GOOD SERVICE on the rest of the line. Tickets are being accepted on London Underground.
+2026-12-03T05:46:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,jubilee,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,liberty,overground,0,10,Good Service,
+2026-12-03T05:46:00Z,lioness,overground,0,10,Good Service,
+2026-12-03T05:46:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,mildmay,overground,0,10,Good Service,
+2026-12-03T05:46:00Z,northern,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,suffragette,overground,0,2,Suspended,Suffragette Line: No service on the entire line due to a late finish of engineering work. London Underground are accepting tickets via any reasonable route.
+2026-12-03T05:46:00Z,tram,tram,0,10,Good Service,
+2026-12-03T05:46:00Z,victoria,tube,0,10,Good Service,
+2026-12-03T05:46:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
+2026-12-03T05:46:00Z,weaver,overground,0,10,Good Service,
+2026-12-03T05:46:00Z,windrush,overground,0,10,Good Service,
