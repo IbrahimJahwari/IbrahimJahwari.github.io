@@ -1,15 +1,13 @@
 {
- "generated_utc": "2026-12-03T10:31:47Z",
- "latest_run_utc": "2026-12-03T10:31:00Z",
- "latest_observation_utc": "2026-12-03T10:26:00.000Z",
- "runs_today": 43,
+ "generated_utc": "2026-12-03T10:46:33Z",
+ "latest_run_utc": "2026-12-03T10:46:00Z",
+ "latest_observation_utc": "2026-12-03T10:41:00.000Z",
+ "runs_today": 44,
  "stations_total": 272,
- "stations_with_data": 198,
- "median_crowding": 0.143,
+ "stations_with_data": 173,
+ "median_crowding": 0.159,
  "lines_not_good_service": [
   "central",
-  "elizabeth",
-  "jubilee",
   "northern",
   "piccadilly"
  ],
