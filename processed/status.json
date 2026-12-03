@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-03T13:02:05Z",
- "latest_run_utc": "2026-12-03T13:01:00Z",
- "latest_observation_utc": "2026-12-03T12:56:00.000Z",
- "runs_today": 54,
+ "generated_utc": "2026-12-03T13:17:08Z",
+ "latest_run_utc": "2026-12-03T13:17:00Z",
+ "latest_observation_utc": "2026-12-03T13:11:00.000Z",
+ "runs_today": 55,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.14,
+ "median_crowding": 0.143,
  "lines_not_good_service": [
   "metropolitan",
   "northern",
   "piccadilly"
  ],
- "stations_with_lift_out": 18,
+ "stations_with_lift_out": 17,
  "failed_source_calls_today": 0
 }
