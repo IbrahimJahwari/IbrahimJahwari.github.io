@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-03T22:02:04Z",
- "latest_run_utc": "2026-12-03T22:01:00Z",
- "latest_observation_utc": "2026-12-03T21:56:00.000Z",
- "runs_today": 90,
+ "generated_utc": "2026-12-03T22:16:40Z",
+ "latest_run_utc": "2026-12-03T22:16:00Z",
+ "latest_observation_utc": "2026-12-03T22:11:00.000Z",
+ "runs_today": 91,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.103,
+ "median_crowding": 0.099,
  "lines_not_good_service": [
   "bakerloo",
   "central",
@@ -13,7 +13,8 @@
   "jubilee",
   "metropolitan",
   "mildmay",
-  "northern"
+  "northern",
+  "windrush"
  ],
  "stations_with_lift_out": 16,
  "failed_source_calls_today": 0
