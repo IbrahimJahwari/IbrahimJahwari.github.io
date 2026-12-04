@@ -565,3 +565,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-04T06:46:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-04T06:46:00Z,weaver,overground,0,10,Good Service,
 2026-12-04T06:46:00Z,windrush,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays between North Acton and West Ruislip due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-04T07:01:00Z,circle,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between Ealing Broadway and Acton Town eastbound only due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-04T07:01:00Z,dlr,dlr,0,10,Good Service,
+2026-12-04T07:01:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-04T07:01:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,jubilee,tube,0,6,Severe Delays,"Jubilee Line: Severe delays following a late finish of engineering work. Tickets are being accepted on London Buses, Mildmay line, Elizabeth line DLR C2C, Thameslink and Southeastern."
+2026-12-04T07:01:00Z,liberty,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,lioness,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,metropolitan,tube,0,9,Minor Delays,Metropolitan Line: Minor delays between Harrow-on-the-Hill and Uxbridge northbound only due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-04T07:01:00Z,mildmay,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,northern,tube,0,6,Severe Delays,Northern Line: Severe delays between Morden and Tooting Broadway and MINOR DELAYS between Tooting Broadway and Kennington while we fix a points failure at Morden. Tickets are being accepted by London Buses via any reasonable route. GOOD SERVICE on the rest of the line.
+2026-12-04T07:01:00Z,northern,tube,1,9,Minor Delays,Northern Line: Severe delays between Morden and Tooting Broadway and MINOR DELAYS between Tooting Broadway and Kennington while we fix a points failure at Morden. Tickets are being accepted by London Buses via any reasonable route. GOOD SERVICE on the rest of the line.
+2026-12-04T07:01:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,suffragette,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,tram,tram,0,10,Good Service,
+2026-12-04T07:01:00Z,victoria,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-04T07:01:00Z,weaver,overground,0,10,Good Service,
+2026-12-04T07:01:00Z,windrush,overground,0,10,Good Service,
