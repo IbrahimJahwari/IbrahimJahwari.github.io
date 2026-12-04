@@ -1788,3 +1788,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-04T21:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-04T21:16:00Z,weaver,overground,0,10,Good Service,
 2026-12-04T21:16:00Z,windrush,overground,0,10,Good Service,
+2026-12-04T21:31:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,central,tube,0,6,Severe Delays,"Central Line: No service between Northolt and West Ruislip and SEVERE DELAYS between Northolt and North Acton while the emergency services deal with a casualty on the track. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses, Elizabeth line, Great Western Railway and Chiltern Railways."
+2026-12-04T21:31:00Z,central,tube,1,9,Minor Delays,"Central Line: No service between Northolt and West Ruislip and SEVERE DELAYS between Northolt and North Acton while the emergency services deal with a casualty on the track. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses, Elizabeth line, Great Western Railway and Chiltern Railways."
+2026-12-04T21:31:00Z,central,tube,2,3,Part Suspended,"Central Line: No service between Northolt and West Ruislip and SEVERE DELAYS between Northolt and North Acton while the emergency services deal with a casualty on the track. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses, Elizabeth line, Great Western Railway and Chiltern Railways."
+2026-12-04T21:31:00Z,circle,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,district,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,dlr,dlr,0,10,Good Service,
+2026-12-04T21:31:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-04T21:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,jubilee,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,liberty,overground,0,10,Good Service,
+2026-12-04T21:31:00Z,lioness,overground,0,10,Good Service,
+2026-12-04T21:31:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,mildmay,overground,0,9,Minor Delays,Mildmay Line: Minor delays while we fix a signal failure at Shepherd's Bush.
+2026-12-04T21:31:00Z,northern,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line.
+2026-12-04T21:31:00Z,suffragette,overground,0,10,Good Service,
+2026-12-04T21:31:00Z,tram,tram,0,10,Good Service,
+2026-12-04T21:31:00Z,victoria,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-04T21:31:00Z,weaver,overground,0,10,Good Service,
+2026-12-04T21:31:00Z,windrush,overground,0,10,Good Service,
