@@ -1,18 +1,19 @@
 {
- "generated_utc": "2026-12-04T08:31:54Z",
- "latest_run_utc": "2026-12-04T08:31:00Z",
- "latest_observation_utc": "2026-12-04T08:26:00.000Z",
- "runs_today": 36,
+ "generated_utc": "2026-12-04T08:46:37Z",
+ "latest_run_utc": "2026-12-04T08:46:00Z",
+ "latest_observation_utc": "2026-12-04T08:41:00.000Z",
+ "runs_today": 37,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.244,
+ "median_crowding": 0.25,
  "lines_not_good_service": [
   "central",
   "district",
   "hammersmith-city",
   "jubilee",
   "metropolitan",
-  "northern"
+  "northern",
+  "piccadilly"
  ],
  "stations_with_lift_out": 17,
  "failed_source_calls_today": 0
