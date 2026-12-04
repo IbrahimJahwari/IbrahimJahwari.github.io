@@ -1,14 +1,13 @@
 {
- "generated_utc": "2026-12-04T19:46:35Z",
- "latest_run_utc": "2026-12-04T19:46:00Z",
- "latest_observation_utc": "2026-12-04T19:41:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-12-04T20:02:18Z",
+ "latest_run_utc": "2026-12-04T20:01:00Z",
+ "latest_observation_utc": "2026-12-04T19:56:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.17,
+ "median_crowding": 0.151,
  "lines_not_good_service": [
   "central",
-  "circle",
   "jubilee",
   "mildmay",
   "windrush"
