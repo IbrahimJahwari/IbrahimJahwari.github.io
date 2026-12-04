@@ -1,15 +1,14 @@
 {
- "generated_utc": "2026-12-04T18:46:38Z",
- "latest_run_utc": "2026-12-04T18:46:00Z",
- "latest_observation_utc": "2026-12-04T18:41:00.000Z",
- "runs_today": 78,
+ "generated_utc": "2026-12-04T19:02:03Z",
+ "latest_run_utc": "2026-12-04T19:01:00Z",
+ "latest_observation_utc": "2026-12-04T18:56:00.000Z",
+ "runs_today": 79,
  "stations_total": 272,
- "stations_with_data": 233,
- "median_crowding": 0.16,
+ "stations_with_data": 239,
+ "median_crowding": 0.097,
  "lines_not_good_service": [
   "central",
   "circle",
-  "hammersmith-city",
   "jubilee",
   "mildmay",
   "windrush"
