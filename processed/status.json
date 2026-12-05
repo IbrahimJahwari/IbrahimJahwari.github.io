@@ -1,12 +1,13 @@
 {
- "generated_utc": "2026-12-05T08:16:30Z",
- "latest_run_utc": "2026-12-05T08:16:00Z",
- "latest_observation_utc": "2026-12-05T08:11:00.000Z",
- "runs_today": 35,
+ "generated_utc": "2026-12-05T08:31:45Z",
+ "latest_run_utc": "2026-12-05T08:31:00Z",
+ "latest_observation_utc": "2026-12-05T08:26:00.000Z",
+ "runs_today": 36,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.06,
+ "median_crowding": 0.069,
  "lines_not_good_service": [
+  "district",
   "metropolitan",
   "northern",
   "piccadilly",
