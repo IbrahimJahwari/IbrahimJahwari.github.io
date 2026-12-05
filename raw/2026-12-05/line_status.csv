@@ -1158,3 +1158,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-05T13:01:00Z,weaver,overground,0,10,Good Service,
 2026-12-05T13:01:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: From 0100 Saturday 5 and all day Sunday 6 December, including Friday and Saturday Night Overground, no service between Highbury & Islington and Battersea Park / Clapham Junction / New Cross / New Cross Gate. Use MILDMAY LINE services between Highbury & Islington, Canonbury and Dalston Kingsland. Replacement bus services operate."
 2026-12-05T13:01:00Z,windrush,overground,1,7,Reduced Service,"WINDRUSH LINE: Saturday 5 and Sunday 6 December, a reduced service operates between New Cross Gate and Crystal Palace / West Croydon."
+2026-12-05T13:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,central,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,circle,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,district,tube,0,6,Severe Delays,"District Line: Severe delays between Barking and Tower Hill westbound only due to an earlier trespasser on the track in the Barking area. Tickets are being accepted on London Buses, DLR and C2C services. GOOD SERVICE on the rest of the line."
+2026-12-05T13:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-05T13:16:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-05T13:16:00Z,hammersmith-city,tube,0,9,Minor Delays,Hammersmith and City Line: Minor delays due to earlier trespasser on the track in the Barking area.
+2026-12-05T13:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-05T13:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-05T13:16:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,mildmay,overground,0,10,Good Service,
+2026-12-05T13:16:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays due to an earlier faulty train at Clapham South.
+2026-12-05T13:16:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,suffragette,overground,0,10,Good Service,
+2026-12-05T13:16:00Z,tram,tram,0,10,Good Service,
+2026-12-05T13:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-05T13:16:00Z,waterloo-city,tube,0,4,Planned Closure,"Waterloo & City line: service operates 06:00 until 00:30, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays."
+2026-12-05T13:16:00Z,waterloo-city,tube,1,20,Service Closed,Waterloo and City Line: Service will resume at 06:00 on Monday.
+2026-12-05T13:16:00Z,weaver,overground,0,10,Good Service,
+2026-12-05T13:16:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: From 0100 Saturday 5 and all day Sunday 6 December, including Friday and Saturday Night Overground, no service between Highbury & Islington and Battersea Park / Clapham Junction / New Cross / New Cross Gate. Use MILDMAY LINE services between Highbury & Islington, Canonbury and Dalston Kingsland. Replacement bus services operate."
+2026-12-05T13:16:00Z,windrush,overground,1,7,Reduced Service,"WINDRUSH LINE: Saturday 5 and Sunday 6 December, a reduced service operates between New Cross Gate and Crystal Palace / West Croydon."
