@@ -356,3 +356,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-06T03:46:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service will resume later this morning.
 2026-12-06T03:46:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: From 0100 Saturday 5 and all day Sunday 6 December, including Friday and Saturday Night Overground, no service between Highbury & Islington and Battersea Park / Clapham Junction / New Cross / New Cross Gate. Use MILDMAY LINE services between Highbury & Islington, Canonbury and Dalston Kingsland. Replacement bus services operate."
 2026-12-06T03:46:00Z,windrush,overground,1,7,Reduced Service,"WINDRUSH LINE: Saturday 5 and Sunday 6 December, a reduced service operates between New Cross Gate and Crystal Palace / West Croydon."
+2026-12-06T04:01:00Z,bakerloo,tube,0,20,Service Closed,Bakerloo Line: Service will resume later this morning. There will be no service between Queen's Park and Harrow & Wealdstone due to planned engineering work.
+2026-12-06T04:01:00Z,central,tube,0,10,Good Service,
+2026-12-06T04:01:00Z,circle,tube,0,20,Service Closed,Circle Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,district,tube,0,20,Service Closed,District Line: Service will resume later this morning. There will be no service between Turnham Green and Richmond due to planned engineering work.
+2026-12-06T04:01:00Z,dlr,dlr,0,20,Service Closed,Docklands Light Railway: Service will resume later this morning.
+2026-12-06T04:01:00Z,elizabeth,elizabeth-line,0,20,Service Closed,Service will resume later this morning. There will be no service between West Drayton and Slough until 09:00 due to planned engineering work.
+2026-12-06T04:01:00Z,hammersmith-city,tube,0,20,Service Closed,Hammersmith and City Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,jubilee,tube,0,10,Good Service,
+2026-12-06T04:01:00Z,liberty,overground,0,20,Service Closed,Liberty Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,lioness,overground,0,20,Service Closed,Lioness Line: Service will resume later this morning. There will be no service between Willesden Junction and Harrow & Wealdstone due to planned engineering work.
+2026-12-06T04:01:00Z,metropolitan,tube,0,20,Service Closed,Metropolitan Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,mildmay,overground,0,20,Service Closed,Mildmay Line: Service will resume later this morning. There will be no service between Willesden Junction and Richmond due to planned engineering work. GOOD SERVICE on the rest of the line.
+2026-12-06T04:01:00Z,northern,tube,0,10,Good Service,
+2026-12-06T04:01:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-06T04:01:00Z,suffragette,overground,0,20,Service Closed,Suffragette Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,tram,tram,0,20,Service Closed,London Tramlink: Service will resume later this morning.
+2026-12-06T04:01:00Z,victoria,tube,0,10,Good Service,
+2026-12-06T04:01:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00 on Monday.
+2026-12-06T04:01:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service will resume later this morning.
+2026-12-06T04:01:00Z,windrush,overground,0,5,Part Closure,"WINDRUSH LINE: From 0100 Saturday 5 and all day Sunday 6 December, including Friday and Saturday Night Overground, no service between Highbury & Islington and Battersea Park / Clapham Junction / New Cross / New Cross Gate. Use MILDMAY LINE services between Highbury & Islington, Canonbury and Dalston Kingsland. Replacement bus services operate."
+2026-12-06T04:01:00Z,windrush,overground,1,7,Reduced Service,"WINDRUSH LINE: Saturday 5 and Sunday 6 December, a reduced service operates between New Cross Gate and Crystal Palace / West Croydon."
