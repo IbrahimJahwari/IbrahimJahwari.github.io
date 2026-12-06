@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-06T22:01:54Z",
- "latest_run_utc": "2026-12-06T22:01:00Z",
- "latest_observation_utc": "2026-12-06T21:56:00.000Z",
- "runs_today": 92,
+ "generated_utc": "2026-12-06T22:16:48Z",
+ "latest_run_utc": "2026-12-06T22:16:00Z",
+ "latest_observation_utc": "2026-12-06T22:11:00.000Z",
+ "runs_today": 93,
  "stations_total": 272,
- "stations_with_data": 172,
- "median_crowding": 0.062,
+ "stations_with_data": 173,
+ "median_crowding": 0.059,
  "lines_not_good_service": [
   "bakerloo",
   "central",
@@ -15,6 +15,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 19,
+ "stations_with_lift_out": 18,
  "failed_source_calls_today": 0
 }
