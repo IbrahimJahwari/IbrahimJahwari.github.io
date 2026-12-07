@@ -1,17 +1,16 @@
 {
- "generated_utc": "2026-12-07T05:46:32Z",
- "latest_run_utc": "2026-12-07T05:46:00Z",
- "latest_observation_utc": "2026-12-07T05:41:00.000Z",
- "runs_today": 25,
+ "generated_utc": "2026-12-07T06:02:04Z",
+ "latest_run_utc": "2026-12-07T06:01:00Z",
+ "latest_observation_utc": "2026-12-07T05:56:00.000Z",
+ "runs_today": 26,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.015,
+ "median_crowding": 0.027,
  "lines_not_good_service": [
-  "central",
   "circle",
   "hammersmith-city",
-  "victoria",
-  "waterloo-city"
+  "mildmay",
+  "victoria"
  ],
  "stations_with_lift_out": 20,
  "failed_source_calls_today": 0
