@@ -1124,3 +1124,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-07T12:46:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-07T12:46:00Z,weaver,overground,0,10,Good Service,
 2026-12-07T12:46:00Z,windrush,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,bakerloo,tube,0,9,Minor Delays,"Bakerloo Line: Severe delays between Queen's Park and Harrow & Wealdstone and MINOR DELAYS on the rest of the line due to an earlier faulty train at Queen's Park. Tickets are being accepted on London Buses, Lioness line and London Northwestern Railway services via any reasonable route."
+2026-12-07T13:02:00Z,bakerloo,tube,1,6,Severe Delays,"Bakerloo Line: Severe delays between Queen's Park and Harrow & Wealdstone and MINOR DELAYS on the rest of the line due to an earlier faulty train at Queen's Park. Tickets are being accepted on London Buses, Lioness line and London Northwestern Railway services via any reasonable route."
+2026-12-07T13:02:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-07T13:02:00Z,circle,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between Upminster and Barking eastbound only due to an earlier faulty train at Mile End. GOOD SERVICE on the rest of the line.
+2026-12-07T13:02:00Z,dlr,dlr,0,10,Good Service,
+2026-12-07T13:02:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-07T13:02:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,jubilee,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,liberty,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,lioness,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,mildmay,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,northern,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,suffragette,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,tram,tram,0,10,Good Service,
+2026-12-07T13:02:00Z,victoria,tube,0,9,Minor Delays,Victoria Line: Minor delays due to train cancellations.
+2026-12-07T13:02:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-07T13:02:00Z,weaver,overground,0,10,Good Service,
+2026-12-07T13:02:00Z,windrush,overground,0,10,Good Service,
