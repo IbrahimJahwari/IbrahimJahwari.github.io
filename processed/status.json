@@ -1,15 +1,16 @@
 {
- "generated_utc": "2026-12-07T11:02:04Z",
- "latest_run_utc": "2026-12-07T11:01:00Z",
- "latest_observation_utc": "2026-12-07T10:56:00.000Z",
- "runs_today": 46,
+ "generated_utc": "2026-12-07T11:16:55Z",
+ "latest_run_utc": "2026-12-07T11:16:00Z",
+ "latest_observation_utc": "2026-12-07T11:11:00.000Z",
+ "runs_today": 47,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.12,
+ "median_crowding": 0.11,
  "lines_not_good_service": [
   "bakerloo",
   "central",
   "elizabeth",
+  "lioness",
   "mildmay",
   "victoria"
  ],
