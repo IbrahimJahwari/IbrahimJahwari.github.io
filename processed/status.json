@@ -1,14 +1,14 @@
 {
- "generated_utc": "2026-12-07T16:31:56Z",
- "latest_run_utc": "2026-12-07T16:31:00Z",
- "latest_observation_utc": "2026-12-07T16:26:00.000Z",
- "runs_today": 69,
+ "generated_utc": "2026-12-07T16:46:40Z",
+ "latest_run_utc": "2026-12-07T16:46:00Z",
+ "latest_observation_utc": "2026-12-07T16:41:00.000Z",
+ "runs_today": 70,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.172,
+ "median_crowding": 0.184,
  "lines_not_good_service": [
   "central"
  ],
- "stations_with_lift_out": 22,
+ "stations_with_lift_out": 24,
  "failed_source_calls_today": 1
 }
