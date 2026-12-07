@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-07T13:02:10Z",
- "latest_run_utc": "2026-12-07T13:02:00Z",
- "latest_observation_utc": "2026-12-07T12:56:00.000Z",
- "runs_today": 55,
+ "generated_utc": "2026-12-07T13:17:06Z",
+ "latest_run_utc": "2026-12-07T13:16:00Z",
+ "latest_observation_utc": "2026-12-07T13:11:00.000Z",
+ "runs_today": 56,
  "stations_total": 272,
- "stations_with_data": 177,
- "median_crowding": 0.119,
+ "stations_with_data": 173,
+ "median_crowding": 0.116,
  "lines_not_good_service": [
   "bakerloo",
   "central",
