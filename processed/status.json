@@ -1,12 +1,13 @@
 {
- "generated_utc": "2026-12-07T12:31:53Z",
- "latest_run_utc": "2026-12-07T12:31:00Z",
- "latest_observation_utc": "2026-12-07T12:26:00.000Z",
- "runs_today": 53,
+ "generated_utc": "2026-12-07T12:46:47Z",
+ "latest_run_utc": "2026-12-07T12:46:00Z",
+ "latest_observation_utc": "2026-12-07T12:41:00.000Z",
+ "runs_today": 54,
  "stations_total": 272,
  "stations_with_data": 204,
- "median_crowding": 0.101,
+ "median_crowding": 0.103,
  "lines_not_good_service": [
+  "bakerloo",
   "central",
   "district",
   "victoria"
