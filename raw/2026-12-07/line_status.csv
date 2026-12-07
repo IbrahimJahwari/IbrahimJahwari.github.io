@@ -1931,3 +1931,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-07T23:01:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-07T23:01:00Z,weaver,overground,0,10,Good Service,
 2026-12-07T23:01:00Z,windrush,overground,0,10,Good Service,
+2026-12-07T23:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,central,tube,0,6,Severe Delays,Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted on London Buses. MINOR DELAYS on the rest of the line.
+2026-12-07T23:16:00Z,central,tube,1,9,Minor Delays,Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted on London Buses. MINOR DELAYS on the rest of the line.
+2026-12-07T23:16:00Z,circle,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,district,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-07T23:16:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-07T23:16:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-07T23:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-07T23:16:00Z,metropolitan,tube,0,6,Severe Delays,"Metropolitan Line: Severe delays between Moor Park and Amersham due to train cancellations. After the 23:18 departure from Amersham, the next southbound train will be at 00:50 and will terminate at Rickmansworth. Tickets are being accepted on Chiltern Railways. GOOD SERVICE on the rest of the line."
+2026-12-07T23:16:00Z,mildmay,overground,0,7,Reduced Service,"MILDMAY LINE: Monday 7 December, the 2036 train from Stratford to Clapham Junction will terminate at Camden Road. The 2148 train from Richmond to Stratford will terminate at Willesden Junction. The 2300 train from Stratford to Richmond will not run"
+2026-12-07T23:16:00Z,northern,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,suffragette,overground,0,7,Reduced Service,"SUFFRAGETTE LINE: Monday 7, Tuesday 8, Wednesday 9, Thursday 10 and Friday 11 December, the 2303 train from Barking Riverside to Gospel Oak will terminate at Upper Holloway at 2338"
+2026-12-07T23:16:00Z,suffragette,overground,1,2,Suspended,Suffragette Line: No service while we fix a signal failure at South Tottenham. London Underground are accepting valid tickets via any reasonable route.
+2026-12-07T23:16:00Z,tram,tram,0,10,Good Service,
+2026-12-07T23:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-07T23:16:00Z,weaver,overground,0,3,Part Suspended,Weaver Line: No service between Hackney Downs and Chingford while we fix a signal failure at South Tottenham. London Underground are accepting valid tickets via any reasonable route. GOOD SERVICE on the rest of the line.
+2026-12-07T23:16:00Z,windrush,overground,0,10,Good Service,

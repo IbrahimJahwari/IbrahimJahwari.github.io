@@ -1,15 +1,17 @@
 {
- "generated_utc": "2026-12-07T23:02:04Z",
- "latest_run_utc": "2026-12-07T23:01:00Z",
- "latest_observation_utc": "2026-12-07T22:56:00.000Z",
- "runs_today": 94,
+ "generated_utc": "2026-12-07T23:16:36Z",
+ "latest_run_utc": "2026-12-07T23:16:00Z",
+ "latest_observation_utc": "2026-12-07T23:11:00.000Z",
+ "runs_today": 95,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.072,
+ "median_crowding": 0.069,
  "lines_not_good_service": [
   "central",
+  "metropolitan",
   "mildmay",
-  "suffragette"
+  "suffragette",
+  "weaver"
  ],
  "stations_with_lift_out": 24,
  "failed_source_calls_today": 1
