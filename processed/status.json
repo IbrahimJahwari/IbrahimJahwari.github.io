@@ -1,8 +1,8 @@
 {
- "generated_utc": "2026-12-07T11:46:37Z",
- "latest_run_utc": "2026-12-07T11:46:00Z",
- "latest_observation_utc": "2026-12-07T11:41:00.000Z",
- "runs_today": 50,
+ "generated_utc": "2026-12-07T12:02:11Z",
+ "latest_run_utc": "2026-12-07T12:01:00Z",
+ "latest_observation_utc": "2026-12-07T11:56:00.000Z",
+ "runs_today": 51,
  "stations_total": 272,
  "stations_with_data": 173,
  "median_crowding": 0.111,
@@ -12,9 +12,8 @@
   "district",
   "elizabeth",
   "lioness",
-  "mildmay",
   "victoria"
  ],
- "stations_with_lift_out": 22,
+ "stations_with_lift_out": 21,
  "failed_source_calls_today": 0
 }
