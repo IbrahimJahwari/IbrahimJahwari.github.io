@@ -1,0 +1,6 @@
+run_utc,source,ok,http_status,n_items,n_errors,seconds,note
+2026-12-07T00:02:00Z,crowding,True,,272,0,5.26,172 stations with data
+2026-12-07T00:02:00Z,line_status,True,200,25,0,0.32,
+2026-12-07T00:02:00Z,lifts,True,200,19,0,0.24,
+2026-12-07T00:02:00Z,station_disruptions,True,200,62,0,0.33,7 new texts
+2026-12-07T00:02:00Z,supply,True,,38,0,0.73,"847 predictions, hourly=True"
