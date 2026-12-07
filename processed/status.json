@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-07T22:16:40Z",
- "latest_run_utc": "2026-12-07T22:16:00Z",
- "latest_observation_utc": "2026-12-07T22:11:00.000Z",
- "runs_today": 91,
+ "generated_utc": "2026-12-07T22:32:12Z",
+ "latest_run_utc": "2026-12-07T22:32:00Z",
+ "latest_observation_utc": "2026-12-07T22:26:00.000Z",
+ "runs_today": 92,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.083,
+ "median_crowding": 0.078,
  "lines_not_good_service": [
   "central",
-  "metropolitan",
   "mildmay"
  ],
- "stations_with_lift_out": 25,
+ "stations_with_lift_out": 24,
  "failed_source_calls_today": 1
 }
