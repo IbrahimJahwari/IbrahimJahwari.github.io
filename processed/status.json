@@ -1,15 +1,15 @@
 {
- "generated_utc": "2026-12-07T17:32:11Z",
- "latest_run_utc": "2026-12-07T17:32:00Z",
- "latest_observation_utc": "2026-12-07T17:26:00.000Z",
- "runs_today": 73,
+ "generated_utc": "2026-12-07T17:46:39Z",
+ "latest_run_utc": "2026-12-07T17:46:00Z",
+ "latest_observation_utc": "2026-12-07T17:41:00.000Z",
+ "runs_today": 74,
  "stations_total": 272,
- "stations_with_data": 173,
- "median_crowding": 0.224,
+ "stations_with_data": 246,
+ "median_crowding": 0.126,
  "lines_not_good_service": [
   "central",
   "jubilee"
  ],
- "stations_with_lift_out": 23,
+ "stations_with_lift_out": 24,
  "failed_source_calls_today": 1
 }
