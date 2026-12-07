@@ -1829,3 +1829,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-07T21:46:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-07T21:46:00Z,weaver,overground,0,10,Good Service,
 2026-12-07T21:46:00Z,windrush,overground,0,10,Good Service,
+2026-12-07T22:02:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-07T22:02:00Z,circle,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,district,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,dlr,dlr,0,10,Good Service,
+2026-12-07T22:02:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-07T22:02:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,jubilee,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,liberty,overground,0,10,Good Service,
+2026-12-07T22:02:00Z,lioness,overground,0,10,Good Service,
+2026-12-07T22:02:00Z,metropolitan,tube,0,9,Minor Delays,"Metropolitan Line: Minor delays between Moor Park and Amersham due to train cancellations. After the 21:18 departure from Amersham, the next southbound train will be at 22:18. GOOD SERVICE on the rest of the line."
+2026-12-07T22:02:00Z,mildmay,overground,0,7,Reduced Service,"MILDMAY LINE: Monday 7 December, the 2036 train from Stratford to Clapham Junction will terminate at Camden Road. The 2148 train from Richmond to Stratford will terminate at Willesden Junction. The 2300 train from Stratford to Richmond will not run"
+2026-12-07T22:02:00Z,northern,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,suffragette,overground,0,10,Good Service,
+2026-12-07T22:02:00Z,tram,tram,0,10,Good Service,
+2026-12-07T22:02:00Z,victoria,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-07T22:02:00Z,weaver,overground,0,10,Good Service,
+2026-12-07T22:02:00Z,windrush,overground,0,10,Good Service,
