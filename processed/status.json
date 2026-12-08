@@ -1,17 +1,16 @@
 {
- "generated_utc": "2026-12-08T07:16:36Z",
- "latest_run_utc": "2026-12-08T07:16:00Z",
- "latest_observation_utc": "2026-12-08T07:11:00.000Z",
- "runs_today": 31,
+ "generated_utc": "2026-12-08T07:31:54Z",
+ "latest_run_utc": "2026-12-08T07:31:00Z",
+ "latest_observation_utc": "2026-12-08T07:26:00.000Z",
+ "runs_today": 32,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.125,
+ "median_crowding": 0.158,
  "lines_not_good_service": [
   "bakerloo",
   "district",
   "jubilee",
-  "metropolitan",
-  "mildmay"
+  "metropolitan"
  ],
  "stations_with_lift_out": 21,
  "failed_source_calls_today": 0
