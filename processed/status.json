@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-07T23:46:39Z",
- "latest_run_utc": "2026-12-07T23:46:00Z",
- "latest_observation_utc": "2026-12-07T23:41:00.000Z",
- "runs_today": 97,
+ "generated_utc": "2026-12-08T00:02:05Z",
+ "latest_run_utc": "2026-12-08T00:01:00Z",
+ "latest_observation_utc": "2026-12-07T23:56:00.000Z",
+ "runs_today": 1,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.052,
+ "median_crowding": 0.044,
  "lines_not_good_service": [
   "central",
   "metropolitan",
@@ -14,5 +14,5 @@
   "windrush"
  ],
  "stations_with_lift_out": 24,
- "failed_source_calls_today": 1
+ "failed_source_calls_today": 0
 }
