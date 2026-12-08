@@ -1,17 +1,16 @@
 {
- "generated_utc": "2026-12-08T00:31:46Z",
- "latest_run_utc": "2026-12-08T00:31:00Z",
- "latest_observation_utc": "2026-12-08T00:26:00.000Z",
- "runs_today": 3,
+ "generated_utc": "2026-12-08T00:46:35Z",
+ "latest_run_utc": "2026-12-08T00:46:00Z",
+ "latest_observation_utc": "2026-12-08T00:41:00.000Z",
+ "runs_today": 4,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.031,
+ "median_crowding": 0.022,
  "lines_not_good_service": [
   "central",
   "metropolitan",
   "suffragette",
   "waterloo-city",
-  "weaver",
   "windrush"
  ],
  "stations_with_lift_out": 24,
