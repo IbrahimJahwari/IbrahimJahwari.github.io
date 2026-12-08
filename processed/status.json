@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-08T18:02:15Z",
- "latest_run_utc": "2026-12-08T18:02:00Z",
- "latest_observation_utc": "2026-12-08T17:56:00.000Z",
- "runs_today": 75,
+ "generated_utc": "2026-12-08T18:16:41Z",
+ "latest_run_utc": "2026-12-08T18:16:00Z",
+ "latest_observation_utc": "2026-12-08T18:11:00.000Z",
+ "runs_today": 76,
  "stations_total": 272,
  "stations_with_data": 252,
- "median_crowding": 0.191,
+ "median_crowding": 0.242,
  "lines_not_good_service": [
   "central",
   "jubilee"
