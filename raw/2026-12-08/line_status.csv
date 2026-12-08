@@ -1869,3 +1869,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-08T22:01:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-08T22:01:00Z,weaver,overground,0,10,Good Service,
 2026-12-08T22:01:00Z,windrush,overground,0,10,Good Service,
+2026-12-08T22:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays due to train cancellations. Tickets will be accepted on London Buses, Liberty line, Elizabeth line, Chiltern Railways, Great Western Railway and Greater Anglia services via any reasonable route."
+2026-12-08T22:16:00Z,circle,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,district,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-08T22:16:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-08T22:16:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-08T22:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-08T22:16:00Z,metropolitan,tube,0,9,Minor Delays,Metropolitan Line: Minor delays between Moor Park and Watford due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-08T22:16:00Z,mildmay,overground,0,7,Reduced Service,"MILDMAY LINE: Tuesday 8 December, the 2147 Clapham Junction to Stratford train will not run, the 2148 train from Richmond to Stratford, the 2203 and 2234 trains from Clapham Junction to Stratford, and the 2249 train from Richmond to Stratford will terminate at Willesden Junction."
+2026-12-08T22:16:00Z,northern,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,suffragette,overground,0,10,Good Service,
+2026-12-08T22:16:00Z,tram,tram,0,10,Good Service,
+2026-12-08T22:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-08T22:16:00Z,weaver,overground,0,10,Good Service,
+2026-12-08T22:16:00Z,windrush,overground,0,10,Good Service,
