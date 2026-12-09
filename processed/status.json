@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-09T05:31:53Z",
- "latest_run_utc": "2026-12-09T05:31:00Z",
- "latest_observation_utc": "2026-12-09T05:26:00.000Z",
- "runs_today": 23,
+ "generated_utc": "2026-12-09T05:46:38Z",
+ "latest_run_utc": "2026-12-09T05:46:00Z",
+ "latest_observation_utc": "2026-12-09T05:41:00.000Z",
+ "runs_today": 24,
  "stations_total": 272,
- "stations_with_data": 173,
- "median_crowding": 0.006,
+ "stations_with_data": 172,
+ "median_crowding": 0.016,
  "lines_not_good_service": [
   "piccadilly",
   "waterloo-city"
