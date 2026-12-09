@@ -1,17 +1,18 @@
 {
- "generated_utc": "2026-12-09T18:02:48Z",
- "latest_run_utc": "2026-12-09T18:02:00Z",
- "latest_observation_utc": "2026-12-09T17:56:00.000Z",
- "runs_today": 74,
+ "generated_utc": "2026-12-09T18:17:05Z",
+ "latest_run_utc": "2026-12-09T18:16:00Z",
+ "latest_observation_utc": "2026-12-09T18:11:00.000Z",
+ "runs_today": 75,
  "stations_total": 272,
- "stations_with_data": 160,
- "median_crowding": 0.293,
+ "stations_with_data": 229,
+ "median_crowding": 0.151,
  "lines_not_good_service": [
   "central",
   "district",
   "jubilee",
+  "mildmay",
   "victoria"
  ],
- "stations_with_lift_out": 17,
+ "stations_with_lift_out": 16,
  "failed_source_calls_today": 0
 }
