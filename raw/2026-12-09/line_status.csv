@@ -1685,3 +1685,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-09T20:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-09T20:16:00Z,weaver,overground,0,10,Good Service,
 2026-12-09T20:16:00Z,windrush,overground,0,10,Good Service,
+2026-12-09T20:31:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays due to train cancellations. Tickets are being accepted via any reasonable route on London Buses, London Overground, Elizabeth Line, Chiltern Railways and greater Anglia services."
+2026-12-09T20:31:00Z,circle,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between South Kensington and Richmond/Ealing Broadway while we help a person ill on a train. MINOR DELAYS between Upminster and Barking due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-09T20:31:00Z,dlr,dlr,0,10,Good Service,
+2026-12-09T20:31:00Z,elizabeth,elizabeth-line,0,3,Part Suspended,No service between West Drayton and Reading while we deal with a trespasser on the track at Iver. London Underground are accepting tickets via any reasonable route. GOOD SERVICE on the rest of the line.
+2026-12-09T20:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,jubilee,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,liberty,overground,0,10,Good Service,
+2026-12-09T20:31:00Z,lioness,overground,0,10,Good Service,
+2026-12-09T20:31:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,mildmay,overground,0,9,Minor Delays,Mildmay Line: Minor delays due to an earlier points failure at Stratford.
+2026-12-09T20:31:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays between Kennington and Camden Town via Bank northbound only while we fix a faulty train at Kennington. GOOD SERVICE on the rest of the line.
+2026-12-09T20:31:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line.
+2026-12-09T20:31:00Z,suffragette,overground,0,10,Good Service,
+2026-12-09T20:31:00Z,tram,tram,0,10,Good Service,
+2026-12-09T20:31:00Z,victoria,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-09T20:31:00Z,weaver,overground,0,10,Good Service,
+2026-12-09T20:31:00Z,windrush,overground,0,10,Good Service,
