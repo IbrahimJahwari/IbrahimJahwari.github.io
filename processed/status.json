@@ -1,16 +1,17 @@
 {
- "generated_utc": "2026-12-09T23:16:47Z",
- "latest_run_utc": "2026-12-09T23:16:00Z",
- "latest_observation_utc": "2026-12-09T23:11:00.000Z",
- "runs_today": 96,
+ "generated_utc": "2026-12-09T23:32:14Z",
+ "latest_run_utc": "2026-12-09T23:32:00Z",
+ "latest_observation_utc": "2026-12-09T23:26:00.000Z",
+ "runs_today": 97,
  "stations_total": 272,
- "stations_with_data": 172,
- "median_crowding": 0.094,
+ "stations_with_data": 173,
+ "median_crowding": 0.089,
  "lines_not_good_service": [
   "central",
   "mildmay",
   "piccadilly",
-  "suffragette"
+  "suffragette",
+  "windrush"
  ],
  "stations_with_lift_out": 15,
  "failed_source_calls_today": 0
