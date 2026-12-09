@@ -1745,3 +1745,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-09T21:02:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-09T21:02:00Z,weaver,overground,0,10,Good Service,
 2026-12-09T21:02:00Z,windrush,overground,0,9,Minor Delays,Windrush Line: Minor delays between Sydenham and West Croydon due to an earlier faulty train at Hoxton. GOOD SERVICE on the rest of the line.
+2026-12-09T21:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted via any reasonable route on London Buses, London Overground, Elizabeth Line, Chiltern Railways and greater Anglia services. MINOR DELAYS on the rest of the line."
+2026-12-09T21:16:00Z,central,tube,1,9,Minor Delays,"Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted via any reasonable route on London Buses, London Overground, Elizabeth Line, Chiltern Railways and greater Anglia services. MINOR DELAYS on the rest of the line."
+2026-12-09T21:16:00Z,circle,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between South Kensington and Richmond/Ealing Broadway while we help a person ill on a train. GOOD SERVICE on the rest of the line.
+2026-12-09T21:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-09T21:16:00Z,elizabeth,elizabeth-line,0,6,Severe Delays,"Severe delays between Hayes & Harlington and Reading due to an earlier trespasser on the track at Iver. Tickets are being accepted on Chiltern Railway, Southwestern Railway and local buses. GOOD SERVICE on the rest of the line."
+2026-12-09T21:16:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-09T21:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-09T21:16:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,mildmay,overground,0,10,Good Service,
+2026-12-09T21:16:00Z,northern,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line.
+2026-12-09T21:16:00Z,suffragette,overground,0,10,Good Service,
+2026-12-09T21:16:00Z,tram,tram,0,10,Good Service,
+2026-12-09T21:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-09T21:16:00Z,weaver,overground,0,10,Good Service,
+2026-12-09T21:16:00Z,windrush,overground,0,6,Severe Delays,Windrush Line: Severe delays between Sydenham and West Croydon due to an earlier faulty train at Hoxton. GOOD SERVICE on the rest of the line.
