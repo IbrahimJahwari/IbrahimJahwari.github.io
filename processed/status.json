@@ -1,14 +1,15 @@
 {
- "generated_utc": "2026-12-09T20:02:13Z",
- "latest_run_utc": "2026-12-09T20:02:00Z",
- "latest_observation_utc": "2026-12-09T19:56:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-12-09T20:16:46Z",
+ "latest_run_utc": "2026-12-09T20:16:00Z",
+ "latest_observation_utc": "2026-12-09T20:11:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
- "stations_with_data": 196,
- "median_crowding": 0.126,
+ "stations_with_data": 173,
+ "median_crowding": 0.128,
  "lines_not_good_service": [
   "central",
   "district",
+  "elizabeth",
   "mildmay",
   "piccadilly"
  ],
