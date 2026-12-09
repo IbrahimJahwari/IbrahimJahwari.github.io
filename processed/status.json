@@ -1,13 +1,12 @@
 {
- "generated_utc": "2026-12-09T07:02:03Z",
- "latest_run_utc": "2026-12-09T07:01:00Z",
- "latest_observation_utc": "2026-12-09T06:56:00.000Z",
- "runs_today": 29,
+ "generated_utc": "2026-12-09T07:14:02Z",
+ "latest_run_utc": "2026-12-09T07:13:00Z",
+ "latest_observation_utc": "2026-12-09T07:11:00.000Z",
+ "runs_today": 30,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.095,
+ "median_crowding": 0.115,
  "lines_not_good_service": [
-  "circle",
   "mildmay",
   "piccadilly",
   "windrush"
