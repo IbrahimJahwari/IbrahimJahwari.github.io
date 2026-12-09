@@ -1,15 +1,14 @@
 {
- "generated_utc": "2026-12-09T10:46:38Z",
- "latest_run_utc": "2026-12-09T10:46:00Z",
- "latest_observation_utc": "2026-12-09T10:41:00.000Z",
- "runs_today": 45,
+ "generated_utc": "2026-12-09T11:02:18Z",
+ "latest_run_utc": "2026-12-09T11:02:00Z",
+ "latest_observation_utc": "2026-12-09T10:56:00.000Z",
+ "runs_today": 46,
  "stations_total": 272,
- "stations_with_data": 200,
- "median_crowding": 0.131,
+ "stations_with_data": 173,
+ "median_crowding": 0.135,
  "lines_not_good_service": [
   "central",
-  "piccadilly",
-  "windrush"
+  "piccadilly"
  ],
  "stations_with_lift_out": 15,
  "failed_source_calls_today": 0
