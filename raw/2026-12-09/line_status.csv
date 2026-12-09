@@ -1787,3 +1787,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-09T21:31:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-09T21:31:00Z,weaver,overground,0,10,Good Service,
 2026-12-09T21:31:00Z,windrush,overground,0,6,Severe Delays,Windrush Line: Severe delays between Sydenham and West Croydon due to an earlier faulty train at Hoxton. GOOD SERVICE on the rest of the line.
+2026-12-09T21:46:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted via any reasonable route on London Buses, London Overground, Elizabeth Line, Chiltern Railways and greater Anglia services. MINOR DELAYS on the rest of the line."
+2026-12-09T21:46:00Z,central,tube,1,9,Minor Delays,"Central Line: Severe delays between North Acton and Ealing Broadway / West Ruislip and between Leytonstone and Epping / Hainault via Newbury Park due to train cancellations. Tickets are being accepted via any reasonable route on London Buses, London Overground, Elizabeth Line, Chiltern Railways and greater Anglia services. MINOR DELAYS on the rest of the line."
+2026-12-09T21:46:00Z,circle,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between South Kensington and Richmond/Ealing Broadway while we help a person ill on a train. GOOD SERVICE on the rest of the line.
+2026-12-09T21:46:00Z,dlr,dlr,0,10,Good Service,
+2026-12-09T21:46:00Z,elizabeth,elizabeth-line,0,9,Minor Delays,Minor delays between Hayes & Harlington and Reading due to an earlier trespasser on the track at Iver. GOOD SERVICE on the rest of the line.
+2026-12-09T21:46:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,jubilee,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,liberty,overground,0,10,Good Service,
+2026-12-09T21:46:00Z,lioness,overground,0,10,Good Service,
+2026-12-09T21:46:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,mildmay,overground,0,7,Reduced Service,"MILDMAY LINE: Wednesday 9 and Thursday 10 December, the 2129 and 2159 trains from Stratford to Richmond, and 2135 train from Stratford to Clapham Junction, terminate at Camden Road, the 2147 Clapham Junction to Stratford train will not run, the 2148 train from Richmond to Stratford and the 2203 and 2234 trains from Clapham Junction to Stratford will terminate at Willesden Junction."
+2026-12-09T21:46:00Z,northern,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line.
+2026-12-09T21:46:00Z,suffragette,overground,0,10,Good Service,
+2026-12-09T21:46:00Z,tram,tram,0,10,Good Service,
+2026-12-09T21:46:00Z,victoria,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-09T21:46:00Z,weaver,overground,0,10,Good Service,
+2026-12-09T21:46:00Z,windrush,overground,0,10,Good Service,
