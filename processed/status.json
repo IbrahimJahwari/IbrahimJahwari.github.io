@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-09T13:16:54Z",
- "latest_run_utc": "2026-12-09T13:16:00Z",
- "latest_observation_utc": "2026-12-09T13:11:00.000Z",
- "runs_today": 55,
+ "generated_utc": "2026-12-09T13:31:59Z",
+ "latest_run_utc": "2026-12-09T13:31:00Z",
+ "latest_observation_utc": "2026-12-09T13:26:00.000Z",
+ "runs_today": 56,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.132,
+ "median_crowding": 0.134,
  "lines_not_good_service": [
   "central",
   "piccadilly"
