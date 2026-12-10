@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-10T20:02:15Z",
- "latest_run_utc": "2026-12-10T20:02:00Z",
- "latest_observation_utc": "2026-12-10T19:56:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-12-10T20:16:41Z",
+ "latest_run_utc": "2026-12-10T20:16:00Z",
+ "latest_observation_utc": "2026-12-10T20:11:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
- "stations_with_data": 246,
- "median_crowding": 0.091,
+ "stations_with_data": 173,
+ "median_crowding": 0.127,
  "lines_not_good_service": [
   "central",
   "hammersmith-city",
   "piccadilly"
  ],
- "stations_with_lift_out": 20,
+ "stations_with_lift_out": 19,
  "failed_source_calls_today": 1
 }
