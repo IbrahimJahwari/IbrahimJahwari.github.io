@@ -529,3 +529,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-10T06:02:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-10T06:02:00Z,weaver,overground,0,9,Minor Delays,Weaver Line: Minor delays between Enfield Town and Edmonton Green due to a late finish of engineering works in the Ilford area. GOOD SERVCE on the rest of the line.
 2026-12-10T06:02:00Z,windrush,overground,0,10,Good Service,
+2026-12-10T06:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,central,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,circle,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,district,tube,0,6,Severe Delays,"District Line: No service between Parsons Green and Wimbledon while we fix a track fault at Wimbledon. SEVERE DELAYS between Earl's Court and Ealing Broadway / Richmond / Parsons Green due to train cancellations. GOOD SERVICE on the rest of the line. Tickets are being accepted on London Buses, and Mildmay Line."
+2026-12-10T06:16:00Z,district,tube,1,3,Part Suspended,"District Line: No service between Parsons Green and Wimbledon while we fix a track fault at Wimbledon. SEVERE DELAYS between Earl's Court and Ealing Broadway / Richmond / Parsons Green due to train cancellations. GOOD SERVICE on the rest of the line. Tickets are being accepted on London Buses, and Mildmay Line."
+2026-12-10T06:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-10T06:16:00Z,elizabeth,elizabeth-line,0,9,Minor Delays,Minor delays between Whitechapel and Shenfield due to a late finish of engineering works in the Ilford area. GOOD SERVICE on the rest of the line.
+2026-12-10T06:16:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-10T06:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-10T06:16:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,mildmay,overground,0,10,Good Service,
+2026-12-10T06:16:00Z,northern,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. MINOR DELAYS between Acton Town and Heathrow terminals due to train cancellations.GOOD SERVICE on the rest of the line.
+2026-12-10T06:16:00Z,piccadilly,tube,1,9,Minor Delays,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. MINOR DELAYS between Acton Town and Heathrow terminals due to train cancellations.GOOD SERVICE on the rest of the line.
+2026-12-10T06:16:00Z,suffragette,overground,0,10,Good Service,
+2026-12-10T06:16:00Z,tram,tram,0,10,Good Service,
+2026-12-10T06:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-10T06:16:00Z,weaver,overground,0,9,Minor Delays,Weaver Line: Minor delays between Enfield Town and Edmonton Green due to a late finish of engineering works in the Ilford area. GOOD SERVCE on the rest of the line.
+2026-12-10T06:16:00Z,windrush,overground,0,10,Good Service,
