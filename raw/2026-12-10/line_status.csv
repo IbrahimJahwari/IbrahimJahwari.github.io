@@ -973,3 +973,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-10T11:02:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-10T11:02:00Z,weaver,overground,0,10,Good Service,
 2026-12-10T11:02:00Z,windrush,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays between North Acton and Ealing Broadway/West Ruislip, and between Leytonstone and Epping/Hainault via Newbury Park and MINOR DELAYS on the rest of the line due to train cancellations."
+2026-12-10T11:16:00Z,central,tube,1,9,Minor Delays,"Central Line: Severe delays between North Acton and Ealing Broadway/West Ruislip, and between Leytonstone and Epping/Hainault via Newbury Park and MINOR DELAYS on the rest of the line due to train cancellations."
+2026-12-10T11:16:00Z,circle,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,district,tube,0,6,Severe Delays,"District Line: Severe delays between Earl's Court and Wimbledon due to an earlier signal failure at Wimbledon. Tickets are being accepted on London Buses, South Western Railway and Mildmay Line. GOOD SERVICE on the rest of the line."
+2026-12-10T11:16:00Z,dlr,dlr,0,10,Good Service,
+2026-12-10T11:16:00Z,elizabeth,elizabeth-line,0,6,Severe Delays,"Severe delays between Whitechapel and Abbey Wood / Heathrow Terminals / Reading, and MINOR DELAYS between Whitechapel and Shenfield due to an earlier person ill on a train. London Underground are accepting tickets via any reasonable route."
+2026-12-10T11:16:00Z,elizabeth,elizabeth-line,1,9,Minor Delays,"Severe delays between Whitechapel and Abbey Wood / Heathrow Terminals / Reading, and MINOR DELAYS between Whitechapel and Shenfield due to an earlier person ill on a train. London Underground are accepting tickets via any reasonable route."
+2026-12-10T11:16:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,jubilee,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,liberty,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,lioness,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,mildmay,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,northern,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,piccadilly,tube,0,3,Part Suspended,Piccadilly Line: No service between Rayners Lane and Uxbridge due to shortage of available trains caused by significant leaf fall. Please use the Metropolitan line to complete your journey. GOOD SERVICE on the rest of the line.
+2026-12-10T11:16:00Z,suffragette,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,tram,tram,0,10,Good Service,
+2026-12-10T11:16:00Z,victoria,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-10T11:16:00Z,weaver,overground,0,10,Good Service,
+2026-12-10T11:16:00Z,windrush,overground,0,10,Good Service,
