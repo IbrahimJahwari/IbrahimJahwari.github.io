@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-11T20:02:34Z",
- "latest_run_utc": "2026-12-11T20:02:00Z",
- "latest_observation_utc": "2026-12-11T19:56:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-12-11T20:16:47Z",
+ "latest_run_utc": "2026-12-11T20:16:00Z",
+ "latest_observation_utc": "2026-12-11T20:11:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.146,
+ "median_crowding": 0.132,
  "lines_not_good_service": [
   "central",
   "mildmay"
