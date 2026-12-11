@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-11T23:32:03Z",
- "latest_run_utc": "2026-12-11T23:31:00Z",
- "latest_observation_utc": "2026-12-11T23:26:00.000Z",
- "runs_today": 97,
+ "generated_utc": "2026-12-11T23:46:50Z",
+ "latest_run_utc": "2026-12-11T23:46:00Z",
+ "latest_observation_utc": "2026-12-11T23:41:00.000Z",
+ "runs_today": 98,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.1,
+ "median_crowding": 0.096,
  "lines_not_good_service": [
   "central",
-  "dlr",
-  "mildmay",
-  "suffragette"
+  "jubilee",
+  "mildmay"
  ],
  "stations_with_lift_out": 14,
  "failed_source_calls_today": 0
