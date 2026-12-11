@@ -1951,3 +1951,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-11T23:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-11T23:16:00Z,weaver,overground,0,10,Good Service,
 2026-12-11T23:16:00Z,windrush,overground,0,10,Good Service,
+2026-12-11T23:31:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-11T23:31:00Z,circle,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,district,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,dlr,dlr,0,9,Minor Delays,Docklands Light Railway: Minor delays between Stratford International and Woolwich Arsenal while we fix a faulty train at West Silvertown. GOOD SERVICE on other DLR routes.
+2026-12-11T23:31:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-11T23:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,jubilee,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,liberty,overground,0,10,Good Service,
+2026-12-11T23:31:00Z,lioness,overground,0,10,Good Service,
+2026-12-11T23:31:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,mildmay,overground,0,7,Reduced Service,"MILDMAY LINE: Friday 11 December, the 2159 train from Stratford to Richmond will terminate at Camden Road at 2219. The 2318 train from Richmond to Willesden Junction will not run"
+2026-12-11T23:31:00Z,mildmay,overground,1,6,Severe Delays,"Mildmay Line: No service between Richmond and Stratford, and SEVERE DELAYS on the rest of the line due to train cancellations. London Underground and London Buses are accepting tickets via any reasonable route."
+2026-12-11T23:31:00Z,mildmay,overground,2,3,Part Suspended,"Mildmay Line: No service between Richmond and Stratford, and SEVERE DELAYS on the rest of the line due to train cancellations. London Underground and London Buses are accepting tickets via any reasonable route."
+2026-12-11T23:31:00Z,northern,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,suffragette,overground,0,7,Reduced Service,"SUFFRAGETTE LINE: Monday 7, Tuesday 8, Wednesday 9, Thursday 10 and Friday 11 December, the 2303 train from Barking Riverside to Gospel Oak will terminate at Upper Holloway at 2338"
+2026-12-11T23:31:00Z,tram,tram,0,10,Good Service,
+2026-12-11T23:31:00Z,victoria,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-11T23:31:00Z,weaver,overground,0,10,Good Service,
+2026-12-11T23:31:00Z,windrush,overground,0,10,Good Service,
