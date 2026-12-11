@@ -1,14 +1,13 @@
 {
- "generated_utc": "2026-12-11T17:32:15Z",
- "latest_run_utc": "2026-12-11T17:32:00Z",
- "latest_observation_utc": "2026-12-11T17:26:00.000Z",
- "runs_today": 72,
+ "generated_utc": "2026-12-11T17:46:54Z",
+ "latest_run_utc": "2026-12-11T17:46:00Z",
+ "latest_observation_utc": "2026-12-11T17:41:00.000Z",
+ "runs_today": 73,
  "stations_total": 272,
- "stations_with_data": 236,
- "median_crowding": 0.144,
+ "stations_with_data": 234,
+ "median_crowding": 0.183,
  "lines_not_good_service": [
   "central",
-  "hammersmith-city",
   "mildmay"
  ],
  "stations_with_lift_out": 13,
