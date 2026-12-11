@@ -1,15 +1,16 @@
 {
- "generated_utc": "2026-12-11T20:46:59Z",
- "latest_run_utc": "2026-12-11T20:46:00Z",
- "latest_observation_utc": "2026-12-11T20:41:00.000Z",
- "runs_today": 86,
+ "generated_utc": "2026-12-11T21:02:19Z",
+ "latest_run_utc": "2026-12-11T21:02:00Z",
+ "latest_observation_utc": "2026-12-11T20:56:00.000Z",
+ "runs_today": 87,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.109,
+ "median_crowding": 0.102,
  "lines_not_good_service": [
   "central",
   "circle",
   "hammersmith-city",
+  "metropolitan",
   "mildmay",
   "victoria"
  ],
