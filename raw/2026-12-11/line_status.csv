@@ -1116,3 +1116,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-11T13:16:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-11T13:16:00Z,weaver,overground,0,10,Good Service,
 2026-12-11T13:16:00Z,windrush,overground,0,10,Good Service,
+2026-12-11T13:31:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,central,tube,0,9,Minor Delays,Central Line: Severe delays between White City and West Ruislip due to an earlier trespasser at South Ruislip. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses via any reasonable route.
+2026-12-11T13:31:00Z,central,tube,1,6,Severe Delays,Central Line: Severe delays between White City and West Ruislip due to an earlier trespasser at South Ruislip. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses via any reasonable route.
+2026-12-11T13:31:00Z,circle,tube,0,9,Minor Delays,Circle Line: Minor delays anticlockwise only due to train cancellations. GOOD SERVICE clockwise.
+2026-12-11T13:31:00Z,district,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,dlr,dlr,0,10,Good Service,
+2026-12-11T13:31:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-11T13:31:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,jubilee,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,liberty,overground,0,10,Good Service,
+2026-12-11T13:31:00Z,lioness,overground,0,6,Severe Delays,Lioness Line: Severe delays due to a vehicle hitting a bridge at Bushey. London Underground are accepting tickets via any reasonable route.
+2026-12-11T13:31:00Z,metropolitan,tube,0,9,Minor Delays,Metropolitan Line: Minor delays between Moor Park and Watford due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-11T13:31:00Z,mildmay,overground,0,10,Good Service,
+2026-12-11T13:31:00Z,northern,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,suffragette,overground,0,10,Good Service,
+2026-12-11T13:31:00Z,tram,tram,0,10,Good Service,
+2026-12-11T13:31:00Z,victoria,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-11T13:31:00Z,weaver,overground,0,10,Good Service,
+2026-12-11T13:31:00Z,windrush,overground,0,10,Good Service,
