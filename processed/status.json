@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-11T05:02:14Z",
- "latest_run_utc": "2026-12-11T05:02:00Z",
- "latest_observation_utc": "2026-12-11T04:56:00.000Z",
- "runs_today": 22,
+ "generated_utc": "2026-12-11T05:16:38Z",
+ "latest_run_utc": "2026-12-11T05:16:00Z",
+ "latest_observation_utc": "2026-12-11T05:11:00.000Z",
+ "runs_today": 23,
  "stations_total": 272,
- "stations_with_data": 161,
- "median_crowding": 0.001,
+ "stations_with_data": 163,
+ "median_crowding": 0.002,
  "lines_not_good_service": [
   "waterloo-city"
  ],
