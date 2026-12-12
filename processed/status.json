@@ -1,12 +1,13 @@
 {
- "generated_utc": "2026-12-12T08:02:38Z",
- "latest_run_utc": "2026-12-12T08:02:00Z",
- "latest_observation_utc": "2026-12-12T07:56:00.000Z",
- "runs_today": 33,
+ "generated_utc": "2026-12-12T08:16:48Z",
+ "latest_run_utc": "2026-12-12T08:16:00Z",
+ "latest_observation_utc": "2026-12-12T08:11:00.000Z",
+ "runs_today": 34,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.053,
+ "median_crowding": 0.056,
  "lines_not_good_service": [
+  "circle",
   "metropolitan",
   "waterloo-city"
  ],
