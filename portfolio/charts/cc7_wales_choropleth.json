@@ -1,0 +1,156 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Choropleth of the share of residents aged 3 and over able to speak Welsh, by local authority, Census 2021",
+  "title": {
+    "text": "Wales: Welsh speakers by local authority, 2021",
+    "subtitle": [
+      "% of residents aged 3+ able to speak Welsh. Source: Census 2021 (ONS and Welsh Government)",
+      ""
+    ]
+  },
+  "width": 320,
+  "height": 360,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "json",
+      "property": "features"
+    },
+    "url": "portfolio/data/cc7_wales_boundaries.geojson"
+  },
+  "transform": [
+    {
+      "filter": "slice(datum.properties.LAD21CD, 0, 3) == 'W06'"
+    },
+    {
+      "lookup": "properties.LAD21CD",
+      "from": {
+        "data": {
+          "format": {
+            "type": "csv",
+            "parse": {
+              "pct_2021": "number",
+              "change_pp": "number",
+              "pct_2011": "number"
+            }
+          },
+          "url": "portfolio/data/cc7_wales_welsh_speakers.csv"
+        },
+        "key": "code",
+        "fields": [
+          "name",
+          "pct_2011",
+          "pct_2021",
+          "change_pp"
+        ]
+      }
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "mark": {
+    "type": "geoshape",
+    "stroke": "white",
+    "strokeWidth": 0.8
+  },
+  "encoding": {
+    "color": {
+      "field": "pct_2021",
+      "type": "quantitative",
+      "title": "%",
+      "scale": {
+        "scheme": "greens",
+        "domain": [
+          0,
+          70
+        ]
+      },
+      "legend": {
+        "orient": "right",
+        "gradientLength": 140,
+        "format": ".0f",
+        "titlePadding": 6
+      }
+    },
+    "tooltip": [
+      {
+        "field": "name",
+        "title": "Local authority"
+      },
+      {
+        "field": "pct_2011",
+        "title": "Welsh speakers, 2011 (%)",
+        "format": ".1f"
+      },
+      {
+        "field": "pct_2021",
+        "title": "Welsh speakers (%)",
+        "format": ".1f"
+      },
+      {
+        "field": "change_pp",
+        "title": "Change since 2011 (pp)",
+        "format": "+.1f"
+      }
+    ],
+    "strokeWidth": {
+      "condition": {
+        "param": "la",
+        "empty": false,
+        "value": 2.5
+      },
+      "value": 0.8
+    },
+    "stroke": {
+      "condition": {
+        "param": "la",
+        "empty": false,
+        "value": "#1E2330"
+      },
+      "value": "white"
+    }
+  },
+  "params": [
+    {
+      "name": "la",
+      "select": {
+        "type": "point",
+        "on": "pointerover",
+        "clear": "pointerout"
+      }
+    }
+  ]
+}

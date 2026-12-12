@@ -1,0 +1,252 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Unemployment rate for a chosen UK nation or region against the UK, with a brushable overview to zoom the detail chart",
+  "title": {
+    "text": "Unemployment since 2008: pick a nation, then drag on the lower chart to zoom",
+    "subtitle": [
+      "ILO unemployment rate, aged 16+, %, seasonally adjusted, quarterly. Grey: UK. Source: ONS Labour Force Survey",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "portfolio/data/cc9_unemployment_long.csv"
+  },
+  "params": [
+    {
+      "name": "area",
+      "value": "Scotland",
+      "bind": {
+        "input": "select",
+        "options": [
+          "Scotland",
+          "Wales",
+          "Northern Ireland",
+          "England",
+          "London",
+          "United Kingdom"
+        ],
+        "name": "Nation or region "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.area == area || datum.area == 'United Kingdom'"
+    },
+    {
+      "calculate": "datum.area == 'United Kingdom' ? 'United Kingdom' : 'Chosen'",
+      "as": "role"
+    }
+  ],
+  "vconcat": [
+    {
+      "width": 560,
+      "height": 230,
+      "layer": [
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 2.2,
+            "clip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "date",
+              "type": "temporal",
+              "title": null,
+              "scale": {
+                "domain": {
+                  "param": "zoom"
+                }
+              },
+              "axis": {
+                "grid": false,
+                "format": "%Y"
+              }
+            },
+            "y": {
+              "field": "rate",
+              "type": "quantitative",
+              "title": null,
+              "scale": {
+                "zero": true
+              },
+              "axis": {
+                "labelExpr": "datum.label + '%'"
+              }
+            },
+            "color": {
+              "field": "role",
+              "type": "nominal",
+              "legend": null,
+              "scale": {
+                "domain": [
+                  "Chosen",
+                  "United Kingdom"
+                ],
+                "range": [
+                  "#2F6DB5",
+                  "#B9BDC6"
+                ]
+              }
+            },
+            "detail": {
+              "field": "area"
+            }
+          }
+        },
+        {
+          "params": [
+            {
+              "name": "hover",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "quarter"
+                ],
+                "nearest": true,
+                "on": "pointerover",
+                "clear": "pointerout"
+              }
+            }
+          ],
+          "transform": [
+            {
+              "pivot": "role",
+              "value": "rate",
+              "groupby": [
+                "date",
+                "quarter"
+              ]
+            }
+          ],
+          "mark": {
+            "type": "rule",
+            "color": "#8A909C",
+            "clip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "date",
+              "type": "temporal",
+              "title": null,
+              "scale": {
+                "domain": {
+                  "param": "zoom"
+                }
+              }
+            },
+            "opacity": {
+              "condition": {
+                "param": "hover",
+                "empty": false,
+                "value": 0.8
+              },
+              "value": 0
+            },
+            "tooltip": [
+              {
+                "field": "quarter",
+                "title": "Quarter"
+              },
+              {
+                "field": "Chosen",
+                "title": "Chosen area (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "United Kingdom",
+                "title": "UK (%)",
+                "format": ".1f"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 560,
+      "height": 60,
+      "params": [
+        {
+          "name": "zoom",
+          "select": {
+            "type": "interval",
+            "encodings": [
+              "x"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "opacity": 0.5,
+        "line": {
+          "strokeWidth": 1
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.role == 'Chosen'"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "format": "%Y",
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "rate",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "tickCount": 2,
+            "labelExpr": "datum.label + '%'"
+          }
+        },
+        "color": {
+          "value": "#2F6DB5"
+        }
+      }
+    }
+  ]
+}

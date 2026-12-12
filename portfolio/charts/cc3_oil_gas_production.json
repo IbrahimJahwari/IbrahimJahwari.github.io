@@ -1,0 +1,210 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "UK oil and gas production, 1970 to 2024",
+  "title": {
+    "text": "UK oil and gas production, 1970–2024",
+    "subtitle": [
+      "Terawatt-hours. Source: Energy Institute Statistical Review, via Our World in Data",
+      ""
+    ]
+  },
+  "width": 380,
+  "height": 240,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc3_uk_oil_gas.csv"
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "fold": [
+            "oil_production",
+            "gas_production"
+          ],
+          "as": [
+            "fuel",
+            "twh"
+          ]
+        },
+        {
+          "calculate": "datum.fuel == 'oil_production' ? 'Oil' : 'Gas'",
+          "as": "Fuel"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "format": "d",
+            "grid": false,
+            "tickCount": 6
+          }
+        },
+        "y": {
+          "field": "twh",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "Fuel",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Oil",
+              "Gas"
+            ],
+            "range": [
+              "#1E2330",
+              "#D2601A"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 3
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "Fuel"
+          },
+          {
+            "field": "twh",
+            "title": "TWh",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "hov",
+          "select": {
+            "type": "point",
+            "fields": [
+              "year"
+            ],
+            "nearest": true,
+            "on": "pointerover",
+            "clear": "pointerout"
+          }
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#8A909C"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative"
+        },
+        "opacity": {
+          "condition": {
+            "param": "hov",
+            "empty": false,
+            "value": 0.7
+          },
+          "value": 0
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "oil_production",
+            "title": "Oil (TWh)",
+            "format": ",.0f"
+          },
+          {
+            "field": "gas_production",
+            "title": "Gas (TWh)",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.year == 1999"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "dy": -4,
+        "fontSize": 10.5,
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "oil_production",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "Oil peak, 1999"
+        }
+      }
+    }
+  ]
+}

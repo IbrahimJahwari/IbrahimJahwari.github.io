@@ -1,0 +1,148 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Share of UK electricity generation by source, 1990 to 2025",
+  "title": {
+    "text": "UK electricity generation by source, 1990–2025",
+    "subtitle": [
+      "Share of total generation, %. Click a source in the key to pick it out. Source: Ember and Energy Institute, via Our World in Data",
+      ""
+    ]
+  },
+  "width": 380,
+  "height": 240,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc2_uk_power_mix.csv"
+  },
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.2,
+    "interpolate": "monotone"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          1990,
+          2025
+        ]
+      },
+      "axis": {
+        "format": "d",
+        "tickCount": 7,
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "title": null,
+      "axis": {
+        "labelExpr": "datum.label + '%'",
+        "tickCount": 5
+      }
+    },
+    "color": {
+      "field": "source",
+      "type": "nominal",
+      "title": null,
+      "scale": {
+        "domain": [
+          "Gas",
+          "Wind",
+          "Nuclear",
+          "Bioenergy",
+          "Solar",
+          "Coal"
+        ],
+        "range": [
+          "#D2601A",
+          "#2F6DB5",
+          "#8E3A93",
+          "#5E8C31",
+          "#C99700",
+          "#3D3D3D"
+        ]
+      },
+      "legend": {
+        "orient": "top",
+        "direction": "horizontal",
+        "symbolType": "stroke",
+        "symbolStrokeWidth": 3,
+        "columns": 6
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "source",
+        "title": "Source"
+      },
+      {
+        "field": "share",
+        "title": "Share (%)",
+        "format": ".1f"
+      }
+    ],
+    "opacity": {
+      "condition": {
+        "param": "pick",
+        "value": 1
+      },
+      "value": 0.15
+    }
+  },
+  "params": [
+    {
+      "name": "pick",
+      "select": {
+        "type": "point",
+        "fields": [
+          "source"
+        ]
+      },
+      "bind": "legend"
+    }
+  ]
+}

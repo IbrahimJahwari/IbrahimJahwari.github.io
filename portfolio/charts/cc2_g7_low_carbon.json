@@ -1,0 +1,193 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Low-carbon share of electricity in G7 countries, 2025",
+  "title": {
+    "text": "Low-carbon share of electricity, G7, 2000–2025",
+    "subtitle": [
+      "Nuclear and renewables, % of generation. Drag the slider to change the year. Source: Ember, via Our World in Data",
+      ""
+    ]
+  },
+  "width": 340,
+  "height": 220,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc2_g7_low_carbon.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.7
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.country == 'United Kingdom'",
+            "value": "#2F6DB5"
+          },
+          "value": "#B9BDC6"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "share",
+            "title": "Low-carbon share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "fontSize": 11,
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "y": {
+          "field": "country",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null,
+          "axis": {
+            "ticks": false,
+            "domain": false,
+            "labelPadding": 6
+          }
+        },
+        "x": {
+          "field": "share",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "tickCount": 5
+          }
+        },
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": {
+          "expr": "year"
+        },
+        "x": {
+          "expr": "width"
+        },
+        "y": {
+          "expr": "height - 6"
+        },
+        "align": "right",
+        "baseline": "bottom",
+        "fontSize": 46,
+        "fontWeight": 700,
+        "color": "#1E2330",
+        "opacity": 0.13
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "year",
+      "value": 2025,
+      "bind": {
+        "input": "range",
+        "min": 2000,
+        "max": 2025,
+        "step": 1,
+        "name": "Year "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.year == year"
+    }
+  ]
+}

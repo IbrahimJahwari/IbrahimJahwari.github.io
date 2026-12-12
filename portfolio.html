@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="portfolio/portfolio.css">
   <title>PP434 Portfolio | Ibrahim Al Jahwari</title>
   <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
@@ -27,17 +28,180 @@
 <main id="main" class="wrap">
   <div class="pagehead">
     <h1>PP434 Portfolio</h1>
+    <p class="intro">The ten coding challenges for PP434 Automated Data Visualisation for Policymaking (LSE, autumn 2026). Every chart is a Vega-Lite spec embedded with <code>vegaEmbed</code>. Under each one are links to its spec and data in the <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/tree/main/portfolio">repository</a>, the Colab notebook that made the data, and the code itself.</p>
   </div>
-  <!-- The ten portfolio challenges go here, one <section> each, for example:
 
-  <section class="text">
-    <h2>Challenge title</h2>
-    <p class="prose">What the chart shows and what skill it demonstrates.</p>
-    <div id="Location1"></div>
+  <table class="index">
+    <caption>The ten challenges</caption>
+    <thead><tr><th scope="col">Challenge</th><th scope="col">What it shows</th><th scope="col">On the page</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#cc1">1. Hosting</a></td><td>Debt and beach litter, from the course chart library</td><td>2 charts</td></tr>
+      <tr><td><a href="#cc2">2. Building</a></td><td>How the UK and the G7 generate electricity</td><td>2 charts</td></tr>
+      <tr><td><a href="#cc3">3. Policy debate</a></td><td>New oil and gas licences in the North Sea</td><td>2 charts</td></tr>
+      <tr><td><a href="#cc4">4. Replication</a></td><td>The ONS inflation chart, replicated then improved</td><td>Original image, 2 charts</td></tr>
+      <tr><td><a href="#cc5">5. Accessing data</a></td><td>Britain’s electricity mix live from an API; the minimum wage scraped from GOV.UK</td><td>2 charts, notebook</td></tr>
+      <tr><td><a href="#cc6">6. Loops</a></td><td>Long-term sickness across the UK’s nations</td><td>Dashboard of 6 charts, notebook</td></tr>
+      <tr><td><a href="#cc7">7. Maps</a></td><td>GP practices in Greater Manchester; Welsh speakers in Wales</td><td>2 maps, notebook</td></tr>
+      <tr><td><a href="#cc8">8. Big data</a></td><td>Supermarket prices from the AutoCPI data</td><td>2 charts, notebook</td></tr>
+      <tr><td><a href="#cc9">9. Interactive charts</a></td><td>Emissions and income over time; unemployment by nation</td><td>2 charts, notebooks</td></tr>
+      <tr><td><a href="#cc10">10. Advanced analysis and ML</a></td><td>Growth against emissions; k-means clusters of electricity systems</td><td>3 charts, notebooks</td></tr>
+    </tbody>
+  </table>
+
+  <!-- ===================== CC1 ===================== -->
+  <section class="cc" id="cc1">
+    <h2><span class="num">CC1</span>Hosting: display charts in my own site</h2>
+    <p class="task">Two charts from the course <a href="https://www.richarddavies.io/library">chart library</a>, copied into this repository (updated to Vega-Lite 6) and embedded with <code>vegaEmbed</code>. Site: <a href="https://ibrahimjahwari.github.io">ibrahimjahwari.github.io</a>. Repository: <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io">github.com/IbrahimJahwari/IbrahimJahwari.github.io</a>.</p>
+    <div class="grid2">
+      <figure class="cell"><p class="label">(a)</p><div id="chart1" class="plot"></div></figure>
+      <figure class="cell"><p class="label">(b)</p><div id="chart2" class="plot"></div></figure>
+    </div>
   </section>
 
-  and one line in the script at the bottom per chart:  vegaEmbed("#Location1", "chart1.json");
-  The Vega scripts are already loaded on this page. -->
+  <!-- ===================== CC2 ===================== -->
+  <section class="cc" id="cc2">
+    <h2><span class="num">CC2</span>Building: my own visualisations</h2>
+    <p class="task">Two charts built from scratch. The data are cleaned extracts of the Our World in Data energy dataset (Ember and Energy Institute), saved as CSV files in the repository.</p>
+    <div class="grid2">
+      <figure class="cell"><p class="label">(a) Click a source in the key to pick it out</p><div id="chart3" class="plot"></div></figure>
+      <figure class="cell"><p class="label">(b) Drag the slider to change the year</p><div id="chart4" class="plot"></div></figure>
+    </div>
+  </section>
+
+  <!-- ===================== CC3 ===================== -->
+  <section class="cc" id="cc3">
+    <h2><span class="num">CC3</span>Policy debate: new oil and gas licences in the North Sea</h2>
+    <!-- WRITE: the policy topic, max 25 words. Facts: Labour pledged in 2024 not to issue licences to explore new fields (check the current position); the debate is energy security and jobs vs climate targets. -->
+    <p class="prose ph">Policy topic, in my own words (25 words max).</p>
+    <div class="grid2">
+      <figure class="cell"><p class="label">(a)</p><div id="chart5" class="plot"></div></figure>
+      <figure class="cell"><p class="label">(b) Move the sliders to set a scenario</p><div id="chart6" class="plot"></div></figure>
+    </div>
+    <!-- WRITE: comment on the charts, max 25 words. Facts: oil peaked 1999 (1,595 TWh), gas 2000 (1,135 TWh); 2024 oil 354, gas 307 TWh while gas demand was 619 TWh, so about half is imported; default scenario (output -5%/yr, demand -2%/yr, the 2000-24 averages) gives 66% imported by 2036. -->
+    <p class="prose ph">My comment on what the two charts show (25 words max).</p>
+    <dl class="facts">
+      <dt>Data</dt><dd>Energy Institute Statistical Review of World Energy, via Our World in Data</dd>
+      <dt>Scenario</dt><dd>Latest year compounded forward 12 years at the slider rates; defaults are the 2000–2024 averages (output −5% a year, demand −2% a year)</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== CC4 ===================== -->
+  <section class="cc" id="cc4">
+    <h2><span class="num">CC4</span>Replication: re-create, then improve, an ONS chart</h2>
+    <p class="task">The original is the Office for National Statistics time-series chart for CPI inflation (series D7G7). Below it: my replica in Vega-Lite, matching the ONS title, axes and colours, then my improved version.</p>
+    <figure class="original">
+      <img src="portfolio/images/cc4_ons_original.png" alt="Original ONS line chart of the CPI annual rate of inflation, all items, from 1989"
+           onerror="this.onerror=null; this.closest('figure').querySelector('.missing').hidden=false; this.hidden=true;">
+      <p class="missing" hidden>Save the ONS chart image as <code>portfolio/images/cc4_ons_original.png</code>. It is the chart on <a href="https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23">the ONS D7G7 page</a> (use “Download this chart”, PNG).</p>
+      <figcaption>Original: ONS, CPI annual rate 00: all items (D7G7). Open Government Licence v3.0.</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:22px">
+      <figure class="cell"><p class="label">(a) Replica</p><div id="chart7" class="plot"></div></figure>
+      <figure class="cell"><p class="label">(b) Improved</p><div id="chart8" class="plot"></div></figure>
+    </div>
+    <!-- WRITE: what you changed, max 25 words. Facts: plain-English title instead of the ONS code title; shorter 2016-2026 window; 2% target line with shading above target; peak (11.1%, Oct 2022) and latest (3.6%, Oct 2026) labelled; lighter gridlines. -->
+    <p class="prose ph">What I changed and why (25 words max).</p>
+  </section>
+
+  <!-- ===================== CC5 ===================== -->
+  <section class="cc" id="cc5">
+    <h2><span class="num">CC5</span>Accessing data: (1) API, (2) scraper</h2>
+
+    <h3>(1) API: NESO Carbon Intensity API, called live</h3>
+    <figure class="cell"><p class="label">(a) Data requested from the API each time the page loads</p><div id="chart9" class="plot"></div></figure>
+    <p class="prose" style="margin-top:14px"><b>Final URL used in the chart</b></p>
+    <pre class="url">https://api.carbonintensity.org.uk/generation</pre>
+    <!-- WRITE a, b, c in your own words. Facts:
+         a) base URL https://api.carbonintensity.org.uk ; run by NESO (National Energy System Operator); no key or sign-up; CC BY 4.0; docs https://carbon-intensity.github.io/api-definitions
+         b) endpoint /generation = current half hour; /generation/{from}/{to} with ISO 8601 times (e.g. 2026-12-01T00:00Z) for a period; regional data under /regional (e.g. /regional/scotland); a plain GET, no parameters needed for the current mix
+         c) JSON. Not tidy: one object {"data": {"from", "to", "generationmix": [ {"fuel", "perc"} x 9 ]}} - the nine fuels sit in a nested list, so the spec reads property "data" then uses a flatten transform to get one row per fuel; times are UTC strings; perc is % of generation. -->
+    <ol class="api" type="a">
+      <li><b>Base URL</b><span class="ph">Describe the base URL in my own words.</span></li>
+      <li><b>Elements needed to call the data</b><span class="ph">The endpoint and any parameters, in my own words.</span></li>
+      <li><b>The data that comes back</b><span class="ph">Format, structure, and whether it is tidy, in my own words.</span></li>
+    </ol>
+    <p><button type="button" id="show-response" data-url="https://api.carbonintensity.org.uk/generation">Show the raw response</button></p>
+    <pre class="response" id="api-response" hidden></pre>
+
+    <h3>(2) Scraper: GOV.UK minimum wage tables</h3>
+    <p class="links"><a class="button" href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc5_scraper_minimum_wage.ipynb">Open the scraper in Google Colab</a></p>
+    <figure class="cell" style="margin-top:16px"><p class="label">(b) Pick an age band in the menu to highlight it</p><div id="chart10" class="plot"></div></figure>
+    <!-- WRITE: comment, max 25 words. Facts: source gov.uk/national-minimum-wage-rates (HTML tables only, no download); requests + pandas.read_html; headings changed as the National Living Wage age fell 25 -> 23 (2021) -> 21 (2024), so headings are mapped to five consistent bands; reshaped wide -> long (year, band, rate). -->
+    <p class="prose ph">My comment on the source, the cleaning and the challenges (25 words max).</p>
+  </section>
+
+  <!-- ===================== CC6 ===================== -->
+  <section class="cc" id="cc6">
+    <h2><span class="num">CC6</span>Loops: a UK devolution dashboard</h2>
+    <p class="task">Six time-series charts of long-term sickness, one per nation or region, on their own page. A Python loop downloads the six series from the Nomis API as JSON files; the dashboard reads them as raw GitHub files, and one JavaScript loop embeds all six charts.</p>
+    <p class="links"><a class="button" href="DevolutionDashboard.html">Open the devolution dashboard</a> <a class="button" href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc6_devolution_loop.ipynb">Open the download loop in Google Colab</a></p>
+    <ul class="areas" aria-label="Areas on the dashboard">
+      <li>Scotland</li><li>Wales</li><li>Northern Ireland</li><li>England</li><li>London</li><li>United Kingdom</li>
+    </ul>
+    <dl class="facts">
+      <dt>Measure</dt><dd>People aged 16–64 who are economically inactive because of long-term sickness or disability, as a % of all economically inactive people aged 16–64</dd>
+      <dt>Data</dt><dd>ONS Annual Population Survey (Nomis dataset NM_17_5), rolling 12-month periods</dd>
+      <dt>Raw files</dt><dd><a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/scotland.json">scotland.json</a>, <a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/wales.json">wales.json</a>, <a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/northern_ireland.json">northern_ireland.json</a>, <a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/england.json">england.json</a>, <a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/london.json">london.json</a>, <a href="https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/united_kingdom.json">united_kingdom.json</a></dd>
+    </dl>
+  </section>
+
+  <!-- ===================== CC7 ===================== -->
+  <section class="cc" id="cc7">
+    <h2><span class="num">CC7</span>Maps: a coordinates map and a choropleth</h2>
+    <p class="task">Greater Manchester, a mayoral strategic authority with devolved health and social care spending since 2016, and Wales, a devolved nation. Both use Mercator projections of ONS local authority boundaries (GeoJSON).</p>
+    <p class="links"><a class="button" href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc7_gm_gp_practices.ipynb">Open the GP practices notebook in Google Colab</a></p>
+    <div class="grid2">
+      <figure class="cell"><p class="label">(a) Coordinates map: hover a practice</p><div id="chart17" class="plot"></div></figure>
+      <figure class="cell"><p class="label">(b) Choropleth: hover a local authority</p><div id="chart18" class="plot"></div></figure>
+    </div>
+    <dl class="facts">
+      <dt>Map (a)</dt><dd>Every GP practice in the ten boroughs from NHS England’s monthly register, sized by registered patients; coordinates from postcodes.io; names from the NHS Organisation Data Service API</dd>
+      <dt>Map (b)</dt><dd>Census 2021 Welsh language results (ONS and Welsh Government), joined to the boundaries with a <code>lookup</code> on the local authority code</dd>
+    </dl>
+  </section>
+
+  <!-- ===================== CC8 ===================== -->
+  <section class="cc" id="cc8">
+    <h2><span class="num">CC8</span>Big data: a story from millions of prices</h2>
+    <p class="task">AutoCPI daily supermarket prices (Davies and McEvoy 2024; Davies and Hellings 2025). The notebook collapses the daily quotes to one price per product per week, then builds a chained index for the largest categories and the distribution of price changes.</p>
+    <p class="links"><a class="button" href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc8_autocpi_big_data.ipynb">Open the AutoCPI notebook in Google Colab</a></p>
+    <figure class="cell" style="margin-top:16px"><p class="label">(a) Click a category in the key to pick it out</p><div id="chart19" class="plot"></div></figure>
+    <figure class="cell" style="margin-top:22px"><p class="label">(b)</p><div id="chart20" class="plot"></div></figure>
+    <!-- WRITE: what you did, max 50 words. Use the numbers the notebook prints: quotes -> product-weeks, categories, share of product-weeks with no change, share of rises, median rise/cut, which category rose most. -->
+    <p class="prose ph">What I did and what it shows (50 words max).</p>
+  </section>
+
+  <!-- ===================== CC9 ===================== -->
+  <section class="cc" id="cc9">
+    <h2><span class="num">CC9</span>Two interactive charts</h2>
+    <p class="task">Chart (a) uses a year slider and a drop-down menu bound to Vega-Lite parameters. Chart (b) uses a drop-down to choose the area and an interval selection (brush) on the lower chart to zoom the upper one.</p>
+    <figure class="cell"><p class="label">(a) Drag the year slider; choose a country to highlight</p><div id="chart21" class="plot"></div></figure>
+    <figure class="cell" style="margin-top:22px"><p class="label">(b) Choose an area, then drag across the lower chart to zoom (double-click to reset)</p><div id="chart22" class="plot"></div></figure>
+  </section>
+
+  <!-- ===================== CC10 ===================== -->
+  <section class="cc" id="cc10">
+    <h2><span class="num">CC10</span>Advanced analysis and machine learning</h2>
+
+    <h3>Advanced analytics: bubble chart with a univariate regression</h3>
+    <figure class="cell"><p class="label">(a) The line and equation are fitted by Vega-Lite's regression transform</p><div id="chart23" class="plot"></div></figure>
+
+    <h3>Machine learning: k-means clustering of electricity systems</h3>
+    <!-- WRITE: hypothesis, max 25 words. E.g. about whether countries fall into a few distinct types of electricity system, and which type the UK belongs to. -->
+    <p class="prose ph"><b>Hypothesis.</b> My hypothesis (25 words max).</p>
+    <p class="links"><a class="button" href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc10_ml_electricity_clusters.ipynb">Open the machine learning notebook in Google Colab</a></p>
+    <dl class="facts">
+      <dt>Method</dt><dd>Unsupervised learning: k-means (scikit-learn) on nine electricity-mix shares for 109 countries in 2024</dd>
+      <dt>X matrix</dt><dd>Shares standardised with <code>StandardScaler</code> (mean 0, s.d. 1); k chosen by silhouette score (k = 6); PCA to two components for the chart</dd>
+      <dt>Data</dt><dd>Our World in Data energy dataset (Ember and Energy Institute), CC BY 4.0</dd>
+    </dl>
+    <figure class="cell" style="margin-top:18px"><p class="label">(b) Click a cluster in the key to pick it out</p><div id="chart24" class="plot"></div></figure>
+    <figure class="cell" style="margin-top:22px"><p class="label">(c)</p><div id="chart25" class="plot"></div></figure>
+    <!-- WRITE: finding, max 25 words. Facts: six clusters (coal and gas; gas-dominated; oil-dominated; mixed gas/nuclear/hydro; hydro-dominated; wind and other renewables); UK clusters with Denmark, Finland, Uruguay, Guatemala, Kenya; silhouette 0.34; two PCs explain 45% of variance. -->
+    <p class="prose ph"><b>Finding.</b> What I find (25 words max).</p>
+  </section>
+
+  <p class="backtop"><a href="#main">Back to the top</a></p>
 </main>
 
 <footer class="site-foot"><div class="wrap">
@@ -46,5 +210,7 @@
   <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io">Code for this site</a>
   <a href="tfl-status.html">Pipeline status</a>
 </div></footer>
+
+<script src="portfolio/portfolio.js"></script>
 </body>
 </html>

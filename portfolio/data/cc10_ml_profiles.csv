@@ -1,0 +1,55 @@
+cluster,source,share
+Coal and gas,Coal,54.6
+Hydro-dominated,Coal,4.2
+Gas-dominated,Coal,4.0
+Wind and other renewables,Coal,3.7
+Oil-dominated,Coal,2.5
+"Mixed: gas, nuclear, hydro",Coal,9.1
+Coal and gas,Gas,14.8
+Hydro-dominated,Gas,7.5
+Gas-dominated,Gas,71.5
+Wind and other renewables,Gas,5.7
+Oil-dominated,Gas,6.0
+"Mixed: gas, nuclear, hydro",Gas,20.1
+Coal and gas,Oil,2.6
+Hydro-dominated,Oil,3.9
+Gas-dominated,Oil,7.9
+Wind and other renewables,Oil,5.9
+Oil-dominated,Oil,68.6
+"Mixed: gas, nuclear, hydro",Oil,2.8
+Coal and gas,Nuclear,1.2
+Hydro-dominated,Nuclear,1.8
+Gas-dominated,Nuclear,2.1
+Wind and other renewables,Nuclear,9.0
+Oil-dominated,Nuclear,0.0
+"Mixed: gas, nuclear, hydro",Nuclear,19.6
+Coal and gas,Hydro,13.5
+Hydro-dominated,Hydro,76.2
+Gas-dominated,Hydro,10.0
+Wind and other renewables,Hydro,19.4
+Oil-dominated,Hydro,9.1
+"Mixed: gas, nuclear, hydro",Hydro,18.1
+Coal and gas,Wind,5.5
+Hydro-dominated,Wind,2.1
+Gas-dominated,Wind,1.4
+Wind and other renewables,Wind,28.3
+Oil-dominated,Wind,1.8
+"Mixed: gas, nuclear, hydro",Wind,14.3
+Coal and gas,Solar,5.5
+Hydro-dominated,Solar,2.0
+Gas-dominated,Solar,2.4
+Wind and other renewables,Solar,4.7
+Oil-dominated,Solar,9.8
+"Mixed: gas, nuclear, hydro",Solar,11.2
+Coal and gas,Bioenergy,1.5
+Hydro-dominated,Bioenergy,0.9
+Gas-dominated,Bioenergy,0.7
+Wind and other renewables,Bioenergy,15.5
+Oil-dominated,Bioenergy,1.7
+"Mixed: gas, nuclear, hydro",Bioenergy,4.7
+Coal and gas,Other renewables,2.3
+Hydro-dominated,Other renewables,2.3
+Gas-dominated,Other renewables,0.7
+Wind and other renewables,Other renewables,23.4
+Oil-dominated,Other renewables,2.1
+"Mixed: gas, nuclear, hydro",Other renewables,4.9

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Replica of the ONS time series chart for CPI annual rate (series D7G7)",
+  "title": {
+    "text": "CPI ANNUAL RATE 00: ALL ITEMS 2015=100",
+    "anchor": "start",
+    "fontSize": 14,
+    "fontWeight": 700,
+    "color": "#222222",
+    "offset": 14
+  },
+  "width": 380,
+  "height": 230,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Open Sans, Arial, Helvetica, sans-serif",
+    "axis": {
+      "labelColor": "#414042",
+      "titleColor": "#414042",
+      "labelFontSize": 11,
+      "gridColor": "#D9D9D9",
+      "domainColor": "#B3B3B3",
+      "tickColor": "#B3B3B3"
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc4_cpi_d7g7.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "color": "#206095",
+        "strokeWidth": 1.6
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "format": "%Y",
+            "tickCount": 8,
+            "grid": false,
+            "labelAngle": 0
+          }
+        },
+        "y": {
+          "field": "cpi",
+          "type": "quantitative",
+          "title": "%",
+          "axis": {
+            "titleAngle": 0,
+            "titleAlign": "left",
+            "titleAnchor": "end",
+            "titleY": -10,
+            "titleX": -4,
+            "tickCount": 6
+          }
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "format": "%b %Y",
+            "title": "Month"
+          },
+          {
+            "field": "cpi",
+            "title": "%"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": "Source: Office for National Statistics"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 0,
+        "y": 258,
+        "fontSize": 10,
+        "color": "#707071"
+      },
+      "encoding": {
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ]
+}

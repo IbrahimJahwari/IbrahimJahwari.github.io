@@ -1,0 +1,343 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "UK minimum wage hourly rates by age band, 2019 to 2027",
+  "title": {
+    "text": "UK minimum wage rates by age band, 2019–2027",
+    "subtitle": [
+      "£ per hour from 1 April. 2027 rates announced. Source: GOV.UK, scraped with Python",
+      ""
+    ]
+  },
+  "width": 380,
+  "height": 240,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc5_minimum_wage_tidy.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          2019,
+          2027
+        ]
+      },
+      "axis": {
+        "format": "d",
+        "grid": false,
+        "tickCount": 9
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2,
+        "point": {
+          "size": 22,
+          "filled": true
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "rate_gbp",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          },
+          "axis": {
+            "labelExpr": "'£' + datum.label",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "labelOverlap": false
+          }
+        },
+        "color": {
+          "field": "band",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "National Living Wage",
+              "21 to 22/24",
+              "18 to 20",
+              "Under 18",
+              "Apprentice"
+            ],
+            "range": [
+              "#2F6DB5",
+              "#7FA6D6",
+              "#D2601A",
+              "#8E3A93",
+              "#8A909C"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "columns": 2,
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 3,
+            "labelLimit": 200
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "From April"
+          },
+          {
+            "field": "band",
+            "title": "Band"
+          },
+          {
+            "field": "rate_gbp",
+            "title": "£ per hour",
+            "format": ".2f"
+          },
+          {
+            "field": "status",
+            "title": "Status"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "band_pick == 'All' || datum.band == band_pick",
+            "value": 1
+          },
+          "value": 0.12
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year <= 2026"
+        }
+      ]
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2,
+        "strokeDash": [
+          3,
+          3
+        ],
+        "point": {
+          "size": 22,
+          "filled": true
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "rate_gbp",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          },
+          "axis": {
+            "labelExpr": "'£' + datum.label",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "labelOverlap": false
+          }
+        },
+        "color": {
+          "field": "band",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "National Living Wage",
+              "21 to 22/24",
+              "18 to 20",
+              "Under 18",
+              "Apprentice"
+            ],
+            "range": [
+              "#2F6DB5",
+              "#7FA6D6",
+              "#D2601A",
+              "#8E3A93",
+              "#8A909C"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "From April"
+          },
+          {
+            "field": "band",
+            "title": "Band"
+          },
+          {
+            "field": "rate_gbp",
+            "title": "£ per hour",
+            "format": ".2f"
+          },
+          {
+            "field": "status",
+            "title": "Status"
+          }
+        ],
+        "opacity": {
+          "condition": {
+            "test": "band_pick == 'All' || datum.band == band_pick",
+            "value": 1
+          },
+          "value": 0.12
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.year >= 2026"
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.band == 'National Living Wage' && (datum.year == 2019 || datum.year == 2021 || datum.year == 2024)"
+        },
+        {
+          "calculate": "'Age ' + datum.nlw_age + '+'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -11,
+        "fontSize": 10,
+        "color": "#2F6DB5"
+      },
+      "encoding": {
+        "y": {
+          "field": "rate_gbp",
+          "type": "quantitative",
+          "axis": {
+            "labelExpr": "'£' + datum.label",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "labelOverlap": false
+          },
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          }
+        },
+        "text": {
+          "field": "lab"
+        },
+        "opacity": {
+          "condition": {
+            "test": "band_pick == 'All' || band_pick == 'National Living Wage'",
+            "value": 1
+          },
+          "value": 0
+        }
+      }
+    }
+  ],
+  "params": [
+    {
+      "name": "band_pick",
+      "value": "All",
+      "bind": {
+        "input": "select",
+        "name": "Highlight ",
+        "options": [
+          "All",
+          "National Living Wage",
+          "21 to 22/24",
+          "18 to 20",
+          "Under 18",
+          "Apprentice"
+        ],
+        "labels": [
+          "All age bands",
+          "National Living Wage",
+          "21 to 22 (21 to 24 before 2021)",
+          "18 to 20",
+          "Under 18",
+          "Apprentice"
+        ]
+      }
+    }
+  ]
+}

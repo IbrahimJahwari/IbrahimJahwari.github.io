@@ -1,0 +1,75 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "title": {
+    "text": "Has debt finally stopped rising?",
+    "subtitle": [
+      "Global total debt outstanding, by sector. Source: IMF",
+      ""
+    ],
+    "subtitleFontStyle": "italic",
+    "subtitleFontSize": 10,
+    "anchor": "start",
+    "color": "black"
+  },
+  "view": {
+    "stroke": "transparent"
+  },
+  "width": 300,
+  "height": 300,
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc1_global_debt.csv"
+  },
+  "transform": [
+    {
+      "fold": [
+        "hh",
+        "nfc",
+        "gov"
+      ],
+      "as": [
+        "var",
+        "val"
+      ]
+    }
+  ],
+  "mark": {
+    "type": "area"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "val",
+      "title": null,
+      "type": "quantitative",
+      "axis": {
+        "format": ".0%",
+        "gridColor": "lightgray",
+        "zindex": 0,
+        "gridWidth": 0.5
+      }
+    },
+    "color": {
+      "field": "var",
+      "type": "nominal",
+      "legend": {
+        "orient": "top-left",
+        "columns": 1,
+        "labelExpr": "{'hh':'Households','gov':'Governments','nfc':'Companies'}[datum.label]"
+      },
+      "scale": {
+        "scheme": "viridis"
+      },
+      "title": null
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "CO2 emissions per person against GDP per person, by country, with a year slider and a country menu",
+  "title": {
+    "text": "CO2 emissions and income per person, by country",
+    "subtitle": [
+      "CO2 per person (tonnes) against GDP per person, countries with 5m+ people. Bubble size: population. Source: Our World in Data",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 560,
+  "height": 340,
+  "data": {
+    "url": "portfolio/data/cc9_co2_gdp_by_year.csv"
+  },
+  "params": [
+    {
+      "name": "year",
+      "value": 2022,
+      "bind": {
+        "input": "range",
+        "min": 1990,
+        "max": 2022,
+        "step": 1,
+        "name": "Year "
+      }
+    },
+    {
+      "name": "pick",
+      "value": "United Kingdom",
+      "bind": {
+        "input": "select",
+        "options": [
+          "United Kingdom",
+          "United States",
+          "China",
+          "India",
+          "Germany",
+          "France",
+          "Japan",
+          "Brazil",
+          "Saudi Arabia",
+          "Nigeria",
+          "Poland",
+          "South Africa"
+        ],
+        "name": "Highlight "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.year == year"
+    },
+    {
+      "calculate": "datum.country == pick",
+      "as": "picked"
+    },
+    {
+      "calculate": "datum.picked ? 1 : 0",
+      "as": "front"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "gdp_pc",
+      "type": "quantitative",
+      "title": "GDP per person (international $, 2011 prices, log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          500,
+          150000
+        ]
+      },
+      "axis": {
+        "values": [
+          1000,
+          3000,
+          10000,
+          30000,
+          100000
+        ],
+        "format": "~s",
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "co2_per_capita",
+      "type": "quantitative",
+      "title": "CO2 per person (tonnes, log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          0.02,
+          50
+        ]
+      },
+      "axis": {
+        "values": [
+          0.03,
+          0.1,
+          0.3,
+          1,
+          3,
+          10,
+          30
+        ],
+        "format": "~g"
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "size": {
+          "field": "pop_m",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              12,
+              1600
+            ],
+            "domain": [
+              5,
+              1450
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.picked",
+            "value": "#D2601A"
+          },
+          "value": "#2F6DB5"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.picked",
+            "value": 1
+          },
+          "value": 0.35
+        },
+        "order": {
+          "field": "front",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "gdp_pc",
+            "title": "GDP per person ($)",
+            "format": ",.0f"
+          },
+          {
+            "field": "co2_per_capita",
+            "title": "CO2 per person (t)",
+            "format": ".1f"
+          },
+          {
+            "field": "pop_m",
+            "title": "Population (m)",
+            "format": ",.1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.picked"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 12,
+        "dy": -10,
+        "fontSize": 12,
+        "fontWeight": 700,
+        "color": "#D2601A"
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "y"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "baseline": "bottom",
+        "x": {
+          "expr": "width"
+        },
+        "y": {
+          "expr": "height"
+        },
+        "dy": -4,
+        "fontSize": 44,
+        "fontWeight": 700,
+        "color": "#D5D8DE"
+      },
+      "encoding": {
+        "x": null,
+        "y": null,
+        "text": {
+          "field": "y"
+        }
+      }
+    }
+  ]
+}

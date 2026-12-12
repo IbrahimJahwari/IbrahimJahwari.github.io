@@ -1,0 +1,228 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "k-means clusters of 109 countries' 2024 electricity mixes, shown on the first two principal components",
+  "title": {
+    "text": "Six kinds of electricity system: k-means clusters, 2024",
+    "subtitle": [
+      "109 countries placed by the first two principal components of their electricity mix. Bubble size: total generation.",
+      "PC1 rises with wind, bioenergy and other renewables; PC2 rises with hydro and falls with gas. Source: Our World in Data",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 520,
+  "height": 340,
+  "data": {
+    "url": "portfolio/data/cc10_ml_clusters.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "pc1",
+      "type": "quantitative",
+      "title": "PC1 (28% of variance)",
+      "axis": {
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "pc2",
+      "type": "quantitative",
+      "title": "PC2 (17% of variance)"
+    }
+  },
+  "layer": [
+    {
+      "params": [
+        {
+          "name": "pickCluster",
+          "select": {
+            "type": "point",
+            "fields": [
+              "cluster"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "color": {
+          "field": "cluster",
+          "type": "nominal",
+          "title": "Cluster (click to pick one)",
+          "scale": {
+            "domain": [
+              "Coal and gas",
+              "Gas-dominated",
+              "Oil-dominated",
+              "Mixed: gas, nuclear, hydro",
+              "Hydro-dominated",
+              "Wind and other renewables"
+            ],
+            "range": [
+              "#5B6272",
+              "#D2601A",
+              "#9C6B30",
+              "#8E3A93",
+              "#2F6DB5",
+              "#2E9C7A"
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "symbolOpacity": 1
+          }
+        },
+        "size": {
+          "field": "electricity_generation",
+          "type": "quantitative",
+          "scale": {
+            "type": "sqrt",
+            "range": [
+              20,
+              1300
+            ]
+          },
+          "legend": null
+        },
+        "opacity": {
+          "condition": {
+            "param": "pickCluster",
+            "value": 0.85
+          },
+          "value": 0.1
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "cluster",
+            "title": "Cluster"
+          },
+          {
+            "field": "electricity_generation",
+            "title": "Generation (TWh)",
+            "format": ",.0f"
+          },
+          {
+            "field": "coal_share_elec",
+            "title": "Coal (%)"
+          },
+          {
+            "field": "gas_share_elec",
+            "title": "Gas (%)"
+          },
+          {
+            "field": "nuclear_share_elec",
+            "title": "Nuclear (%)"
+          },
+          {
+            "field": "hydro_share_elec",
+            "title": "Hydro (%)"
+          },
+          {
+            "field": "wind_share_elec",
+            "title": "Wind (%)"
+          },
+          {
+            "field": "solar_share_elec",
+            "title": "Solar (%)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "country",
+            "oneOf": [
+              "China",
+              "United States",
+              "France",
+              "Norway",
+              "Russia",
+              "Denmark",
+              "Saudi Arabia"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -6,
+        "fontSize": 10.5
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
+        },
+        "color": {
+          "value": "#5B6272"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -7,
+        "fontSize": 11.5,
+        "fontWeight": "bold",
+        "color": "#1E2330"
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Weekly chained price index by product category, built from AutoCPI daily supermarket prices",
+  "title": {
+    "text": "Supermarket prices by category, AutoCPI",
+    "subtitle": [
+      "Weekly chained index (geometric mean of week-on-week price changes), first week = 100. Click a category in the key to pick it out.",
+      "Source: AutoCPI daily prices (Davies and McEvoy 2024; Davies and Hellings 2025), my calculations",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 540,
+  "height": 280,
+  "data": {
+    "url": "portfolio/data/cc8_category_index.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#B9BDC6",
+        "strokeDash": [
+          3,
+          3
+        ]
+      },
+      "data": {
+        "values": [
+          {
+            "y": 100
+          }
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "params": [
+        {
+          "name": "cat",
+          "select": {
+            "type": "point",
+            "fields": [
+              "category"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "title": null,
+          "axis": {
+            "format": "%b %Y",
+            "grid": false,
+            "tickCount": 6
+          }
+        },
+        "y": {
+          "field": "index",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "zero": false
+          }
+        },
+        "color": {
+          "field": "category",
+          "type": "nominal",
+          "title": null,
+          "legend": {
+            "orient": "right"
+          },
+          "scale": {
+            "scheme": "tableau10"
+          }
+        },
+        "strokeWidth": {
+          "condition": {
+            "test": "datum.category == 'All products'",
+            "value": 3.2
+          },
+          "value": 1.6
+        },
+        "opacity": {
+          "condition": {
+            "param": "cat",
+            "value": 1
+          },
+          "value": 0.12
+        },
+        "tooltip": [
+          {
+            "field": "category",
+            "title": "Category"
+          },
+          {
+            "field": "date",
+            "type": "temporal",
+            "format": "%d %b %Y",
+            "title": "Week of"
+          },
+          {
+            "field": "index",
+            "title": "Index",
+            "format": ".1f"
+          },
+          {
+            "field": "n_products",
+            "title": "Products compared",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Average electricity mix in each k-means cluster",
+  "title": {
+    "text": "What each cluster runs on",
+    "subtitle": [
+      "Average share of generation in the cluster's countries, %, 2024. Source: Our World in Data",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 520,
+  "height": 190,
+  "data": {
+    "url": "portfolio/data/cc10_ml_profiles.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "source",
+      "type": "nominal",
+      "sort": [
+        "Coal",
+        "Gas",
+        "Oil",
+        "Nuclear",
+        "Hydro",
+        "Wind",
+        "Solar",
+        "Bioenergy",
+        "Other renewables"
+      ],
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "orient": "top",
+        "ticks": false,
+        "domain": false,
+        "labelLimit": 90,
+        "labelExpr": "datum.label == 'Other renewables' ? 'Other renew.' : datum.label"
+      }
+    },
+    "y": {
+      "field": "cluster",
+      "type": "nominal",
+      "sort": [
+        "Coal and gas",
+        "Gas-dominated",
+        "Oil-dominated",
+        "Mixed: gas, nuclear, hydro",
+        "Hydro-dominated",
+        "Wind and other renewables"
+      ],
+      "title": null,
+      "axis": {
+        "ticks": false,
+        "domain": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "color": {
+          "field": "share",
+          "type": "quantitative",
+          "scale": {
+            "scheme": "blues",
+            "domain": [
+              0,
+              80
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "cluster"
+          },
+          {
+            "field": "source"
+          },
+          {
+            "field": "share",
+            "title": "Average share (%)"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 10.5
+      },
+      "encoding": {
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.share > 45",
+            "value": "white"
+          },
+          "value": "#1E2330"
+        }
+      }
+    }
+  ]
+}

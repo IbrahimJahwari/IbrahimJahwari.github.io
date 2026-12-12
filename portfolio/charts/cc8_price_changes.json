@@ -1,0 +1,186 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Distribution of week-on-week supermarket price changes in the AutoCPI data",
+  "title": {
+    "text": "When supermarket prices move, how far do they move?",
+    "subtitle": [
+      "Week-on-week price changes across all products, share of product-weeks in each 2-point band. Changes beyond ±40% are grouped at the ends.",
+      "Source: AutoCPI daily prices, my calculations",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 540,
+  "height": 240,
+  "data": {
+    "url": "portfolio/data/cc8_price_changes.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "binSpacing": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "bin_start",
+          "bin": {
+            "binned": true,
+            "step": 2
+          },
+          "type": "quantitative",
+          "title": "Price change on the week (%)",
+          "axis": {
+            "values": [
+              -40,
+              -30,
+              -20,
+              -10,
+              0,
+              10,
+              20,
+              30,
+              40
+            ],
+            "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'"
+          }
+        },
+        "x2": {
+          "field": "bin_end"
+        },
+        "y": {
+          "field": "share",
+          "type": "quantitative",
+          "title": null,
+          "axis": {
+            "format": ".1%"
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.bin_start < 0",
+            "value": "#2F6DB5"
+          },
+          "value": "#D2601A"
+        },
+        "tooltip": [
+          {
+            "field": "bin_start",
+            "title": "From (%)"
+          },
+          {
+            "field": "bin_end",
+            "title": "To (%)"
+          },
+          {
+            "field": "share",
+            "title": "Share of product-weeks",
+            "format": ".2%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "aggregate": [
+            {
+              "op": "max",
+              "field": "share_unchanged",
+              "as": "u"
+            }
+          ]
+        },
+        {
+          "calculate": "'No change in ' + format(datum.u, '.0%') + ' of product-weeks (not shown)'",
+          "as": "t"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 4,
+        "y": 2,
+        "fontSize": 12,
+        "fontWeight": 700,
+        "color": "#1E2330"
+      },
+      "encoding": {
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": "Cuts",
+            "x": -20
+          },
+          {
+            "t": "Rises",
+            "x": 20
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "baseline": "top",
+        "y": 22,
+        "fontStyle": "italic",
+        "fontSize": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.x < 0",
+            "value": "#2F6DB5"
+          },
+          "value": "#D2601A"
+        }
+      }
+    }
+  ]
+}

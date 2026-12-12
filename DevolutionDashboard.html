@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='white' stroke='%231E2330' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="portfolio/portfolio.css">
+  <title>UK devolution dashboard | Ibrahim Al Jahwari</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="wrap">
+  <p class="brand"><a href="index.html">Ibrahim Al Jahwari</a></p>
+  <nav aria-label="Site"><ul>
+    <li><a href="project.html">PP434 Project</a></li>
+    <li><a href="portfolio.html" aria-current="page">PP434 Portfolio</a></li>
+  </ul></nav>
+</div></header>
+
+<main id="main" class="wrap">
+  <div class="pagehead">
+    <h1>UK devolution dashboard</h1>
+    <p class="intro">Long-term sickness as a reason for being out of work, in the three devolved nations, England and London, with the UK for comparison. PP434 coding challenge 6: <a href="portfolio.html#cc6">back to the portfolio</a>.</p>
+  </div>
+
+  <div class="controls">
+    <label for="compare">Comparison line
+      <select id="compare">
+        <option value="united_kingdom">United Kingdom</option>
+        <option value="england">England</option>
+        <option value="none">None</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="dash">
+    <div class="tile"><div id="dash1" class="plot"></div></div>
+    <div class="tile"><div id="dash2" class="plot"></div></div>
+    <div class="tile"><div id="dash3" class="plot"></div></div>
+    <div class="tile"><div id="dash4" class="plot"></div></div>
+    <div class="tile"><div id="dash5" class="plot"></div></div>
+    <div class="tile"><div id="dash6" class="plot"></div></div>
+  </div>
+
+  <dl class="facts" style="margin-top:28px">
+    <dt>Measure</dt><dd>People aged 16–64 who are economically inactive because of long-term sickness or disability, as a % of all economically inactive people aged 16–64. Rolling 12-month periods. Shading: the 2020 pandemic</dd>
+    <dt>Source</dt><dd>ONS Annual Population Survey via the Nomis API (dataset NM_17_5), Open Government Licence</dd>
+    <dt>Download</dt><dd>A Python loop saves the six series as JSON: <a href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc6_devolution_loop.ipynb">Colab notebook</a>. The charts read them as raw files from <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/tree/main/portfolio/data/devolution">portfolio/data/devolution</a></dd>
+    <dt>Embedding</dt><dd>One function, <code>makeSpec()</code>, writes a Vega-Lite spec for any area; one loop calls <code>vegaEmbed</code> six times (see the source of this page)</dd>
+  </dl>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <a href="https://www.linkedin.com/in/ibrahimaljahwari/">LinkedIn</a>
+  <a href="https://github.com/IbrahimJahwari">GitHub</a>
+  <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io">Code for this site</a>
+  <a href="tfl-status.html">Pipeline status</a>
+</div></footer>
+
+<script>
+  // The six JSON files saved by the Colab loop, read as raw GitHub files.
+  // (When the page is opened locally rather than on github.io, the same files are read from the folder instead.)
+  const RAW = "https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/main/portfolio/data/devolution/";
+  const BASE = location.hostname.endsWith("github.io") ? RAW : "portfolio/data/devolution/";
+
+  const series = [
+    {slug: "scotland", name: "Scotland", note: "Scottish Parliament since 1999"},
+    {slug: "wales", name: "Wales", note: "Senedd (Welsh Parliament) since 1999"},
+    {slug: "northern_ireland", name: "Northern Ireland", note: "Northern Ireland Assembly since 1998"},
+    {slug: "england", name: "England", note: "No parliament of its own; combined-authority mayors since 2017"},
+    {slug: "london", name: "London", note: "Greater London Authority since 2000"},
+    {slug: "united_kingdom", name: "United Kingdom", note: "Whole of the UK"}
+  ];
+  const pandemic = [{start: "2020-03-01", end: "2021-06-30"}];
+
+  // Each file holds {"data": [{"date": "2025-12-15", "period": "Jan 2025-Dec 2025", "value": 30.8}, ...]}
+  const dataFor = slug => ({url: BASE + slug + ".json", format: {type: "json", property: "data", parse: {date: "date"}}});
+  const latest = [
+    {window: [{op: "lag", field: "value", param: 4, as: "yearago"}, {op: "row_number", as: "n"}], sort: [{field: "date", order: "ascending"}]},
+    {joinaggregate: [{op: "max", field: "n", as: "last"}]},
+    {filter: "datum.n == datum.last"},
+    {calculate: "(datum.value >= datum.yearago ? '+' : '') + format(datum.value - datum.yearago, '.1f') + ' points on a year'", as: "change"}
+  ];
+
+  function makeSpec(s, compareSlug) {
+    const layers = [
+      {data: {values: pandemic}, mark: {type: "rect", color: "#EEEFF2"},
+       encoding: {x: {field: "start", type: "temporal"}, x2: {field: "end"}}}
+    ];
+    if (compareSlug !== "none" && compareSlug !== s.slug) {
+      layers.push({data: dataFor(compareSlug), mark: {type: "line", color: "#B9BDC6", strokeWidth: 1.6},
+                   encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"}}});
+    }
+    layers.push({data: dataFor(s.slug), mark: {type: "line", color: "#8E3A93", strokeWidth: 2.2},
+                 encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"},
+                            tooltip: [{field: "period", title: "12 months to"}, {field: "value", title: s.name + " (%)", format: ".1f"}]}});
+    layers.push({data: dataFor(s.slug), transform: latest,
+                 mark: {type: "text", align: "left", dx: 4, fontSize: 11, fontWeight: 700, color: "#8E3A93"},
+                 encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"},
+                            text: {field: "value", type: "quantitative", format: ".0f"}}});
+    layers.push({data: dataFor(s.slug), transform: latest,
+                 mark: {type: "text", align: "right", baseline: "top", x: {expr: "width"}, y: 0, fontSize: 10.5, color: "#5B6272"},
+                 encoding: {text: {field: "change"}}});
+    return {
+      $schema: "https://vega.github.io/schema/vega-lite/v6.json",
+      description: "Long-term sick as a share of the economically inactive aged 16-64, " + s.name,
+      title: {text: s.name, subtitle: s.note},
+      width: "container", height: 170,
+      config: {background: "white", view: {stroke: "transparent"},
+               font: "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+               title: {anchor: "start", fontSize: 15, fontWeight: 700, color: "#1E2330", subtitleColor: "#5B6272",
+                       subtitleFontSize: 10.5, subtitleFontStyle: "italic", offset: 8},
+               axis: {labelColor: "#5B6272", gridColor: "#E2E4E9", domainColor: "#B9BDC6", tickColor: "#B9BDC6", labelFontSize: 10.5}},
+      encoding: {
+        x: {type: "temporal", title: null, axis: {format: "%Y", tickCount: 4, grid: false}},
+        y: {type: "quantitative", title: null, scale: {domain: [0, 50]}, axis: {labelExpr: "datum.label + '%'", values: [0, 10, 20, 30, 40, 50]}}
+      },
+      layer: layers
+    };
+  }
+
+  // One loop embeds all six charts
+  function drawAll() {
+    const compareSlug = document.getElementById("compare").value;
+    for (let i = 0; i < series.length; i++) {
+      vegaEmbed("#dash" + (i + 1), makeSpec(series[i], compareSlug), {actions: false});
+    }
+  }
+
+  // Vega draws an empty chart if a file is missing, so check the files are there first
+  Promise.all(series.map(s => fetch(BASE + s.slug + ".json", {method: "HEAD"}).then(r => r.ok).catch(() => false)))
+    .then(found => {
+      if (found.every(Boolean)) {
+        document.getElementById("compare").addEventListener("change", drawAll);
+        drawAll();
+      } else {
+        document.querySelector(".dash").innerHTML = '<p class="missing">The six data files are not in <code>portfolio/data/devolution/</code> yet. ' +
+          'Run the <a href="https://colab.research.google.com/github/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/portfolio/notebooks/cc6_devolution_loop.ipynb">download loop</a> in Colab and upload the files it saves.</p>';
+      }
+    });
+</script>
+</body>
+</html>

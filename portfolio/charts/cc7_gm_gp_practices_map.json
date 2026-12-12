@@ -1,0 +1,232 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Coordinates map of GP practices in the ten Greater Manchester boroughs, sized by registered patients",
+  "title": {
+    "text": "Greater Manchester: GP practices",
+    "subtitle": [
+      "Each circle is a practice, sized by registered patients. Sources: NHS England, postcodes.io, ONS boundaries",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 400,
+  "height": 350,
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "format": {
+          "type": "json",
+          "property": "features"
+        },
+        "url": "portfolio/data/cc7_gm_boroughs.geojson"
+      },
+      "transform": [
+        {
+          "filter": {
+            "field": "properties.LAD21CD",
+            "oneOf": [
+              "E08000001",
+              "E08000002",
+              "E08000003",
+              "E08000004",
+              "E08000005",
+              "E08000006",
+              "E08000007",
+              "E08000008",
+              "E08000009",
+              "E08000010"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "fill": "#EEEFF2",
+        "stroke": "white",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.LAD21NM",
+            "title": "Borough"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "portfolio/data/cc7_gm_gp_practices.csv",
+        "format": {
+          "type": "csv"
+        }
+      },
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "count",
+              "as": "n_practices"
+            },
+            {
+              "op": "sum",
+              "field": "patients",
+              "as": "boro_patients"
+            }
+          ],
+          "groupby": [
+            "borough"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "longitude": {
+          "field": "long",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "size": {
+          "field": "patients",
+          "type": "quantitative",
+          "title": "Registered patients",
+          "scale": {
+            "range": [
+              6,
+              260
+            ]
+          },
+          "legend": {
+            "orient": "bottom-left",
+            "format": "~s",
+            "values": [
+              5000,
+              15000,
+              30000
+            ]
+          }
+        },
+        "color": {
+          "value": "#2F6DB5"
+        },
+        "opacity": {
+          "value": 0.65
+        },
+        "tooltip": [
+          {
+            "field": "practice_name",
+            "title": "Practice"
+          },
+          {
+            "field": "postcode",
+            "title": "Postcode"
+          },
+          {
+            "field": "borough",
+            "title": "Borough"
+          },
+          {
+            "field": "patients",
+            "title": "Registered patients",
+            "format": ","
+          },
+          {
+            "field": "n_practices",
+            "title": "Practices in the borough"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "format": {
+          "type": "json",
+          "property": "features"
+        },
+        "url": "portfolio/data/cc7_gm_boroughs.geojson"
+      },
+      "transform": [
+        {
+          "filter": {
+            "field": "properties.LAD21CD",
+            "oneOf": [
+              "E08000001",
+              "E08000002",
+              "E08000003",
+              "E08000004",
+              "E08000005",
+              "E08000006",
+              "E08000007",
+              "E08000008",
+              "E08000009",
+              "E08000010"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": 700,
+        "color": "#5B6272",
+        "dy": -12
+      },
+      "encoding": {
+        "longitude": {
+          "field": "properties.LONG",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "properties.LAT",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.LAD21NM"
+        }
+      }
+    }
+  ]
+}

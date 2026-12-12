@@ -1,0 +1,110 @@
+country,iso_code,cluster,pc1,pc2,electricity_generation,coal_share_elec,gas_share_elec,oil_share_elec,nuclear_share_elec,hydro_share_elec,wind_share_elec,solar_share_elec,biofuel_share_elec,other_renewables_share_elec
+Algeria,DZA,Gas-dominated,-1.737,-1.426,96.4,0.0,98.6,0.3,0.0,0.0,0.0,1.0,0.0,0.0
+Angola,AGO,Hydro-dominated,-0.996,1.503,15.6,0.0,9.0,17.3,0.0,70.6,0.0,2.8,0.3,0.3
+Argentina,ARG,Gas-dominated,-0.317,-0.477,152.5,0.9,53.7,4.2,6.9,19.5,10.6,2.6,1.7,1.7
+Australia,AUS,Coal and gas,0.586,-1.162,281.6,45.2,17.4,2.3,0.0,4.6,11.6,17.8,1.1,1.1
+Austria,AUT,"Mixed: gas, nuclear, hydro",1.172,0.945,78.5,0.0,9.6,4.2,0.0,58.3,11.6,10.4,6.0,6.0
+Azerbaijan,AZE,Gas-dominated,-1.61,-0.94,27.8,0.0,88.0,0.3,0.0,10.8,0.3,0.3,0.4,0.4
+Bangladesh,BGD,Gas-dominated,-1.479,-1.077,101.7,19.9,65.9,12.3,0.0,0.7,0.0,1.2,0.0,0.0
+Belarus,BLR,Gas-dominated,-0.678,-1.09,45.8,0.0,58.9,3.7,34.2,0.9,0.4,0.6,1.2,1.2
+Belgium,BEL,"Mixed: gas, nuclear, hydro",1.934,-1.199,76.0,0.0,18.6,5.0,41.1,0.7,18.5,11.3,4.7,4.7
+Bolivia,BOL,Gas-dominated,-0.585,-0.342,13.5,0.0,64.5,1.5,0.0,24.4,3.5,3.0,3.1,3.1
+Bosnia and Herzegovina,BIH,Coal and gas,-0.669,0.765,15.5,58.7,0.0,1.0,0.0,35.2,2.4,2.5,0.3,0.3
+Brazil,BRA,"Mixed: gas, nuclear, hydro",1.734,0.985,745.7,2.2,6.5,1.8,2.1,55.4,14.5,9.6,7.8,7.8
+Bulgaria,BGR,"Mixed: gas, nuclear, hydro",1.382,-0.87,38.3,22.9,5.3,0.7,41.2,7.3,3.8,14.3,4.5,4.5
+Cameroon,CMR,Hydro-dominated,-1.127,1.593,7.3,0.0,22.0,4.8,0.0,72.0,0.0,0.6,0.6,0.6
+Canada,CAN,Hydro-dominated,-0.216,1.016,636.8,3.9,17.2,1.1,13.4,53.9,7.4,1.5,1.5,1.5
+Chile,CHL,"Mixed: gas, nuclear, hydro",1.764,-0.532,88.6,15.3,14.3,0.4,0.0,29.3,11.8,22.8,5.6,6.2
+China,CHN,Coal and gas,0.437,-0.214,10086.9,57.8,3.2,0.9,4.5,13.4,9.9,8.3,2.1,2.1
+Colombia,COL,Hydro-dominated,-0.534,1.005,89.1,12.6,22.2,3.9,0.0,54.8,0.2,3.8,2.5,2.5
+Congo,COG,Gas-dominated,-1.505,-0.518,5.5,0.0,73.8,5.3,0.0,20.1,0.0,0.2,0.5,0.5
+Costa Rica,CRI,Hydro-dominated,0.779,2.179,11.0,0.0,0.0,0.1,0.0,72.7,11.3,0.8,0.5,15.1
+Cote d'Ivoire,CIV,Gas-dominated,-1.398,-0.216,10.8,0.0,70.9,0.2,0.0,27.8,0.0,0.2,0.9,0.9
+Croatia,HRV,"Mixed: gas, nuclear, hydro",1.309,0.662,15.3,5.2,21.3,0.1,0.0,44.0,17.5,5.4,6.5,6.5
+Cuba,CUB,Oil-dominated,-0.897,-0.888,19.4,0.0,13.6,82.3,0.0,0.6,0.4,1.2,1.8,1.8
+Czechia,CZE,"Mixed: gas, nuclear, hydro",1.385,-0.375,72.8,36.4,5.2,0.7,40.8,3.7,0.9,4.9,7.4,7.4
+Democratic Republic of Congo,COD,Hydro-dominated,-0.329,1.457,15.9,0.0,0.0,0.0,0.0,84.2,0.0,15.8,0.1,0.1
+Denmark,DNK,Wind and other renewables,6.687,-0.511,35.1,5.0,2.6,3.2,0.0,0.1,58.2,10.8,20.1,20.1
+Dominican Republic,DOM,Coal and gas,-0.492,-0.801,24.0,30.0,29.1,22.1,0.0,6.1,5.4,6.4,0.9,0.9
+Ecuador,ECU,Hydro-dominated,-0.881,1.682,32.7,0.0,2.9,24.6,0.0,70.4,0.7,0.1,1.2,1.2
+Egypt,EGY,Gas-dominated,-1.416,-1.183,237.4,0.0,81.3,7.5,0.0,6.1,2.6,2.6,0.0,0.0
+Ethiopia,ETH,Hydro-dominated,-0.929,2.602,25.2,0.0,0.0,0.0,0.0,96.9,2.8,0.2,0.0,0.2
+Finland,FIN,Wind and other renewables,3.489,0.232,82.6,1.0,1.0,2.7,39.5,17.3,24.8,1.1,12.6,12.6
+France,FRA,"Mixed: gas, nuclear, hydro",0.999,-0.478,561.8,0.2,3.2,1.7,67.7,12.7,8.1,4.4,1.9,2.0
+Georgia,GEO,Hydro-dominated,-1.199,1.845,13.9,0.0,20.2,0.0,0.0,79.0,0.6,0.2,0.0,0.0
+Germany,DEU,"Mixed: gas, nuclear, hydro",3.211,-0.851,496.0,21.4,15.8,4.1,0.0,4.8,28.5,14.9,10.3,10.3
+Ghana,GHA,Gas-dominated,-1.484,0.053,24.3,0.0,61.4,2.3,0.0,35.4,0.0,0.7,0.1,0.1
+Greece,GRC,"Mixed: gas, nuclear, hydro",1.042,-1.59,57.1,5.7,37.7,7.3,0.0,6.3,22.0,19.7,1.2,1.2
+Guatemala,GTM,Wind and other renewables,3.803,1.5,15.8,15.8,0.0,15.8,0.0,39.9,2.3,1.8,22.2,24.3
+Honduras,HND,Oil-dominated,1.193,0.161,12.5,0.5,0.0,44.1,0.0,30.4,6.0,9.5,6.7,9.5
+Hong Kong,HKG,Gas-dominated,-1.358,-0.942,37.4,33.7,64.1,1.2,0.0,0.0,0.0,0.6,0.4,0.4
+Hungary,HUN,"Mixed: gas, nuclear, hydro",1.703,-1.732,38.0,6.4,18.8,1.2,42.2,0.6,1.8,24.2,4.8,4.8
+India,IND,Coal and gas,-0.132,-0.269,2036.5,74.5,2.8,0.2,2.7,7.7,4.0,7.0,1.1,1.1
+Indonesia,IDN,Coal and gas,0.445,0.128,371.5,61.5,18.5,1.9,0.0,7.3,0.1,0.4,5.7,10.3
+Iran,IRN,Gas-dominated,-1.652,-1.15,395.8,0.2,85.9,6.7,1.9,4.8,0.3,0.2,0.0,0.0
+Iraq,IRQ,Gas-dominated,-1.537,-1.1,149.7,0.0,53.0,45.4,0.0,1.3,0.0,0.3,0.0,0.0
+Ireland,IRL,"Mixed: gas, nuclear, hydro",1.42,-1.014,31.1,2.0,48.6,2.9,0.0,2.5,37.3,3.5,3.2,3.2
+Israel,ISR,Gas-dominated,-0.875,-1.692,80.4,14.3,71.4,0.5,0.0,0.0,0.6,13.1,0.1,0.1
+Italy,ITA,"Mixed: gas, nuclear, hydro",1.165,-0.654,267.6,1.5,44.3,4.0,0.0,19.9,8.3,13.5,6.4,8.6
+Japan,JPN,Coal and gas,0.294,-0.749,1016.4,32.2,34.1,2.5,8.4,7.8,1.1,9.5,4.5,4.5
+Jordan,JOR,Gas-dominated,-0.352,-1.905,23.7,0.0,62.0,13.9,0.0,0.1,7.4,16.6,0.0,0.0
+Kazakhstan,KAZ,Coal and gas,-0.886,-0.311,118.5,54.0,29.3,1.5,0.0,9.5,4.1,1.6,0.0,0.0
+Kenya,KEN,Wind and other renewables,3.802,1.218,13.3,0.0,0.0,8.5,0.0,23.4,16.4,5.0,1.5,46.8
+Kuwait,KWT,Gas-dominated,-1.476,-1.192,92.5,0.0,62.1,35.7,0.0,0.0,2.0,0.2,0.0,0.0
+Kyrgyzstan,KGZ,Hydro-dominated,-1.092,2.382,15.8,9.7,1.2,0.3,0.0,88.8,0.0,0.0,0.0,0.0
+Laos,LAO,Hydro-dominated,-1.029,2.052,52.3,23.3,0.0,0.0,0.0,76.5,0.0,0.2,0.1,0.1
+Lebanon,LBN,Oil-dominated,0.372,-1.679,5.3,0.0,0.0,56.2,0.0,13.1,0.2,30.0,0.6,0.6
+Libya,LBY,Gas-dominated,-1.664,-1.253,34.6,0.0,74.5,25.4,0.0,0.0,0.0,0.0,0.0,0.0
+Malaysia,MYS,Coal and gas,-0.981,-0.145,198.1,43.1,36.0,0.6,0.0,17.4,0.0,2.1,0.9,0.9
+Mali,MLI,Oil-dominated,-0.868,-0.381,6.0,0.0,0.0,80.5,0.0,15.4,0.0,2.9,1.2,1.2
+Mexico,MEX,Gas-dominated,-0.493,-1.172,355.2,3.5,62.4,9.5,3.5,6.6,5.6,7.2,1.7,1.7
+Moldova,MDA,Gas-dominated,-1.369,-1.182,6.1,0.0,85.7,3.6,0.0,5.3,3.5,1.6,0.3,0.3
+Mongolia,MNG,Coal and gas,-0.494,-0.26,8.8,84.7,0.0,6.5,0.0,0.7,5.8,2.4,0.0,0.0
+Morocco,MAR,Coal and gas,0.164,-0.585,42.4,61.7,10.2,3.6,0.0,1.9,16.7,5.7,0.1,0.1
+Mozambique,MOZ,Hydro-dominated,-1.063,2.005,19.8,0.0,15.8,0.8,0.0,82.4,0.0,0.4,0.7,0.7
+Myanmar,MMR,Gas-dominated,-1.132,0.607,21.7,5.5,46.1,0.6,0.0,46.1,0.0,0.6,1.2,1.2
+Nepal,NPL,Hydro-dominated,-1.048,2.623,11.1,0.0,0.0,0.0,0.0,98.8,0.1,1.1,0.0,0.0
+Netherlands,NLD,"Mixed: gas, nuclear, hydro",2.167,-1.555,122.3,6.1,36.2,4.0,2.9,0.1,27.4,17.8,5.5,5.5
+New Zealand,NZL,Hydro-dominated,1.328,1.674,44.0,2.7,9.8,1.5,0.0,53.3,9.8,0.8,1.8,22.1
+Nigeria,NGA,Gas-dominated,-1.575,-0.391,37.6,0.0,75.0,0.0,0.0,24.5,0.0,0.3,0.2,0.2
+North Korea,PRK,Hydro-dominated,-1.002,1.624,27.1,34.1,0.0,2.6,0.0,62.7,0.0,0.6,0.0,0.0
+Norway,NOR,Hydro-dominated,-0.558,2.307,157.1,0.0,0.9,0.5,0.0,88.8,9.3,0.3,0.2,0.2
+Oman,OMN,Gas-dominated,-1.506,-1.548,49.1,0.0,91.2,3.9,0.0,0.0,0.2,4.7,0.0,0.0
+Pakistan,PAK,"Mixed: gas, nuclear, hydro",-0.137,-0.545,175.0,13.9,25.1,10.7,13.1,21.9,2.9,11.3,1.0,1.0
+Panama,PAN,Hydro-dominated,-0.432,0.653,13.4,3.7,20.8,7.4,0.0,53.1,7.1,7.4,0.4,0.4
+Paraguay,PRY,Hydro-dominated,-0.99,2.712,42.4,0.0,0.0,0.0,0.0,99.4,0.0,0.0,0.6,0.6
+Peru,PER,Hydro-dominated,-0.901,0.831,59.3,0.0,39.2,0.7,0.0,54.0,3.5,1.6,1.0,1.0
+Philippines,PHL,Coal and gas,-0.053,0.087,124.2,63.9,14.5,1.1,0.0,8.1,1.2,1.7,1.1,9.5
+Poland,POL,Coal and gas,1.19,-0.713,172.1,54.3,11.9,2.6,0.0,1.2,15.0,10.3,4.6,4.6
+Portugal,PRT,"Mixed: gas, nuclear, hydro",2.838,-0.124,47.3,0.0,11.9,2.9,0.0,31.5,30.3,15.0,7.9,8.4
+Puerto Rico,PRI,Oil-dominated,-1.053,-1.069,20.0,16.0,27.0,51.0,0.0,0.2,0.9,4.8,0.0,0.0
+Qatar,QAT,Gas-dominated,-1.539,-1.526,56.7,0.0,96.0,0.0,0.0,0.0,0.0,3.8,0.2,0.2
+Romania,ROU,"Mixed: gas, nuclear, hydro",0.287,-0.115,52.7,13.4,19.0,0.3,20.7,26.9,12.2,6.5,0.9,0.9
+Russia,RUS,Gas-dominated,-1.049,-0.327,1209.3,17.8,45.1,1.1,17.8,17.4,0.4,0.2,0.1,0.1
+Senegal,SEN,Oil-dominated,-0.223,-1.03,7.6,1.3,0.3,78.6,0.0,4.1,5.4,8.9,1.4,1.4
+Serbia,SRB,Coal and gas,-0.603,0.61,37.0,62.9,4.7,0.4,0.0,27.3,3.4,0.4,0.9,0.9
+Slovakia,SVK,"Mixed: gas, nuclear, hydro",1.014,-0.164,29.5,1.8,9.8,2.7,61.8,16.4,0.0,2.3,5.4,5.4
+South Africa,ZAF,Coal and gas,-0.226,-0.49,247.5,83.6,0.0,0.8,3.2,0.4,4.5,7.4,0.2,0.2
+South Korea,KOR,"Mixed: gas, nuclear, hydro",0.191,-0.826,625.4,30.5,28.5,1.1,30.2,0.7,0.5,5.2,3.3,3.3
+Spain,ESP,"Mixed: gas, nuclear, hydro",1.73,-1.306,280.9,0.9,18.6,3.7,19.4,12.2,22.1,20.7,2.2,2.2
+Sudan,SDN,Hydro-dominated,-0.936,1.903,14.8,0.0,0.0,20.3,0.0,77.9,0.0,1.1,0.7,0.7
+Sweden,SWE,"Mixed: gas, nuclear, hydro",1.965,0.639,172.2,0.0,0.1,1.1,29.4,37.5,23.5,2.4,5.9,5.9
+Switzerland,CHE,Hydro-dominated,0.112,0.986,78.4,0.0,0.3,1.6,30.6,57.3,0.2,7.2,1.3,2.7
+Syria,SYR,Gas-dominated,-1.5,-1.037,24.9,0.0,52.3,44.2,0.0,3.0,0.0,0.4,0.1,0.1
+Taiwan,TWN,Coal and gas,-0.658,-0.911,288.6,40.1,43.3,1.5,4.2,1.5,3.6,5.2,0.7,0.7
+Tajikistan,TJK,Hydro-dominated,-1.101,2.55,22.2,4.5,0.9,0.0,0.0,94.6,0.0,0.0,0.0,0.0
+Tanzania,TZA,Gas-dominated,-1.364,-0.051,8.8,0.0,62.8,4.3,0.0,31.7,0.0,0.5,0.8,0.8
+Thailand,THA,Gas-dominated,0.154,-0.827,199.5,16.7,68.3,0.1,0.0,3.2,1.7,2.7,7.2,7.2
+Tunisia,TUN,Gas-dominated,-1.54,-1.472,21.4,0.0,94.5,1.1,0.0,0.0,1.7,2.6,0.0,0.0
+Turkey,TUR,Coal and gas,0.543,-0.03,341.2,35.6,18.5,0.3,0.0,21.9,10.7,7.5,2.5,5.5
+Turkmenistan,TKM,Gas-dominated,-1.797,-1.388,33.0,0.0,100.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Uganda,UGA,Hydro-dominated,0.681,2.384,5.8,0.0,0.0,2.9,0.0,86.1,0.0,2.9,8.1,8.1
+United Kingdom,GBR,Wind and other renewables,3.634,-0.613,284.2,0.7,30.4,4.0,14.3,2.0,29.3,5.2,14.1,14.1
+United States,USA,"Mixed: gas, nuclear, hydro",0.058,-1.002,4391.0,14.9,42.6,0.7,17.8,5.4,10.3,6.9,1.1,1.5
+Uruguay,URY,Wind and other renewables,5.777,1.019,13.4,0.0,0.0,1.1,0.0,33.7,38.6,4.2,22.4,22.4
+Uzbekistan,UZB,Gas-dominated,-1.314,-0.997,81.5,7.0,75.2,1.8,0.0,10.1,2.3,3.6,0.0,0.0
+Venezuela,VEN,Hydro-dominated,-1.142,2.37,80.1,0.0,4.5,4.4,0.0,91.1,0.0,0.0,0.0,0.0
+Vietnam,VNM,Coal and gas,-0.331,0.189,303.6,50.3,7.2,0.2,0.0,29.2,4.2,8.5,0.3,0.3
+Yemen,YEM,Oil-dominated,-0.722,-1.349,5.2,0.0,1.1,87.6,0.0,0.0,0.0,11.2,0.0,0.0
+Zambia,ZMB,Hydro-dominated,-0.959,2.282,19.7,10.8,0.0,1.7,0.0,86.2,0.0,0.9,0.4,0.4
+Zimbabwe,ZWE,Coal and gas,-0.751,1.492,10.3,42.9,0.0,0.0,0.0,55.6,0.0,0.4,1.2,1.2

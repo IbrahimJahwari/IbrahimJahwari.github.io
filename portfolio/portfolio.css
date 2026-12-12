@@ -1,0 +1,65 @@
+/* portfolio.css - styles for portfolio.html and DevolutionDashboard.html only.
+   Colours and fonts come from assets/site.css, so the pages match the rest of the site. */
+
+/* ---- index table of the ten challenges ---- */
+.intro { max-width: 68ch; color: var(--ink2); margin: 0 0 18px; }
+table.index { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: .95rem; }
+table.index caption { text-align: left; font-weight: 700; padding: 0 0 8px; }
+table.index th { text-align: left; font-size: .85rem; color: var(--ink3); font-weight: 700; padding: 6px 10px 6px 0; border-bottom: 2px solid var(--ink); }
+table.index td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.index td:first-child { white-space: nowrap; font-weight: 700; }
+table.index td:last-child { color: var(--ink2); white-space: nowrap; }
+@media (max-width: 640px) { table.index td:last-child, table.index th:last-child { display: none; } table.index td:first-child { white-space: normal; } }
+
+/* ---- one section per challenge ---- */
+section.cc { padding: 44px 0 8px; border-top: 4px solid var(--ink); margin-top: 40px; }
+section.cc > h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.2; }
+section.cc > h2 .num { flex: none; display: inline-grid; place-items: center; min-width: 3.1rem; height: 2.1rem; padding: 0 6px;
+  border: 2px solid var(--ink); border-radius: 6px; font-size: 1rem; font-variant-numeric: tabular-nums; }
+section.cc h3 { margin: 26px 0 6px; font-size: 1.12rem; }
+.task { margin: 0 0 18px; color: var(--ink2); max-width: 72ch; font-size: .97rem; }
+
+/* ---- a chart and everything that documents it ---- */
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 22px 28px; align-items: start; }
+figure.cell { margin: 0; padding-top: 10px; border-top: 1px solid var(--rule); min-width: 0; }
+figure.cell .label { margin: 0 0 8px; font-size: .85rem; font-weight: 700; color: var(--ink3); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: .88rem; }
+.meta a { color: #1D4E89; }
+details.code { margin-top: 6px; font-size: .88rem; }
+details.code > summary { cursor: pointer; color: var(--ink2); padding: 4px 0; }
+details.code pre, pre.url, pre.response { margin: 6px 0 0; max-height: 340px; overflow: auto; padding: 10px 12px; background: #F6F7F9;
+  border: 1px solid var(--rule); border-radius: 6px; font-size: .8rem; line-height: 1.45; white-space: pre; }
+pre.url { max-height: none; white-space: pre-wrap; word-break: break-all; font-size: .86rem; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 14px 0 0; padding: 10px 12px;
+  background: #F6F7F9; border-radius: 6px; font-size: .9rem; max-width: 88ch; }
+.facts dt { font-weight: 700; color: var(--ink2); }
+.facts dd { margin: 0; }
+.prose.ph { display: block; padding: .45em .7em; }
+ol.api { max-width: 72ch; padding-left: 1.4em; }
+ol.api li { margin: 0 0 8px; }
+ol.api b { display: block; }
+figure.original { margin: 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+figure.original img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); }
+figure.original figcaption { color: var(--ink2); font-size: .9rem; margin-top: 6px; }
+.missing { padding: 14px; border: 1px dashed var(--ink3); border-radius: 6px; color: var(--ink2); font-size: .95rem; max-width: 60ch; }
+.missing code { font-size: .88em; }
+.button { display: inline-block; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 6px; text-decoration: none; font-weight: 700; }
+.button:hover { background: var(--usual); }
+.areas { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; list-style: none; margin: 14px 0 0; font-size: .92rem; }
+.areas li { padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+.vega-bindings { font-size: .9rem; color: var(--ink2); margin-top: 6px; }
+.vega-bindings .vega-bind { display: inline-flex; align-items: center; gap: 6px; margin: 4px 18px 0 0; }
+.vega-bindings select { padding: 3px 6px; }
+.backtop { margin-top: 36px; font-size: .92rem; }
+
+/* ---- devolution dashboard: six charts in a 3 x 2 grid ---- */
+.dash { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 26px; margin-top: 18px; }
+.dash .tile { min-width: 0; padding-top: 10px; border-top: 1px solid var(--rule); }
+@media (max-width: 900px) { .dash { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 580px) { .dash { grid-template-columns: 1fr; } }
+[hidden] { display: none !important; }
+/* on a phone, a chart that is still wider than the screen scrolls inside its own box, not the whole page */
+.plot { max-width: 100%; overflow-x: auto; }
+.vega-bindings, .vega-bindings .vega-bind { max-width: 100%; flex-wrap: wrap; }
+.vega-bindings input[type=range] { max-width: 60vw; }
+.task, .facts dd, .meta, .intro { overflow-wrap: anywhere; }

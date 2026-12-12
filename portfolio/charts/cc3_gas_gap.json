@@ -1,0 +1,447 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "UK gas production and consumption since 1970, with a reader-set scenario for the next twelve years",
+  "title": {
+    "text": "UK gas: home production, demand and a scenario to 2036",
+    "subtitle": [
+      "Terawatt-hours. Solid: actual. Dashed: scenario set with the sliders. Source: Energy Institute, via Our World in Data",
+      ""
+    ]
+  },
+  "width": 380,
+  "height": 240,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc3_uk_oil_gas.csv"
+  },
+  "params": [
+    {
+      "name": "fall",
+      "value": 5,
+      "bind": {
+        "input": "range",
+        "min": 0,
+        "max": 15,
+        "step": 0.5,
+        "name": "Fall in UK gas output each year (%) "
+      }
+    },
+    {
+      "name": "demand",
+      "value": -2,
+      "bind": {
+        "input": "range",
+        "min": -5,
+        "max": 2,
+        "step": 0.5,
+        "name": "Change in UK gas demand each year (%) "
+      }
+    }
+  ],
+  "encoding": {
+    "x": {
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          1970,
+          2036
+        ]
+      },
+      "axis": {
+        "format": "d",
+        "grid": false,
+        "tickCount": 7
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "max(datum.gas_consumption, datum.gas_production)",
+          "as": "top"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#D2601A",
+        "opacity": 0.13
+      },
+      "encoding": {
+        "x": {
+          "field": "year"
+        },
+        "y": {
+          "field": "gas_production",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1200
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "y2": {
+          "field": "top"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "fold": [
+            "gas_production",
+            "gas_consumption"
+          ],
+          "as": [
+            "series",
+            "twh"
+          ]
+        },
+        {
+          "calculate": "datum.series == 'gas_production' ? 'UK production' : 'UK consumption'",
+          "as": "Series"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.2
+      },
+      "encoding": {
+        "x": {
+          "field": "year"
+        },
+        "y": {
+          "field": "twh",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              1200
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "Series",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "UK production",
+              "UK consumption"
+            ],
+            "range": [
+              "#D2601A",
+              "#8A909C"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "stroke",
+            "symbolStrokeWidth": 3
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "Series"
+          },
+          {
+            "field": "twh",
+            "title": "TWh",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "sequence(0, 13)",
+          "as": "k"
+        },
+        {
+          "flatten": [
+            "k"
+          ]
+        },
+        {
+          "calculate": "datum.last + datum.k",
+          "as": "pyear"
+        },
+        {
+          "calculate": "datum.gas_production * pow(1 - fall / 100, datum.k)",
+          "as": "pprod"
+        },
+        {
+          "calculate": "datum.gas_consumption * pow(1 + demand / 100, datum.k)",
+          "as": "pcons"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#D2601A",
+        "opacity": 0.07
+      },
+      "encoding": {
+        "x": {
+          "field": "pyear"
+        },
+        "y": {
+          "field": "pprod",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1200
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "y2": {
+          "field": "pcons"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "sequence(0, 13)",
+          "as": "k"
+        },
+        {
+          "flatten": [
+            "k"
+          ]
+        },
+        {
+          "calculate": "datum.last + datum.k",
+          "as": "pyear"
+        },
+        {
+          "calculate": "datum.gas_production * pow(1 - fall / 100, datum.k)",
+          "as": "pprod"
+        },
+        {
+          "calculate": "datum.gas_consumption * pow(1 + demand / 100, datum.k)",
+          "as": "pcons"
+        },
+        {
+          "fold": [
+            "pprod",
+            "pcons"
+          ],
+          "as": [
+            "series",
+            "twh"
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2,
+        "strokeDash": [
+          4,
+          3
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "pyear"
+        },
+        "y": {
+          "field": "twh",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1200
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "series",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "pprod",
+              "pcons"
+            ],
+            "range": [
+              "#D2601A",
+              "#8A909C"
+            ]
+          },
+          "legend": null
+        },
+        "detail": {
+          "field": "series"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "year",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "datum.year == datum.last"
+        },
+        {
+          "calculate": "sequence(0, 13)",
+          "as": "k"
+        },
+        {
+          "flatten": [
+            "k"
+          ]
+        },
+        {
+          "calculate": "datum.last + datum.k",
+          "as": "pyear"
+        },
+        {
+          "calculate": "datum.gas_production * pow(1 - fall / 100, datum.k)",
+          "as": "pprod"
+        },
+        {
+          "calculate": "datum.gas_consumption * pow(1 + demand / 100, datum.k)",
+          "as": "pcons"
+        },
+        {
+          "filter": "datum.k == 12"
+        },
+        {
+          "calculate": "'Imports: ' + format(max(0, 1 - datum.pprod / datum.pcons), '.0%') + ' of demand in ' + datum.pyear",
+          "as": "lab"
+        },
+        {
+          "calculate": "(datum.pprod + datum.pcons) / 2",
+          "as": "mid"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -2,
+        "fontSize": 11,
+        "fontWeight": 700,
+        "color": "#1E2330"
+      },
+      "encoding": {
+        "x": {
+          "field": "pyear"
+        },
+        "y": {
+          "field": "mid",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1200
+            ]
+          },
+          "axis": {
+            "format": ",.0f",
+            "tickCount": 5
+          }
+        },
+        "text": {
+          "field": "lab"
+        }
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "color": "independent"
+    }
+  }
+}

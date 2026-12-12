@@ -1,0 +1,292 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Change in GDP against change in CO2 emissions, 2005 to 2022, with a fitted OLS line and its equation",
+  "title": {
+    "text": "Growth and emissions, 2005–2022: a regression across 97 countries",
+    "subtitle": [
+      "% change in real GDP (x) and territorial CO2 emissions (y). Bubble size: population. Line: OLS fit.",
+      "Excludes 24 low-base outliers (changes above +200%). Source: Our World in Data",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "width": 560,
+  "height": 340,
+  "data": {
+    "url": "portfolio/data/cc10_decoupling_2005_2022.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "gdp_change",
+      "type": "quantitative",
+      "title": "Change in GDP, 2005–2022 (%)",
+      "scale": {
+        "domain": [
+          -70,
+          200
+        ],
+        "nice": false
+      },
+      "axis": {
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "co2_change",
+      "type": "quantitative",
+      "title": "Change in CO2 emissions (%)",
+      "scale": {
+        "domain": [
+          -70,
+          200
+        ],
+        "nice": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "x": -70,
+            "x2": 0,
+            "y": 0,
+            "y2": -70
+          },
+          {
+            "x": 0,
+            "x2": 200,
+            "y": 0,
+            "y2": -70
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.x == 0"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "color": "#EAF1FA"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "x2": {
+          "field": "x2"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "y2"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "t": "Grew and cut emissions",
+            "x": 196,
+            "y": -62
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "fontSize": 11,
+        "color": "#2F6DB5",
+        "fontStyle": "italic"
+      },
+      "encoding": {
+        "x": {
+          "field": "x",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#B9BDC6"
+      },
+      "data": {
+        "values": [
+          {
+            "z": 0
+          }
+        ]
+      },
+      "encoding": {
+        "y": {
+          "field": "z",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "circle",
+        "stroke": "white",
+        "strokeWidth": 0.6
+      },
+      "encoding": {
+        "size": {
+          "field": "pop_m",
+          "type": "quantitative",
+          "scale": {
+            "range": [
+              15,
+              1400
+            ]
+          },
+          "legend": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.country == 'United Kingdom'",
+            "value": "#D2601A"
+          },
+          "value": "#2F6DB5"
+        },
+        "opacity": {
+          "condition": {
+            "test": "datum.country == 'United Kingdom'",
+            "value": 1
+          },
+          "value": 0.45
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "gdp_change",
+            "title": "GDP change (%)"
+          },
+          {
+            "field": "co2_change",
+            "title": "CO2 change (%)"
+          },
+          {
+            "field": "co2_pc_2022",
+            "title": "CO2 per person, 2022 (t)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "fontWeight": 700,
+        "color": "#D2601A"
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "co2_change",
+          "on": "gdp_change",
+          "extent": [
+            -60,
+            200
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "color": "#1E2330",
+        "strokeWidth": 1.8
+      }
+    },
+    {
+      "transform": [
+        {
+          "regression": "co2_change",
+          "on": "gdp_change",
+          "params": true
+        },
+        {
+          "calculate": "'y = ' + format(datum.coef[0], '.1f') + ' + ' + format(datum.coef[1], '.2f') + 'x,   R² = ' + format(datum.rSquared, '.2f')",
+          "as": "eq"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "x": 6,
+        "y": 4,
+        "fontSize": 12,
+        "color": "#1E2330"
+      },
+      "encoding": {
+        "x": null,
+        "y": null,
+        "text": {
+          "field": "eq"
+        }
+      }
+    }
+  ]
+}

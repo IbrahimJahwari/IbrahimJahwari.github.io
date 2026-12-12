@@ -1,0 +1,221 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Live generation mix of Great Britain's electricity, from the NESO Carbon Intensity API",
+  "title": {
+    "text": "Where Great Britain's electricity is coming from right now",
+    "subtitle": [
+      "Share of generation in the current half hour, %. Live from the NESO Carbon Intensity API",
+      ""
+    ]
+  },
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "https://api.carbonintensity.org.uk/generation",
+    "format": {
+      "type": "json",
+      "property": "data"
+    }
+  },
+  "vconcat": [
+    {
+      "width": 420,
+      "height": 230,
+      "transform": [
+        {
+          "flatten": [
+            "generationmix"
+          ]
+        },
+        {
+          "calculate": "datum.generationmix.fuel",
+          "as": "fuel"
+        },
+        {
+          "calculate": "datum.generationmix.perc",
+          "as": "perc"
+        },
+        {
+          "calculate": "upper(slice(datum.fuel, 0, 1)) + slice(datum.fuel, 1)",
+          "as": "Fuel"
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rank"
+            }
+          ],
+          "sort": [
+            {
+              "field": "perc",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "calculate": "indexof(['wind','solar','nuclear','hydro','biomass'], datum.fuel) >= 0 ? 'Renewables and nuclear' : (indexof(['gas','coal'], datum.fuel) >= 0 ? 'Fossil fuels' : 'Imports and other')",
+          "as": "Group"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "bar",
+            "height": {
+              "band": 0.72
+            },
+            "cornerRadiusEnd": 2
+          },
+          "encoding": {
+            "y": {
+              "field": "Fuel",
+              "type": "nominal",
+              "sort": {
+                "field": "rank",
+                "op": "min",
+                "order": "ascending"
+              },
+              "title": null,
+              "axis": {
+                "ticks": false,
+                "domain": false,
+                "labelPadding": 6
+              }
+            },
+            "x": {
+              "field": "perc",
+              "type": "quantitative",
+              "title": null,
+              "axis": {
+                "labelExpr": "datum.value + '%'",
+                "tickCount": 5
+              }
+            },
+            "color": {
+              "field": "Group",
+              "type": "nominal",
+              "title": null,
+              "scale": {
+                "domain": [
+                  "Renewables and nuclear",
+                  "Fossil fuels",
+                  "Imports and other"
+                ],
+                "range": [
+                  "#2F6DB5",
+                  "#D2601A",
+                  "#B9BDC6"
+                ]
+              },
+              "legend": {
+                "orient": "top",
+                "direction": "horizontal",
+                "offset": 6
+              }
+            },
+            "tooltip": [
+              {
+                "field": "Fuel"
+              },
+              {
+                "field": "perc",
+                "title": "Share of generation (%)",
+                "format": ".1f"
+              },
+              {
+                "field": "Group"
+              }
+            ]
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 4,
+            "fontSize": 11,
+            "color": "#1E2330"
+          },
+          "encoding": {
+            "y": {
+              "field": "Fuel",
+              "type": "nominal",
+              "sort": {
+                "field": "rank",
+                "op": "min",
+                "order": "ascending"
+              }
+            },
+            "x": {
+              "field": "perc",
+              "type": "quantitative"
+            },
+            "text": {
+              "field": "perc",
+              "type": "quantitative",
+              "format": ".1f"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 420,
+      "height": 14,
+      "transform": [
+        {
+          "calculate": "'Half hour from ' + timeFormat(toDate(datum.from), '%H:%M') + ' to ' + timeFormat(toDate(datum.to), '%H:%M, %d %b %Y') + ' (local time). The chart calls the API each time the page loads.'",
+          "as": "stamp"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "x": 0,
+        "fontSize": 10.5,
+        "fontStyle": "italic",
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "text": {
+          "field": "stamp"
+        }
+      }
+    }
+  ],
+  "spacing": 8
+}

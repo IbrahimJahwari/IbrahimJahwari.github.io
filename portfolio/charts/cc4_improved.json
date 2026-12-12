@@ -1,0 +1,343 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "UK CPI inflation since October 2016 against the 2% target, with peak and latest values labelled",
+  "title": {
+    "text": "UK inflation against the 2% target, 2016–2026",
+    "subtitle": [
+      "CPI, % change on a year earlier, monthly. Source: ONS (series D7G7)",
+      ""
+    ]
+  },
+  "width": 380,
+  "height": 230,
+  "config": {
+    "background": "white",
+    "view": {
+      "stroke": "transparent"
+    },
+    "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
+    "title": {
+      "anchor": "start",
+      "fontSize": 15,
+      "color": "#1E2330",
+      "subtitleColor": "#5B6272",
+      "subtitleFontSize": 11,
+      "subtitleFontStyle": "italic",
+      "subtitlePadding": 4,
+      "offset": 12,
+      "fontWeight": 700
+    },
+    "axis": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "titleFontWeight": "normal",
+      "gridColor": "#E2E4E9",
+      "domainColor": "#B9BDC6",
+      "tickColor": "#B9BDC6",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "legend": {
+      "labelColor": "#5B6272",
+      "titleColor": "#5B6272",
+      "labelFontSize": 11
+    }
+  },
+  "data": {
+    "format": {
+      "type": "csv"
+    },
+    "url": "portfolio/data/cc4_cpi_d7g7.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.date >= utc(2016, 9, 1)"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "format": "%Y",
+        "tickCount": 6,
+        "grid": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "calculate": "max(datum.cpi, 2)",
+          "as": "upper"
+        },
+        {
+          "calculate": "2",
+          "as": "target"
+        }
+      ],
+      "mark": {
+        "type": "area",
+        "color": "#D2601A",
+        "opacity": 0.12
+      },
+      "encoding": {
+        "y": {
+          "field": "target",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          }
+        },
+        "y2": {
+          "field": "upper"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#D2601A",
+        "strokeWidth": 2.4
+      },
+      "encoding": {
+        "y": {
+          "field": "cpi",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          }
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "format": "%b %Y",
+            "title": "Month"
+          },
+          {
+            "field": "cpi",
+            "title": "CPI inflation (%)"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 2
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          4,
+          3
+        ],
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          },
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          }
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "y": 2,
+            "date": "2019-11-15",
+            "t": "2% target"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dy": -7,
+        "fontSize": 10.5,
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "y",
+          "type": "quantitative",
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          },
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              12
+            ]
+          }
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "(utcyear(datum.date) == 2022 && utcmonth(datum.date) == 9) || (utcyear(datum.date) == 2026 && utcmonth(datum.date) == 9)"
+        },
+        {
+          "calculate": "utcyear(datum.date) == 2022 ? 'Peak: ' + format(datum.cpi, '.1f') + '% (Oct 2022)' : format(datum.cpi, '.1f') + '% (Oct 2026)'",
+          "as": "label"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 40,
+            "color": "#D2601A"
+          },
+          "encoding": {
+            "y": {
+              "field": "cpi",
+              "type": "quantitative",
+              "axis": {
+                "labelExpr": "datum.label + '%'",
+                "values": [
+                  0,
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "labelOverlap": false
+              },
+              "title": null,
+              "scale": {
+                "domain": [
+                  0,
+                  12
+                ]
+              }
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "dx": -6,
+            "dy": -8,
+            "fontSize": 11,
+            "fontWeight": 700,
+            "color": "#1E2330"
+          },
+          "encoding": {
+            "y": {
+              "field": "cpi",
+              "type": "quantitative",
+              "axis": {
+                "labelExpr": "datum.label + '%'",
+                "values": [
+                  0,
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "labelOverlap": false
+              },
+              "title": null,
+              "scale": {
+                "domain": [
+                  0,
+                  12
+                ]
+              }
+            },
+            "text": {
+              "field": "label"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
