@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-12T00:02:16Z",
- "latest_run_utc": "2026-12-12T00:02:00Z",
- "latest_observation_utc": "2026-12-11T23:56:00.000Z",
- "runs_today": 1,
+ "generated_utc": "2026-12-12T00:16:58Z",
+ "latest_run_utc": "2026-12-12T00:16:00Z",
+ "latest_observation_utc": "2026-12-12T00:11:00.000Z",
+ "runs_today": 2,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.094,
+ "median_crowding": 0.087,
  "lines_not_good_service": [
   "district",
   "jubilee",
