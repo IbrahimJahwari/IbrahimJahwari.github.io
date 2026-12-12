@@ -1,14 +1,13 @@
 {
- "generated_utc": "2026-12-12T07:02:31Z",
- "latest_run_utc": "2026-12-12T07:02:00Z",
- "latest_observation_utc": "2026-12-12T06:56:00.000Z",
- "runs_today": 29,
+ "generated_utc": "2026-12-12T07:16:59Z",
+ "latest_run_utc": "2026-12-12T07:16:00Z",
+ "latest_observation_utc": "2026-12-12T07:11:00.000Z",
+ "runs_today": 30,
  "stations_total": 272,
  "stations_with_data": 173,
- "median_crowding": 0.039,
+ "median_crowding": 0.044,
  "lines_not_good_service": [
   "circle",
-  "district",
   "hammersmith-city",
   "metropolitan",
   "waterloo-city"
