@@ -119,3 +119,20 @@ svg.dl text.axt { font-size: 12.5px; }
 svg.dl .grid { stroke: #ECEEF2; }
 svg.dl .g100 { stroke: var(--rule); }
 svg.dl .rule { stroke: var(--ink3); stroke-dasharray: 2 3; }
+
+/* ---- the frozen / live switch under the page title ---- */
+.version { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 4px 0 10px; font-size: .92rem; }
+.version .vlab { color: var(--ink2); margin-right: 2px; }
+.version a[data-version] { padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink2); text-decoration: none; }
+.version a[data-version]:hover { background: var(--usual); }
+.version a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 700; }
+.livewarn { flex-basis: 100%; margin: 6px 0 0; padding: 9px 12px; border-left: 4px solid var(--warn); background: #FFF4EC; color: var(--ink); max-width: 78ch; }
+.livewarn a { font-weight: 700; }
+
+/* ---- a station found with the search box: its hover box, pinned on the map (Plots 3 and 5) ---- */
+.tip.pin { position: absolute; display: block; z-index: 5; }
+
+/* ---- Plot 4: the legend above the plot (station, line and direction, in the line's colour; dashed for the second station) ---- */
+.lg { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 6px; font-size: .9rem; color: var(--ink2); }
+.lg .sw { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 8px; }
+.lg .sw.dash { border-top-style: dashed; }

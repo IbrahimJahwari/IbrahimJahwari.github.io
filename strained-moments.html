@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plot 7: the most strained moments on the Underground</title>
+<title>Plot 6: the most strained moments on the Underground</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -245,8 +245,8 @@ html.embedded .wrap{padding-top:8px}
 <summary>How expected is built</summary>
 <ul>
 <li>Data: TfL’s live crowding index for every station, trains with a live arrival prediction for every line, line status and station closures, collected every 15 minutes and built into <code>processed/moments.json</code> by <code>code/build.py</code> each day.</li>
-<li>Expected crowding is the same “usual” as Plot 6: each station’s median for the same quarter-hour (plus or minus 15 minutes) on other days of the same type (Monday to Thursday, Friday, Saturday, Sunday), leaving the day itself out. It needs two other days of the type, so early Fridays and weekends have none.</li>
-<li>Expected trains is the usual for that hour and day type, with disrupted hours left out, as in Plot 6.</li>
+<li>Expected crowding is the same “usual” as Plot 5: each station’s median for the same quarter-hour (plus or minus 15 minutes) on other days of the same type (Monday to Thursday, Friday, Saturday, Sunday), leaving the day itself out. It needs two other days of the type, so early Fridays and weekends have none.</li>
+<li>Expected trains is the usual for that hour and day type, with disrupted hours left out, as in Plot 5.</li>
 <li>Closed, exit-only and fully suspended stations are left out of crowding, exactly as in every other plot. Stations that never report show as dashed dots.</li>
 <li>Line and network values are the mean across their stations, for both observed and expected. Each chart is scaled so 100 is the busiest average quarter-hour of the week in the chosen scope.</li>
 <li>The grey band is expected plus or minus two normal spreads, a robust estimate (1.4826 × median absolute deviation) of how far observed usually strays from expected, separately for the morning peak, midday, evening peak and other times.</li>
@@ -731,12 +731,10 @@ a=Math.max(0,Math.min(ND-1,a));b=Math.max(0,Math.min(ND-1,b));if(a>b){var x=a;a=
 state.d0=a;state.d1=b;syncRangeUI();if(go)recompute();}
 function offTxt(m){if(m===0)return 'at the peak';var a=Math.abs(m),h=Math.floor(a/60),r=a%60,tx=(h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'');return tx+(m>0?' after':' before')+' the peak';}
 function resetWindow(){
+/* The window starts as the whole day, 06:00 to 22:00; the two sliders narrow it, and Reset brings the whole day back. */
 var mo=state.moments[state.mi];if(!mo)return;
-var ep=findEp(state.sc,mo.d,mo.t),a=ep?ep.a:Math.max(0,mo.t-4),b=ep?ep.b:mo.t;
-var start=Math.min(a,NT-5),len=Math.max(13,(b+4)-a+1);
-len=Math.max(5,Math.min(len,NT-start));
-state.winStart=start;state.winN=len;state.winCustom=false;
-state.pin=Math.max(start,Math.min(start+len-1,state.pin));}
+state.winStart=0;state.winN=NT;state.winCustom=false;
+state.pin=Math.max(0,Math.min(NT-1,state.pin));}
 function setWin(a,b){a=Math.max(0,Math.min(NT-5,a));b=Math.max(a+4,Math.min(NT-1,b));state.winStart=a;state.winN=b-a+1;state.winCustom=true;state.pin=Math.max(a,Math.min(b,state.pin));scheduleRefresh();}
 function drawTw(){
 var mo=state.moments[state.mi];if(!mo)return;
@@ -748,8 +746,8 @@ function syncCtl(){
 var mo=state.moments[state.mi];if(!mo)return;
 var a=state.winStart,b=state.winStart+state.winN-1,ra=el('twA'),rb=el('twB');
 ra.value=a;rb.value=b;ra.style.zIndex=a>=NT/2?3:1;rb.style.zIndex=a>=NT/2?2:3;
-ra.setAttribute('aria-valuetext',tlabel(a));rb.setAttribute('aria-valuetext',tlabel(b));
-el('twRead').textContent=tlabel(a)+' to '+tlabel(b);
+ra.setAttribute('aria-valuetext',tlabel(a));rb.setAttribute('aria-valuetext',tlabel(b+1));
+el('twRead').textContent=tlabel(a)+' to '+tlabel(b+1);   /* the end of the last quarter-hour shown: the whole day reads 06:00 to 22:00 */
 el('twReset').hidden=!state.winCustom;
 el('legTrains').hidden=!state.showTrains;
 el('showTrains').checked=state.showTrains;

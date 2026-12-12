@@ -12,7 +12,7 @@ Writes  $DATA_DIR/processed/
     controls.json    how many stations were closed or exit-only, by cause, for every weekday and quarter-hour
     typical.json     the typical week for every station (weekday x quarter-hour), as a compact matrix, with the days behind each cell
     recent.json      the last 7 days for every station and line, as compact matrices
-    events.json      every delay, suspension, closure and control, with crowding and trains from 1 hour before to 1 hour after
+    events.json      every delay, suspension, closure and control, with crowding and trains from 15 minutes before to 3 hours after
     strained.json    the most strained moments for the network and each line, over today / this week / this month / all time
     typical_supply.json  trains per hour at every station for the typical week
     strain.json      hours per week each station and line spent under strain, and why
@@ -26,6 +26,11 @@ Writes  $DATA_DIR/processed/
 
 Run by .github/workflows/build.yml once a day, or by hand:
     DATA_DIR=path/to/data-branch python code/build.py
+
+The frozen version (the one the write-up describes) is the same build on the raw files up to one date, written to its own folder:
+    BUILD_END=2026-12-06 BUILD_OUT=processed/static DATA_DIR=path/to/data-branch python code/build.py
+build.yml runs both every day. The raw files up to that date never change, so the frozen files only change if this code does.
+A file whose content is unchanged is not rewritten, so the frozen files are not committed again every day.
 
 Everything is recomputed from the raw files, so the numbers always match the data.
 Tables are {"cols": [...], "rows": [[...], ...]} (about 3x smaller than objects); assets/js/tube.js turns them back.
@@ -72,7 +77,9 @@ import pandas as pd
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get("DATA_DIR") or ROOT / "_data")
-RAW, PROCESSED = DATA / "raw", DATA / "processed"
+RAW = DATA / "raw"
+PROCESSED = DATA / os.environ.get("BUILD_OUT", "processed")          # processed/static for the frozen version
+BUILD_END = os.environ.get("BUILD_END", "")                           # YYYY-MM-DD: use the raw files up to this day only
 LONDON = "Europe/London"
 TUBE = ["bakerloo", "central", "circle", "district", "hammersmith-city", "jubilee",
         "metropolitan", "northern", "piccadilly", "victoria", "waterloo-city"]
@@ -89,7 +96,8 @@ NOT_SERVED = {("940GZZLUWIG", "metropolitan"), ("940GZZLUNDN", "metropolitan")}
 MIN_STATIONS, MIN_LINES = 100, 9     # a slot needs this many stations / lines reporting before its totals are trusted
 RECENT_SLOTS = 7 * 96
 UNPLANNED = {"Fire alert", "Staff unavailable", "Equipment fault", "Lift fault"}
-PRE, POST = 4, 4                     # event windows run from 1 hour before to 1 hour after
+CLEAN_BEFORE, AFTER_MIN = 4, 4       # an event needs good service for the hour before it, and an hour of data after its start
+PRE, POST = 1, 12                    # its profile runs from 15 minutes before to 3 hours after (null past the end of the data)
 ZERO_TYPICAL_MIN = 3                 # an exact-zero crowding reading counts as a feed fault where TfL's typical is at least this (% of record)
 ZERO_HOURS = (6, 23)                 # where TfL has no typical value: zeros from 06:00 to 22:59 (London clock) count as faults
 GLITCH_ZEROS, GLITCH_JUMP = 10, 20   # a quarter-hour is a feed glitch with this many faulty zeros, or this many extra stations answering
@@ -110,8 +118,13 @@ def top_moments(score, cand, k=5, gap=12):
 
 def read(table, cols):
     files = sorted(RAW.glob(f"20*/{table}.csv"))
+    if BUILD_END:
+        files = [f for f in files if f.parent.name <= BUILD_END]
     frames = [pd.read_csv(f, usecols=cols, dtype=str) for f in files]
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=cols)
+    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=cols)
+    if BUILD_END and "run_utc" in df.columns:            # a run after 23:52 would round into the next day's first quarter-hour
+        df = df[df.run_utc.astype(str) < f"{BUILD_END}T23:52:30"]
+    return df
 
 
 def to_local_slot(run_utc):
@@ -147,8 +160,18 @@ def table(df, cols, ndigits=1, keep=()):
 def write(name, payload, quiet=False):
     path = PROCESSED / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **clean(payload)}
-    text = json.dumps(payload, separators=(",", ":"), allow_nan=False)
+    obj = clean(payload)
+    if path.exists():                     # same content as last time: keep the file (and its build time), so git sees no change
+        try:
+            old = json.loads(path.read_text(encoding="utf-8"))
+            old.pop("generated", None)
+            if old == json.loads(json.dumps(obj, allow_nan=False)):
+                if not quiet:
+                    print(f"  {name:16s} unchanged")
+                return
+        except (ValueError, OSError):
+            pass
+    text = json.dumps({"generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **obj}, separators=(",", ":"), allow_nan=False)
     path.write_text(text, encoding="utf-8")
     if not quiet:
         print(f"  {name:16s} {len(text) / 1000:8.1f} KB")
@@ -812,7 +835,10 @@ def main():
     def profile(idx, s_, M):
         if len(idx) == 0:
             return None
-        out = np.nanmean(M[idx, s_ - PRE:s_ + POST + 1], axis=0)
+        cols = np.arange(s_ - PRE, s_ + POST + 1)
+        ok = (cols >= 0) & (cols < NS)
+        out = np.full(len(cols), np.nan)
+        out[ok] = np.nanmean(M[np.ix_(idx, cols[ok])], axis=0)
         return None if np.all(np.isnan(out)) else [None if np.isnan(v) else int(round(v)) for v in out]
 
     def run_len(arr, s_, ok):
@@ -827,8 +853,8 @@ def main():
         near = (~onl) & (D[:, onl].min(axis=1) <= 0.8)
         rings = [np.where(onl)[0], np.where(near)[0], np.where(~onl & ~near)[0]]
         st = STM[li]
-        for s_ in range(PRE, NS - POST):
-            if st[s_] in (1, 2, 3, 4) and st[s_ - 1] == 0 and not (st[s_ - PRE:s_] != 0).any() and 6 <= H[s_] < 22:
+        for s_ in range(CLEAN_BEFORE, NS - AFTER_MIN):
+            if st[s_] in (1, 2, 3, 4) and st[s_ - 1] == 0 and not (st[s_ - CLEAN_BEFORE:s_] != 0).any() and 6 <= H[s_] < 22:
                 nxt = [x for x in st[s_:s_ + 4] if x not in (9, 5)]
                 worst = max(nxt) if nxt else st[s_]
                 key = "minor" if worst == 1 else "severe" if worst == 2 else "susp"
@@ -837,7 +863,7 @@ def main():
                                 "dur": run_len(st, s_, lambda v: v in (1, 2, 3, 4)),
                                 "crowd": [profile(r, s_, RELP) for r in rings], "trains": [profile(r, s_, SS) for r in rings]})
     for i in range(N):
-        for s_ in range(PRE, NS - POST):
+        for s_ in range(CLEAN_BEFORE, NS - AFTER_MIN):
             if CLM[i, s_] > 0 and CLM[i, s_ - 1] == 0 and CAUSE.get((i, s_)) in (UNPLANNED | {"Overcrowding control"}) and 6 <= H[s_] < 23:
                 me = np.array([i])
                 near = np.where((D[i] <= 1.0) & (np.arange(N) != i))[0]
@@ -852,7 +878,7 @@ def main():
     write("events.json", {"note": "Each row is one event: a line going from good service to a disruption (shock: minor, severe, susp; grp: why, see groups; "
                                   "dur: hours until the line is back to good service), or a station closing or going exit-only (cause). crowd_* and trains_* are "
                                   "the average crowding and trains against usual (%) for the stations on the line or the closed station (aff), within 800 m / 1 km "
-                                  "(near) and everywhere else (rest), at -60, -45, ..., +60 minutes from the start.",
+                                  "(near) and everywhere else (rest), at -15, 0, +15, ..., +180 minutes from the start (null past the end of the data).",
                           "offsets": [(k - PRE) * 15 for k in range(PRE + POST + 1)], "groups": GROUPS, "days": NS * 0.25 / 24, "counts": {k: len(v) for k, v in EV.items()},
                           "events": {"cols": ["shock", "kind", "name", "lines", "t", "label", "grp", "cause", "dur", "crowd_aff", "crowd_near", "crowd_rest",
                                               "trains_aff", "trains_near", "trains_rest"], "rows": ev_rows}})

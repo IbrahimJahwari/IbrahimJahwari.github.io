@@ -11,7 +11,7 @@
 //   crowding  how busy a station is, as a share of the busiest it has been since July 2019 (TfL's own index, from Wi-Fi data)
 //   supply    trains running (trains with a live arrival prediction)
 // Demand (how many people want to travel) is not observed. Crowding is what demand and supply produce together.
-import { getJSON, rows, dec8, palette, mix, LNAME, LINE_COLOURS } from "./tube.js";
+import { getJSON, rows, dec8, palette, mix, LNAME, LINE_COLOURS, LIVE, dataURL } from "./tube.js";
 
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -169,6 +169,29 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const tipLines = (v) => (typeof v === "string" ? v.split("\n").filter(Boolean) : Object.entries(v || {}).map(([k, x], i) => (i === 0 ? String(x) : `${k}: ${x}`)));
 const tipHtml = (lines) => `<b>${esc(lines[0])}</b>` + lines.slice(1).map((t) => "<br>" + esc(t)).join("");
 function vegaTip(handler, ev, item, value) { if (value === undefined || value === null || value === "") { hideTip(); return; } showTip(ev, tipHtml(tipLines(value))); }
+// A station found with the search box gets the same box as hovering over it, pinned just below its dot, so it can be found in the
+// crowded centre. The dot's position comes from the map's own projection (the one fitMercator gives Vega-Lite), plus the view's padding
+// and origin (where the map starts inside the svg, below its title).
+function pinTip(host, view, proj, hit, lines) {
+  host.querySelectorAll(".tip.pin").forEach((n) => n.remove());
+  const svg = host.querySelector("svg");
+  if (!hit || !view || !svg) return;
+  const [px, py] = d3.geoMercator().scale(proj.scale).center(proj.center).translate(proj.translate)([hit.lon, hit.lat]);
+  const [ox, oy] = view.origin(), pad = view.padding ? view.padding() : { left: 0, top: 0 }, hr = host.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+  const x = sr.left - hr.left + pad.left + ox + px, y = sr.top - hr.top + pad.top + oy + py;
+  const d = document.createElement("div"); d.className = "tip pin"; d.innerHTML = tipHtml(lines); host.append(d);
+  const w = d.offsetWidth, h = d.offsetHeight, maxX = sr.right - hr.left - w - 4;
+  d.style.left = Math.max(sr.left - hr.left + 4, Math.min(x - w / 2, maxX)) + "px";
+  d.style.top = (y + 16 + h > sr.bottom - hr.top ? y - h - 16 : y + 16) + "px";     // below the dot, or above it near the bottom edge
+}
+// The search box both maps share: type or pick a station name; the match is ringed, labelled and gets its box pinned.
+function stationSearch(names, value, listId, on) {
+  const find = document.createElement("label"), inp = document.createElement("input"), dl = document.createElement("datalist");
+  inp.type = "search"; inp.placeholder = "Type a station name"; inp.value = value; inp.setAttribute("list", listId); dl.id = listId;
+  [...new Set(names)].sort().forEach((n) => { const o = document.createElement("option"); o.value = n; dl.append(o); });
+  inp.oninput = () => on(inp.value.trim()); find.append("Find a station ", inp, dl);
+  return find;
+}
 
 
 
@@ -200,7 +223,7 @@ function normCells(rowsIn, valueOf, nOf = () => null) {
 async function stationHeat(el, c, W, D) {
   const { ctl, areas, after } = shell(el, 2), T = D.typical, P = D.typicalSupply, names = new Map(D.stations.map((s) => [s.naptan, s.name]));
   const list = T.stations.map((id) => [id, names.get(id) || id]).sort((a, b) => a[1].localeCompare(b[1]));
-  const st = STATE.c1 || (STATE.c1 = { id: (list.find((s) => s[1] === "Oxford Circus") || list[0])[0], id2: "", m: "c" });
+  const st = STATE.c1 || (STATE.c1 = { id: (list.find((s) => s[1] === "Temple") || list[0])[0], id2: "", m: "c" });
   const cellsOf = (id) => { const src = st.m === "c" ? T : P, i = src.idx.get(id), rs = []; for (let d = 0; d < 7; d++) for (let q = 20; q < 96; q++) { const v = i === undefined ? null : src.get(i, d, q); if (v !== null) rs.push({ dow: d, tod: q, v, n: src.getN(i, d, q) }); } return normCells(rs, (r) => r.v, (r) => r.n); };
   const peakText = (id) => { const { cells, mx } = cellsOf(id); if (!cells.length) return `${names.get(id)}: no data yet.`; const top = [...cells].sort((a, b) => b.v - a.v)[0];
     return `${names.get(id)}: busiest ${top.dname} ${top.hl} (${st.m === "c" ? `${mx.toFixed(0)}% of its record` : `${mx.toFixed(0)} trains an hour`}).`; };
@@ -224,7 +247,7 @@ async function stationHeat(el, c, W, D) {
 // Fifteen-minute bins; every day gives one wait per bin, so the band is the day-to-day variation and appears as days accumulate.
 async function drawWaits(el, c, W, D) {
   const { ctl, area, after } = shell(el), list = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)), nm = new Map(D.stations.map((s) => [s.naptan, s.name]));
-  const st = STATE.c3 || (STATE.c3 = { a: { id: (list.find((s) => s.name === "Oxford Circus") || list[0]).naptan, line: "victoria", dir: null }, b: { id: "", line: null, dir: null }, day: "wd" });
+  const st = STATE.c3 || (STATE.c3 = { a: { id: (list.find((s) => s.name === "King's Cross St. Pancras") || list[0]).naptan, line: "victoria", dir: "inbound" }, b: { id: "", line: null, dir: null }, day: "we" });
   const redraw = () => drawWaits(el, c, W, D);
   const load = async (id) => { try { const j = await getJSON(`processed/waits/${id}.json`), keys = Object.keys(j.groups); return { g: j.groups, towards: j.towards || {}, keys }; } catch (e) { return null; } };
   const A = await load(st.a.id), B = st.b.id ? await load(st.b.id) : null;
@@ -248,8 +271,11 @@ async function drawWaits(el, c, W, D) {
   let colA = LINE_COLOURS[st.a.line], colB = LINE_COLOURS[st.b.line] || c.ink;
   if (series.length > 1 && colA === colB) colB = mix(colB, "#000000", 0.5);
   const who = series.map((s) => s.who), hx = { field: "hour", type: "quantitative", scale: { domain: [6, 24], nice: false }, axis: hourAxis([6, 9, 12, 15, 18, 21, 24]) };
-  const col = { field: "who", type: "nominal", scale: { domain: who, range: [colA, colB] }, legend: who.length > 1 ? { title: null, orient: "top", labelLimit: 640, columns: 1 } : null }, dash = { field: "who", type: "nominal", scale: { domain: who, range: [[1, 0], [6, 3]] }, legend: null };
+  const col = { field: "who", type: "nominal", scale: { domain: who, range: [colA, colB] }, legend: null }, dash = { field: "who", type: "nominal", scale: { domain: who, range: [[1, 0], [6, 3]] }, legend: null };
   const y = { type: "quantitative", scale: { domain: [0, 15], clamp: true }, axis: { title: "Minutes until the next train", values: [0, 5, 10, 15] } }, tt = { field: "tip", type: "nominal" };
+  const leg = document.createElement("div"); leg.className = "lg";        // the legend: which station, line and direction, above the plot
+  series.forEach((s_, k) => { const it = document.createElement("span"), sw = document.createElement("span"); sw.className = "sw" + (k ? " dash" : ""); sw.style.borderTopColor = k ? colB : colA; it.append(sw, s_.who); leg.append(it); });
+  area.before(leg);
   if (!bins.length) { area.innerHTML = '<p class="err-msg">No data yet for this choice.</p>'; return; }
   await embed(area, { width: W - 110, height: 270, layer: [
     { data: { values: bins.filter((r) => r.n >= 2) }, mark: { type: "area", opacity: 0.16 }, encoding: { x: hx, y: { ...y, field: "p10" }, y2: { field: "p90" }, color: { ...col, legend: null } } },
@@ -271,8 +297,8 @@ function sideBySide(anchor, left, right, W) {
 // B5. What kind of station is each one? The bars say how each line's stations split (out of 100%), the map says where. Search for a station, or show one type.
 async function stationTypes(el, c, W, D) {
   const { ctl, areas, after, anchor } = shell(el, 2), [a1, a2] = areas, st = STATE.b5 || (STATE.b5 = { line: "all", type: "all", q: "" });
-  const TYPES = ["Commuter: sharp rush hours, quiet weekends", "All-day: steady through the day", "Weekend visitors: busier at weekends"], SHORT = ["Commuter", "All-day", "Weekend visitors"];
-  const colours = [c.busy, c.nodata, c.quiet];      // commuter orange (weekday rush), all-day grey, weekend visitors blue (weekend), as in Plot 1
+  const TYPES = ["Commuter: sharp rush hours, quiet weekends", "All-day: steady through the day", "Tourist: busier at weekends"], SHORT = ["Commuter", "All-day", "Tourist"];
+  const colours = [c.busy, c.nodata, c.quiet];      // commuter orange (weekday rush), all-day grey, tourist blue (weekend), as in Plot 1
   const typed = D.stations.filter((s) => s.mid > 0 && s.wk > 0 && s.n >= 100).map((s) => {
     const we = [s.sat, s.sun].filter((v) => v !== null), wkend = we.length ? mean(we) / s.wk : null, peaky = Math.max(s.am ?? 0, s.pm ?? 0) / s.mid;
     return { ...s, peaky, wkend, type: wkend !== null && wkend >= 1.1 ? TYPES[2] : peaky >= 1.8 && (wkend === null || wkend < 0.9) ? TYPES[0] : TYPES[1] };
@@ -292,12 +318,14 @@ async function stationTypes(el, c, W, D) {
     const base = typed.filter((s) => on === "all" || onLineOf(s, on)).map((s) => ({ ...s, label: L(s) })), shown = base.filter((s) => !want || s.type === want), faded = base.filter((s) => want && s.type !== want);
     const hit = st.q ? typed.filter((s) => s.name.toLowerCase() === st.q.toLowerCase()).map((s) => ({ ...s, label: L(s) })) : [];
     const geo = { longitude: { field: "lon", type: "quantitative" }, latitude: { field: "lat", type: "quantitative" } };
-    await embed(a2, { title: { text: "Plot 3: where each station sits", anchor: "start", fontSize: 13 }, width: mapW, height: h, projection: proj, layer: [boroughLayer(D.boroughs, c), lineLayer({ stations: sx, network: D.network }, c, on),
+    const res = await embed(a2, { title: { text: "Plot 3: where each station sits", anchor: "start", fontSize: 13 }, width: mapW, height: h, projection: proj, layer: [boroughLayer(D.boroughs, c), lineLayer({ stations: sx, network: D.network }, c, on),
       { data: { values: faded }, mark: { type: "circle", size: 22, opacity: 0.35, color: c.nodata }, encoding: geo },
       { data: { values: shown }, mark: { type: "circle", size: 95, opacity: 0.88, stroke: c.panel, strokeWidth: 0.8 }, encoding: { ...geo, color: { field: "label", type: "nominal", scale: { domain: lab, range: colours }, legend: null },
         tooltip: [{ field: "name", title: "Station" }, { field: "label", title: "Type" }, { field: "peaky", title: "Rush-hour peak over midday", format: ".1f" }, { field: "wkend", title: "Weekend over weekday", format: ".2f" }] } },
       { data: { values: hit }, mark: { type: "circle", size: 380, filled: false, stroke: c.ink, strokeWidth: 2.5 }, encoding: geo },
       ...labelLayers(hit, geo, c)] }, c);
+    const hs = hit[0];
+    pinTip(a2, res && res.view, proj, hs, hs ? [hs.name, `Type: ${hs.label}`, `Rush-hour peak over midday: ${hs.peaky.toFixed(1)}`, `Weekend over weekday: ${hs.wkend === null ? "n/a" : hs.wkend.toFixed(2)}`] : null);
     const bits = [`Showing ${shown.length} stations${want ? ` of the type "${SHORT[SHORT.indexOf(st.type)].toLowerCase()}"` : ""}${on === "all" ? "" : ` on the ${LNAME[on]} line`}.`];
     if (st.q && !hit.length) bits.push(`"${st.q}" is not a station with a typical week yet.`);
     if (hit.length) bits.push(`${hit[0].name}: ${SHORT[TYPES.indexOf(hit[0].type)].toLowerCase()} (rush-hour peak ${hit[0].peaky.toFixed(1)} times midday; weekends ${hit[0].wkend === null ? "n/a" : (hit[0].wkend * 100).toFixed(0) + "% of weekdays"}).`);
@@ -305,12 +333,12 @@ async function stationTypes(el, c, W, D) {
   };
   const note = document.createElement("p"); note.className = "note"; after.before(note);
   const btns = [["all", "All types"], ...SHORT.map((s) => [s, s])].map(([v, t]) => { const b = button(t, () => { st.type = v; btns.forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === v)); paint(); }); b.dataset.v = v; b.setAttribute("aria-pressed", st.type === v); return b; });
-  const find = document.createElement("label"), inp = document.createElement("input"), dl = document.createElement("datalist"); inp.type = "search"; inp.placeholder = "Type a station name"; inp.value = st.q; inp.setAttribute("list", "b5-stations"); dl.id = "b5-stations";
-  typed.map((s) => s.name).sort().forEach((n) => { const o = document.createElement("option"); o.value = n; dl.append(o); }); inp.oninput = () => { st.q = inp.value.trim(); paint(); }; find.append("Find a station ", inp, dl);
+  const find = stationSearch(typed.map((s) => s.name), st.q, "b5-stations", (v) => { st.q = v; paint(); });
+  a2.style.position = "relative";
   const span = document.createElement("span"); span.append("Show: ", ...btns);
   ctl.append(find, span, select("Line", lineOptions("All lines"), st.line, (v) => { st.line = v; paint(); }));
   await paint();
-  after.textContent = "Rule of thumb, from each station's own typical week: a commuter station has a rush-hour peak at least 1.8 times its midday level and weekends below 90% of weekdays; a weekend-visitor station is at least 10% busier at weekends; the rest are all-day. The weekend figures use the weekends collected so far, so they will firm up. The bars are out of 100%: how each line's stations split by type (interchanges count for every line that serves them).";
+  after.textContent = "Rule of thumb, from each station's own typical week: a commuter station has a rush-hour peak at least 1.8 times its midday level and weekends below 90% of weekdays; a tourist station is at least 10% busier at weekends; the rest are all-day. The weekend figures use the weekends collected so far, so they will firm up. The bars are out of 100%: how each line's stations split by type (interchanges count for every line that serves them).";
 }
 
 // ================================================================ D. When it goes wrong
@@ -341,9 +369,9 @@ async function strainMoment(el, c, W, D) {
     { data: { values: [{ x0: 0, x1: S.s_thr, y0: S.c_thr, y1: ymax }] }, mark: { type: "rect", fill: mix(c.panel, c.busy, 0.16), stroke: c.ink, strokeDash: [5, 4], strokeWidth: 1.5 }, encoding: { x: { ...X, field: "x0", axis: { title: "Supply: trains on the station's lines, 100 = the most those lines run in a typical week", values: [0, 20, 40, 60, 80, 100] } }, x2: { field: "x1" }, y: { ...Y, field: "y0", axis: { title: "Crowding, 100 = the station's busiest quarter-hour of a typical week", values: [0, 20, 40, 60, 80, 100] } }, y2: { field: "y1" } } },
     { data: { values: [{ x: 2, y: ymax - 3, t: "Critical zone" }] }, mark: { type: "text", align: "left", baseline: "top", fontWeight: "bold", fontSize: 12, color: c.ink }, encoding: { x: { ...X, field: "x" }, y: { ...Y, field: "y" }, text: { field: "t" } } },
     { data: { values: pts }, mark: { type: "point", filled: true, strokeWidth: 1.6 }, encoding: { x: { ...X, field: "x" }, y: { ...Y, field: "y" }, color: { field: "col", type: "nominal", scale: null }, stroke: { field: "ring", type: "nominal", scale: null }, size: { field: "size", type: "quantitative", scale: null }, opacity: { field: "op", type: "quantitative", scale: null }, shape: { field: "shape", type: "nominal", scale: null },
-      tooltip: [{ field: "name", title: "Station" }, { field: "ln", title: "Lines" }, { field: "y", title: "Crowding (0-100)" }, { field: "x", title: "Supply (0-100)" }, { field: "state", title: "Entry" }, { field: "usual", title: "Usual strain (Plot 6)" }] } }] }, c);
-  const jump = document.createElement("div"); jump.className = "ctl"; jump.append("What usually follows these disruptions (Appendix B)? ");
-  m.lines.filter(([, , g]) => g >= 2).forEach(([ln, sv, g]) => jump.append(button(`${LNAME[ln]} line: ${SEVTXT[sv]} \u2192`, async () => { STATE.d3 = { line: ln, sel: { sev: sv >= 3 ? 3 : sv, grp: g } }; await redrawChart("appB"); document.querySelector('[data-chart="appB"]').scrollIntoView({ behavior: "smooth", block: "start" }); })));
+      tooltip: [{ field: "name", title: "Station" }, { field: "ln", title: "Lines" }, { field: "y", title: "Crowding (0-100)" }, { field: "x", title: "Supply (0-100)" }, { field: "state", title: "Entry" }, { field: "usual", title: "Usual strain (Plot 5)" }] } }] }, c);
+  const jump = document.createElement("div"); jump.className = "ctl"; jump.append("What usually follows these disruptions (Plot 7)? ");
+  m.lines.filter(([, , g]) => g >= 2).forEach(([ln, sv, g]) => jump.append(button(`${LNAME[ln]} line: ${SEVTXT[sv]} \u2192`, async () => { STATE.d3 = { line: ln, sel: { sev: sv >= 3 ? 3 : sv, grp: g } }; await redrawChart("p7"); document.querySelector('[data-chart="p7"]').scrollIntoView({ behavior: "smooth", block: "start" }); })));
   if (jump.children.length) anchor.before(jump);
   const scope = st.scope === "all" ? "the whole network" : `the ${LNAME[st.scope]} line`, period = st.period === "all" ? "in all the data" : "over " + PERIODS.find((p) => p[0] === st.period)[1].toLowerCase();
   const sevOf = ([ln, sv, g]) => `${LNAME[ln]} line: ${g === 1 ? "planned closure" : SEVTXT[sv]}${g > 1 ? " (" + S.groups[g - 1].toLowerCase() + ")" : ""}`;
@@ -358,14 +386,14 @@ async function strainMoment(el, c, W, D) {
 
 // D1. Where does strain concentrate? The bars say how each line's stations split by main cause (out of 100%), the map says where.
 async function strainView(el, c, W, D) {
-  const { ctl, areas, after, anchor } = shell(el, 2), [a1, a2] = areas, st = STATE.e1 || (STATE.e1 = { line: "all" });
+  const { ctl, areas, after, anchor } = shell(el, 2), [a1, a2] = areas, st = STATE.e1 || (STATE.e1 = { line: "all", q: "" });
   const causes = ["Supply-led: fewer trains than usual", "Demand-led: much busier than usual", "Both at once"], LITTLE = "Ordinary (under 12 hours a week)", labs = [...causes, LITTLE], colours = [c.supply, c.busy, mix(c.busy, c.ink, 0.6), c.nodata];
   const kind = (s) => { const t = s.sl + s.dl + s.cp; return t < 12 ? LITTLE : s.cp >= s.sl && s.cp >= s.dl ? causes[2] : s.sl >= s.dl ? causes[0] : causes[1]; };
   const all = D.strain.stations.map((s) => ({ ...s, cause: kind(s), total: s.sl + s.dl + s.cp })), onLineOf = (s, l) => s.lines.split(";").includes(l);
   const rowsL = []; LINES.forEach((l) => { const ss = all.filter((s) => onLineOf(s, l)); labs.forEach((k) => rowsL.push({ line: l, lname: LNAME[l], cause: k, ord: k === LITTLE ? 0 : labs.indexOf(k) + 1, n: ss.filter((s) => s.cause === k).length, pct: ss.length ? (ss.filter((s) => s.cause === k).length / ss.length) * 100 : 0 })); });
   const under = (l) => rowsL.filter((r) => r.line === l && r.cause !== LITTLE).reduce((s, r) => s + r.pct, 0), order = [...LINES].sort((a, b) => under(b) - under(a));
   const { mapW, barW } = sideBySide(anchor, a2, a1, W), sx = await data("stations");
-  await embed(a1, { title: { text: "Plot 6b: how each line's stations split", anchor: "start", fontSize: 13 }, width: barW, height: 330, data: { values: rowsL }, mark: "bar", encoding: {
+  await embed(a1, { title: { text: "Plot 5b: how each line's stations split", anchor: "start", fontSize: 13 }, width: barW, height: 330, data: { values: rowsL }, mark: "bar", encoding: {
     x: { field: "line", type: "nominal", sort: order, axis: { title: null, domain: false, ticks: false, labelAngle: -40, labelLimit: 130, labelExpr: lineName } },
     y: { field: "pct", type: "quantitative", stack: "zero", scale: { domain: [0, 100] }, axis: { title: "% of the line's stations", values: [0, 25, 50, 75, 100] } },
     color: { field: "cause", type: "nominal", scale: { domain: labs, range: colours }, legend: { title: null, orient: "bottom", columns: 1, labelLimit: 420 } }, order: { field: "ord", type: "quantitative" },
@@ -373,12 +401,21 @@ async function strainView(el, c, W, D) {
   const paint = async () => {
     const h = Math.round(Math.min(mapW * 0.8, 600)), proj = fitMercator(mapPoints(D, D.strain.stations), mapW, h, 0.08), on = st.line;
     const pts = all.filter((s) => on === "all" || onLineOf(s, on)).map((s) => ({ ...s, label: s.cause })).sort((p, q) => p.total - q.total);
-    await embed(a2, { title: { text: "Plot 6: where each station's strain comes from", anchor: "start", fontSize: 13 }, width: mapW, height: h, projection: proj, layer: [boroughLayer(D.boroughs, c), lineLayer({ stations: sx, network: D.network }, c, on),
-      { data: { values: pts }, mark: { type: "circle", size: 110, opacity: 0.88, stroke: c.panel, strokeWidth: 0.8 }, encoding: { longitude: { field: "lon", type: "quantitative" }, latitude: { field: "lat", type: "quantitative" },
+    const hit = st.q ? all.filter((s) => s.name.toLowerCase() === st.q.toLowerCase()).map((s) => ({ ...s, label: s.cause })) : [];
+    const geo = { longitude: { field: "lon", type: "quantitative" }, latitude: { field: "lat", type: "quantitative" } };
+    const res = await embed(a2, { title: { text: "Plot 5: where each station's strain comes from", anchor: "start", fontSize: 13 }, width: mapW, height: h, projection: proj, layer: [boroughLayer(D.boroughs, c), lineLayer({ stations: sx, network: D.network }, c, on),
+      { data: { values: pts }, mark: { type: "circle", size: 110, opacity: 0.88, stroke: c.panel, strokeWidth: 0.8 }, encoding: { ...geo,
         color: { field: "label", type: "nominal", scale: { domain: labs, range: colours }, legend: null },
-        tooltip: [{ field: "name", title: "Station" }, { field: "label", title: "Main cause" }, { field: "sl", title: "Fewer trains than usual (h/week)", format: ".1f" }, { field: "dl", title: "Much busier than usual (h/week)", format: ".1f" }, { field: "cp", title: "Both (h/week)", format: ".1f" }] } }] }, c);
+        tooltip: [{ field: "name", title: "Station" }, { field: "label", title: "Main cause" }, { field: "sl", title: "Fewer trains than usual (h/week)", format: ".1f" }, { field: "dl", title: "Much busier than usual (h/week)", format: ".1f" }, { field: "cp", title: "Both (h/week)", format: ".1f" }] } },
+      { data: { values: hit }, mark: { type: "circle", size: 380, filled: false, stroke: c.ink, strokeWidth: 2.5 }, encoding: geo },
+      ...labelLayers(hit, geo, c)] }, c);
+    const hs = hit[0];
+    pinTip(a2, res && res.view, proj, hs, hs ? [hs.name, `Main cause: ${hs.label}`, `Fewer trains than usual (h/week): ${hs.sl.toFixed(1)}`, `Much busier than usual (h/week): ${hs.dl.toFixed(1)}`, `Both (h/week): ${hs.cp.toFixed(1)}`] : null);
+    note.textContent = st.q && !hit.length ? `"${st.q}" is not a station on this map yet (it needs at least a few days of readings).` : "";
   };
-  ctl.append(select("Map: show stations on", lineOptions("All lines"), st.line, (v) => { st.line = v; paint(); }));
+  const note = document.createElement("p"); note.className = "note"; after.before(note);
+  a2.style.position = "relative";
+  ctl.append(stationSearch(all.map((s) => s.name), st.q, "e1-stations", (v) => { st.q = v; paint(); }), select("Map: show stations on", lineOptions("All lines"), st.line, (v) => { st.line = v; paint(); }));
   await paint();
   after.textContent = "Fewer trains than usual means the number of trains running on the station's lines in that hour was more than 20% below the median for the same hour on days of the same type (or the station was closed). Much busier than usual means crowding was more than two of the station's own typical deviations above usual. A station is coloured by whichever cause accounts for most of its strain hours. The bars are out of 100%: how each line's stations split by main cause (interchanges count for every line that serves them). Counted from 06:00, only on days with a baseline, planned closures included. Even in an ordinary week about 5% of quarter-hours are more than two deviations above usual by chance, roughly 6 hours a week, so stations under 12 hours are shown as ordinary.";
 }
@@ -478,9 +515,16 @@ function dayControls(ctl, st, which, redraw, extra = []) {
   ctl.append(select("Line", lineOptions(), st.line, (v) => { st.line = v; redraw(); }), group, every, ...extra);
 }
 
-// ---- Plot 1: crowding through the day
-async function crowdByDay(el, c, W, D) {
-  const { ctl, area, after } = shell(el), L = D.lines15, st = STATE.p1 || (STATE.p1 = { line: "all", days: [...ORDER], indiv: false }), redraw = () => crowdByDay(el, c, W, D);
+// ---- Plot 1: crowding or supply through the day, picked with Measure (as in Plot 2). The supply view was Plot 5 until 12 Dec 2026.
+async function byDay(el, c, W, D) {
+  const { ctl, area, after } = shell(el), L = D.lines15, redraw = () => byDay(el, c, W, D);
+  const st = STATE.p1 || (STATE.p1 = { m: "c", line: "all", days: [...ORDER], indiv: false, crowd: false });
+  ctl.append(select("Measure", [["c", "Crowding"], ["tr", "Supply (trains running)"]], st.m, (v) => { st.m = v; redraw(); }));
+  return st.m === "tr" ? supplyLines(ctl, area, after, st, redraw, L, W) : crowdLines(ctl, area, after, st, redraw, L, W);
+}
+
+// crowding through the day
+function crowdLines(ctl, area, after, st, redraw, L, W) {
   dayControls(ctl, st, "crowd", redraw);
   const rows = L.series[st.line].c, avg = dayMeans(rows, L), pk = peakOf(avg);
   if (!pk) { area.innerHTML = '<p class="err-msg">No complete days yet.</p>'; return; }
@@ -494,9 +538,8 @@ async function crowdByDay(el, c, W, D) {
     + (st.indiv ? "Each thin line is one date; hover to see which. " : "Each line is the mean of all collected days of that weekday. ") + (L.skipped.length ? `Left out as incomplete: ${L.skipped.map(dateLabel).join(", ")}.` : "");
 }
 
-// ---- Plot 5: trains running, one line per day of the week; crowding can be shown behind it in grey (off to begin with)
-async function supplyByDay(el, c, W, D) {
-  const { ctl, area, after } = shell(el), L = D.lines15, st = STATE.p5 || (STATE.p5 = { line: "all", days: [...ORDER], indiv: false, crowd: false }), redraw = () => supplyByDay(el, c, W, D);
+// trains running, one line per day of the week; crowding can be shown behind it in grey (off to begin with)
+function supplyLines(ctl, area, after, st, redraw, L, W) {
   dayControls(ctl, st, "crowd", redraw, [checkbox("Show crowding (grey)", st.crowd, (v) => { st.crowd = v; redraw(); })]);
   const tr = L.series[st.line].tr, cr = L.series[st.line].c, aT = dayMeans(tr, L), aC = dayMeans(cr, L), pT = peakOf(aT), pC = peakOf(aC);
   if (!pT || !pC) { area.innerHTML = '<p class="err-msg">No complete days yet.</p>'; return; }
@@ -537,26 +580,30 @@ async function whatNext(el, c, W, D) {
         tooltip: [{ field: "reason", title: "Reason" }, { field: "sev", title: "Severity" }, { field: "v", title: "Hours per week", format: ".1f" }, { field: "n", title: "Disruptions so far" }] } },
       { mark: { type: "text", fontSize: 12, cursor: "pointer" }, encoding: { text: { field: "v", type: "quantitative", format: ".1f" }, color: { condition: { test: `datum.v > ${mx / 2}`, value: "#ffffff" }, value: c.ink } } }] }, c);
   res.view.addEventListener("click", (ev, item) => { const d = item && item.datum; if (d && d.grpN) { st.sel = { sev: d.sevN, grp: d.grpN }; redraw(); } });
-  const key = SEV.find((s) => s[0] === sel.sev)[2], evs = lineEv.filter((e) => e.shock === key && e.grp === sel.grp), off = E.offsets.filter((o) => o >= -30), idx = E.offsets.map((o, i) => (o >= -30 ? i : -1)).filter((i) => i >= 0);
+  const X0 = -15, X1 = 180, inWin = (o) => o >= X0 && o <= X1;      // all three pictures: 15 minutes before the start to 3 hours after
+  const key = SEV.find((s) => s[0] === sel.sev)[2], evs = lineEv.filter((e) => e.shock === key && e.grp === sel.grp), idx = E.offsets.map((o, i) => (inWin(o) ? i : -1)).filter((i) => i >= 0);
   const desc = `${SEV.find((s) => s[0] === sel.sev)[1].replace("|", " ").toLowerCase()} caused by ${E.groups[sel.grp - 1].toLowerCase()}`, scope = st.line === "all" ? "any line" : `the ${LNAME[st.line]} line`;
   const have = (e, f) => Array.isArray(e[f]), nEv = evs.filter((e) => have(e, "crowd_aff")).length;
   if (!nEv) { a2.innerHTML = `<p class="err-msg">No events of this kind yet on ${scope}. Click another cell.</p>`; after.textContent = ""; return; }
   const rng = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; })();
   const stat = (field) => idx.map((i) => { const v = evs.filter((e) => have(e, field) && e[field][i] !== null).map((e) => e[field][i]); if (!v.length) return null; const mu = mean(v);
     let lo = null, hi = null; if (v.length >= 5) { const bs = Array.from({ length: 300 }, () => mean(v.map(() => v[Math.floor(rng() * v.length)]))).sort((a, b) => a - b); lo = bs[7]; hi = bs[292]; } return { off: E.offsets[i], m: mu, lo, hi, n: v.length }; }).filter(Boolean);
-  const pw = (W - 250) / 3, xax = { title: "Minutes from the start of the disruption", values: off, labelExpr: "datum.value == 0 ? 'start' : (datum.value > 0 ? '+' : '') + datum.value" };
+  const pw = (W - 250) / 3, xax = { title: "Minutes from the start of the disruption", values: [0, 30, 60, 90, 120, 150, 180], labelExpr: "datum.value == 0 ? 'start' : '+' + datum.value" };
+  const xs = { domain: [X0, X1], nice: false };
   const panel = (field, title, colour, ytitle) => { const rows_ = stat(field), pts = []; if (nEv < 5) evs.filter((e) => have(e, field)).forEach((e) => idx.forEach((i) => { if (e[field][i] !== null) pts.push({ off: E.offsets[i], v: e[field][i], label: e.label }); }));
-    const x = { field: "off", type: "quantitative", scale: { domain: [-30, 60], nice: false }, axis: xax };
+    const x = { field: "off", type: "quantitative", scale: xs, axis: xax };
     return { title, width: pw, height: 230, layer: [
       { data: { values: [{ v: 0 }] }, mark: { type: "rule", color: c.ink3 }, encoding: { y: { field: "v", type: "quantitative", axis: { title: ytitle } } } },
-      { data: { values: [{ v: 0 }] }, mark: { type: "rule", color: c.ink, strokeDash: [3, 3] }, encoding: { x: { field: "v", type: "quantitative", scale: { domain: [-30, 60], nice: false }, axis: xax } } },
+      { data: { values: [{ v: 0 }] }, mark: { type: "rule", color: c.ink, strokeDash: [3, 3] }, encoding: { x: { field: "v", type: "quantitative", scale: xs, axis: xax } } },
       { data: { values: rows_.filter((r) => r.lo !== null) }, mark: { type: "area", opacity: 0.18, color: colour }, encoding: { x, y: { field: "lo", type: "quantitative", axis: { title: ytitle } }, y2: { field: "hi" } } },
       { data: { values: pts }, mark: { type: "point", filled: true, size: 30, opacity: 0.5, color: colour }, encoding: { x, y: { field: "v", type: "quantitative", axis: { title: ytitle } }, tooltip: [{ field: "label", title: "Event" }, { field: "off", title: "Minutes" }, { field: "v", title: "% against usual" }] } },
       { data: { values: rows_ }, mark: { type: "line", strokeWidth: 3, color: colour, point: { filled: true, size: 55, color: colour } }, encoding: { x, y: { field: "m", type: "quantitative", axis: { title: ytitle } }, tooltip: [{ field: "off", title: "Minutes" }, { field: "m", title: "Average, % against usual", format: "+.0f" }, { field: "n", title: "Events" }] } }] }; };
   const durs = evs.map((e) => e.dur * 60).sort((a, b) => a - b), q = (p) => durs[Math.min(durs.length - 1, Math.floor(p * durs.length))], surv = []; for (let t = 0; t <= 180; t += 15) surv.push({ t, v: (durs.filter((d) => d > t).length / durs.length) * 100 });
-  const survival = { title: "How long does it last?", width: pw, height: 230, data: { values: surv }, layer: [{ mark: { type: "line", interpolate: "step-after", strokeWidth: 3, color: c.ink }, encoding: { x: { field: "t", type: "quantitative", scale: { domain: [0, 180], nice: false }, axis: { title: "Minutes since the start", values: [0, 30, 60, 90, 120, 150, 180] } }, y: { field: "v", type: "quantitative", scale: { domain: [0, 100], nice: false }, axis: { title: "% still disrupted", values: [0, 25, 50, 75, 100] } } } },
-    { mark: { type: "point", opacity: 0, size: 80 }, encoding: { x: { field: "t", type: "quantitative" }, y: { field: "v", type: "quantitative" }, tooltip: [{ field: "t", title: "Minutes since the start" }, { field: "v", title: "% still disrupted", format: ".0f" }] } }] };
-  await embed(a2, { hconcat: [panel("trains_aff", "Trains running on the line", c.supply, "% against usual"), panel("crowd_aff", "Crowding at the line's stations", c.busy, "% against usual"), survival], spacing: 28 }, c);
+  const survival = { title: "How long does it last?", width: pw, height: 230, data: { values: surv }, layer: [
+    { data: { values: [{ v: 0 }] }, mark: { type: "rule", color: c.ink, strokeDash: [3, 3] }, encoding: { x: { field: "v", type: "quantitative", scale: xs, axis: xax } } },
+    { mark: { type: "line", interpolate: "step-after", strokeWidth: 3, color: c.ink }, encoding: { x: { field: "t", type: "quantitative", scale: xs, axis: xax }, y: { field: "v", type: "quantitative", scale: { domain: [0, 100], nice: false }, axis: { title: "% still disrupted", values: [0, 25, 50, 75, 100] } } } },
+    { mark: { type: "point", opacity: 0, size: 80 }, encoding: { x: { field: "t", type: "quantitative", scale: xs }, y: { field: "v", type: "quantitative" }, tooltip: [{ field: "t", title: "Minutes from the start" }, { field: "v", title: "% still disrupted", format: ".0f" }] } }] };
+  await embed(a2, { hconcat: [panel("crowd_aff", "Crowding at the line's stations", c.busy, "% against usual"), panel("trains_aff", "Trains running on the line", c.supply, "% against usual"), survival], spacing: 28 }, c);
   const at = (field, o) => { const r = stat(field).find((z) => z.off === o); return r ? r.m : null; }, f = (v) => (v === null ? "n/a" : `${v > 0 ? "+" : ""}${v.toFixed(0)}%`), mins = (v) => (v < 60 ? `${Math.round(v)} minutes` : `${(v / 60).toFixed(1)} hours`);
   after.textContent = `If ${desc} starts on ${scope}: thirty minutes in, trains running are typically ${f(at("trains_aff", 30))} against usual and crowding at the affected stations ${f(at("crowd_aff", 30))}; an hour in, ${f(at("trains_aff", 60))} and ${f(at("crowd_aff", 60))}. Half of these are over within ${mins(q(0.5))} and one in four lasts longer than ${mins(q(0.75))}. Based on ${nEv} event${nEv === 1 ? "" : "s"} so far (every one collected, not just this week); with fewer than 5 each event is shown as a dot, and from 5 the shaded band is a 95% range from resampling events, which narrows as they accumulate. 'Against usual' means against the same time of day on days of the same type. The orange line moves with demand and the purple line is what TfL runs; trains falling before the start would suggest service was cut first. Planned works are left out.`;
 }
@@ -564,14 +611,14 @@ async function whatNext(el, c, W, D) {
 
 // ================================================================ registry and mounting
 export const CHARTS = {
-  p1: { needs: ["lines15"], draw: crowdByDay },                                  // Plot 1: crowding through the day, network and line
+  p1: { needs: ["lines15"], draw: byDay },                                       // Plot 1: crowding or supply through the day, network and line
   p2: { needs: ["typical", "typicalSupply", "stations"], draw: stationHeat },     // Plot 2: one station's typical week
   p3: { needs: ["stations", "boroughs", "network"], draw: stationTypes },         // Plots 3 and 3b: what kind of station is each one
   p4: { needs: ["stations"], draw: drawWaits },                                   // Plot 4: how long will I wait
-  p5: { needs: ["lines15"], draw: supplyByDay },                                  // Plot 5: trains running, network and line
-  p6: { needs: ["strain", "boroughs", "network"], draw: strainView },             // Plots 6 and 6b: where strain concentrates
+  p5: { needs: ["strain", "boroughs", "network"], draw: strainView },             // Plots 5 and 5b: where strain concentrates
+  // Plot 6 is strained-moments.html, in a frame on the page
+  p7: { needs: ["events"], draw: whatNext },                                      // Plot 7: what follows a disruption
   appA: { needs: ["strained", "network", "strain"], draw: strainMoment },
-  appB: { needs: ["events"], draw: whatNext },
 };
 
 const redrawChart = async (id) => { const n = document.querySelector(`[data-chart="${id}"]`); if (n) await drawOne(n, palette()); };
@@ -588,14 +635,33 @@ async function drawOne(node, c) {
   } catch (e) { console.error(id, e); node.innerHTML = `<p class="err-msg">This chart could not be drawn: ${String(e.message || e).slice(0, 200)}</p>`; }
 }
 
+// The switch at the top of the page: the frozen version (data to 6 Dec 2026, the default) or the live one (?live in the address).
+// The charts read the matching files through tube.js; the frame for Plot 6 and its "own page" link get the matching moments file.
+function setupVersion() {
+  document.querySelectorAll("#version [data-version]").forEach((a) => {
+    const q = new URLSearchParams(location.search), wantLive = a.dataset.version === "live";
+    if (wantLive) q.set("live", ""); else q.delete("live");
+    const qs = q.toString().replace(/=(?=&|$)/g, "");
+    a.href = location.pathname + (qs ? "?" + qs : "") + location.hash;
+    a.setAttribute("aria-current", wantLive === LIVE ? "true" : "false");
+  });
+  const warn = document.getElementById("live-warning");
+  if (warn) warn.hidden = !LIVE;
+  const src = "strained-moments.html" + (LIVE ? "" : "?data=" + encodeURIComponent(dataURL("processed/moments.json")));
+  const frame = document.getElementById("p6-frame"), own = document.getElementById("p6-link");
+  if (frame) frame.src = src;
+  if (own) own.href = src;
+}
+
 // Charts marked data-lazy (the appendix) are drawn when they scroll into view.
 export async function mountAll() {
+  setupVersion();
   const nodes = [...document.querySelectorAll("[data-chart]")], status = document.getElementById("status");
   const lazy = nodes.filter((n) => n.hasAttribute("data-lazy")), eager = nodes.filter((n) => !n.hasAttribute("data-lazy")), drawn = new WeakSet();
   const go = async () => { const c = palette(); for (const n of eager) await drawOne(n, c); for (const n of lazy) if (drawn.has(n)) await drawOne(n, c); window.__READY__ = true; };
   try {
     const S = await data("system"), days = S.daily.filter((d) => d.n >= 8);
-    if (status) status.textContent = `${days.length} days of data, ${days[0].date} to ${days[days.length - 1].date}. Built ${S.generated.replace("T", " ")} UTC.`;
+    if (status) status.textContent = `${days.length} days of data, ${days[0].date} to ${days[days.length - 1].date}. Built ${S.generated.replace("T", " ").replace("Z", "")} UTC.`;
   } catch (e) { if (status) { status.textContent = "The processed data is not on the data branch yet. Run the build workflow in GitHub Actions, then reload."; status.classList.add("err"); } return; }
   await go();
   const io = new IntersectionObserver((es) => es.forEach(async (e) => { if (e.isIntersecting && !drawn.has(e.target)) { drawn.add(e.target); io.unobserve(e.target); await drawOne(e.target, palette()); } }), { rootMargin: "500px" });

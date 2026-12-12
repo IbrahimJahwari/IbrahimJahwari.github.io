@@ -2,12 +2,20 @@
 // The collector and the build write to the `data` branch; pages read it from there (public repo, no key needed).
 export const DATA = "https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/data/";
 
+// Two versions of the processed files sit on the data branch. processed/static/ is the frozen version: the raw files up to
+// 6 Dec 2026, the data the write-up describes. processed/ is the live version, rebuilt every day. The page shows the frozen
+// version unless its address has ?live in it (the switch at the top of project.html adds or removes it).
+export const LIVE = new URLSearchParams(location.search).has("live");
+export const FROZEN = "processed/static/";
+const versioned = (path) => (!LIVE && path.startsWith("processed/") && path !== "processed/status.json" ? FROZEN + path.slice(10) : path);
+export const dataURL = (path) => DATA + versioned(path);
+
 // Fetch one JSON file. Paths starting with "assets/" come from this site; everything else from the data branch.
 // If a page defines window.__TUBE_INLINE__ (a preview with the data baked in), that is used instead.
 export async function getJSON(path) {
   const inline = window.__TUBE_INLINE__ && window.__TUBE_INLINE__[path];
   if (inline) return inline;
-  const url = path.startsWith("assets/") ? path : DATA + path + "?t=" + Date.now();
+  const url = path.startsWith("assets/") ? path : dataURL(path) + "?t=" + Date.now();
   const r = await fetch(url);
   if (!r.ok) throw new Error(path + " returned " + r.status);
   return r.json();
