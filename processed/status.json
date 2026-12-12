@@ -1,12 +1,12 @@
 {
- "generated_utc": "2026-12-12T15:46:49Z",
- "latest_run_utc": "2026-12-12T15:46:00Z",
- "latest_observation_utc": "2026-12-12T15:41:00.000Z",
- "runs_today": 65,
+ "generated_utc": "2026-12-12T16:02:23Z",
+ "latest_run_utc": "2026-12-12T16:02:00Z",
+ "latest_observation_utc": "2026-12-12T15:56:00.000Z",
+ "runs_today": 66,
  "stations_total": 272,
- "stations_with_data": 172,
- "zero_readings_set_aside": 1,
- "median_crowding": 0.165,
+ "stations_with_data": 173,
+ "zero_readings_set_aside": 0,
+ "median_crowding": 0.168,
  "lines_not_good_service": [
   "central",
   "circle",
@@ -16,6 +16,6 @@
   "piccadilly",
   "waterloo-city"
  ],
- "stations_with_lift_out": 17,
+ "stations_with_lift_out": 16,
  "failed_source_calls_today": 0
 }
