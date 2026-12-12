@@ -21,6 +21,7 @@ Writes  $DATA_DIR/processed/
     waits/<id>.json  observed waits at one station, by line, direction, day type and hour, with the direction named
     moments.json     Plot 7: every station, line and quarter-hour from 06:00 to 22:00, with usual crowding and trains, line status,
                      closures and each line's routes, as compact arrays for strained-moments.html
+    cleaning.json    per day: crowding readings, exact zeros, and how many zeros were treated as missing (see "zero readings")
 
 Run by .github/workflows/build.yml once a day, or by hand:
     DATA_DIR=path/to/data-branch python code/build.py
@@ -43,6 +44,12 @@ Definitions
              average over its lines.
   status     worst line status in the period: 0 good, 1 minor delays, 2 severe delays or reduced service,
              3 part suspended or closed, 4 suspended or closed, 5 closed for the night.
+  zero readings  a crowding reading of exactly 0.0 is treated as missing when TfL's own typical value for that station, weekday
+             and quarter-hour is at least ZERO_TYPICAL_MIN (3% of record), or, where TfL gives no typical value, when it falls
+             between 06:00 and 22:59 London time. These are feed faults: from 18 Nov 2026 TfL's feed returned bursts of exact zeros
+             at open, busy stations, mostly at the peaks. Zeros overnight and at quiet stations are real and are kept, as are zeros
+             while a station is closed or every line through it is suspended. Applied before anything else is computed (the usual
+             included); the raw files are not changed.
 """
 import base64
 import json
@@ -76,6 +83,9 @@ MIN_STATIONS, MIN_LINES = 100, 9     # a slot needs this many stations / lines r
 RECENT_SLOTS = 7 * 96
 UNPLANNED = {"Fire alert", "Staff unavailable", "Equipment fault", "Lift fault"}
 PRE, POST = 4, 4                     # event windows run from 1 hour before to 1 hour after
+ZERO_TYPICAL_MIN = 3                 # an exact-zero crowding reading counts as a feed fault where TfL's typical is at least this (% of record)
+ZERO_HOURS = (6, 23)                 # where TfL has no typical value: zeros from 06:00 to 22:59 (London clock) count as faults
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 # ---------------------------------------------------------------- helpers
@@ -134,6 +144,30 @@ def write(name, payload, quiet=False):
     path.write_text(text, encoding="utf-8")
     if not quiet:
         print(f"  {name:16s} {len(text) / 1000:8.1f} KB")
+
+
+def typical_matrix(IDX, N):
+    """TfL's own typical crowding (% of record) per station, weekday (0 = Monday) and quarter-hour, from
+    raw/reference/typical_crowding.csv.gz. NaN where TfL gives no value (Monument has no profile; a few stations lack some days)."""
+    T = np.full((N, 7, 96), np.nan, np.float32)
+    path = RAW / "reference" / "typical_crowding.csv.gz"
+    if not path.exists():
+        print("  typical_crowding.csv.gz not found: exact zeros are judged by the time of day alone")
+        return T
+    try:
+        t = pd.read_csv(path, dtype=str)
+        t = t[t.naptan.isin(IDX)].copy()
+        t["v"] = pd.to_numeric(t.pct_baseline, errors="coerce") * 100
+        t["d"] = t.day.map({d: i for i, d in enumerate(DAYS)})
+        t["q"] = pd.to_numeric(t.time_band.str[0:2], errors="coerce") * 4 + pd.to_numeric(t.time_band.str[3:5], errors="coerce") // 15
+        t = t.dropna(subset=["v", "d", "q"])
+        t = t[(t.q >= 0) & (t.q < 96)]
+        t = t.groupby(["naptan", "d", "q"], as_index=False).v.mean()      # a few station-days are listed twice
+        T[t.naptan.map(IDX).to_numpy(int), t.d.to_numpy(int), t.q.to_numpy(int)] = t.v.to_numpy(np.float32)
+    except Exception as e:                 # a damaged reference file must not stop the build
+        print(f"  typical_crowding.csv.gz unreadable ({e!r}): exact zeros are judged by the time of day alone")
+        T[:] = np.nan
+    return T
 
 
 def b64(a, step=1.0, lo=-127, hi=127):
@@ -432,6 +466,43 @@ def main():
     for i in range(N):
         if LINES_OF[i]:
             dead[i] = np.all(STM[LINES_OF[i]] == 4, axis=0)
+
+    # ---- exact zeros (see "zero readings" above). TfL's feed sometimes returns exactly 0.0 for a station that is open and in use;
+    # from 18 Nov 2026 it did so in bursts at the peaks. Such a zero is a fault, not an empty station, so it is set to missing here,
+    # before the usual and every other figure is computed. Real zeros are kept: overnight (about a third of readings between
+    # 02:00 and 05:00 are exactly zero), at quiet stations, and while a station is closed or all its lines are suspended (those are
+    # masked from averages below anyway, and the closure events use them).
+    TYP = typical_matrix(IDX, N)[:, slots_idx.dayofweek.to_numpy(), tod]          # TfL's typical for each station and slot
+    in_hours = (H >= ZERO_HOURS[0]) & (H < ZERO_HOURS[1])
+    in_use = np.where(np.isnan(TYP), in_hours[None, :], TYP >= ZERO_TYPICAL_MIN)
+    shut = (CLM > 0) | dead
+    is_zero = LEVEL_RAW == 0
+    ZBAD = is_zero & in_use & ~shut
+    zc = pd.DataFrame({"date": slots_idx.strftime("%Y-%m-%d"), "readings": (~np.isnan(LEVEL_RAW)).sum(axis=0),
+                       "zeros": is_zero.sum(axis=0), "removed": ZBAD.sum(axis=0),
+                       "kept_quiet": (is_zero & ~in_use & ~shut).sum(axis=0), "kept_closed": (is_zero & shut).sum(axis=0)})
+    zd = zc.groupby("date").agg(readings=("readings", "sum"), zeros=("zeros", "sum"), removed=("removed", "sum"),
+                                kept_quiet=("kept_quiet", "sum"), kept_closed=("kept_closed", "sum"),
+                                most_at_once=("removed", "max")).reset_index()
+    zd["removed_pct"] = np.where(zd.readings > 0, 100 * zd.removed / zd.readings.where(zd.readings > 0, 1), np.nan)
+    tot = {k: int(zd[k].sum()) for k in ["readings", "zeros", "removed", "kept_quiet", "kept_closed"]}
+    LEVEL_RAW[ZBAD] = np.nan
+    print(f"exact zeros: {tot['zeros']} of {tot['readings']} readings; treated as missing {tot['removed']}, "
+          f"kept {tot['kept_quiet']} (station normally quiet then) and {tot['kept_closed']} (station closed or lines suspended)")
+    worst = zd.sort_values("removed", ascending=False).head(3)
+    print("  most removed: " + ", ".join(f"{r.date} {int(r.removed)} ({r.removed_pct:.1f}%)" for r in worst.itertuples()))
+    write("cleaning.json", {
+        "note": "Crowding readings of exactly 0.0, per day (London clock). removed: zeros treated as missing because TfL's own typical "
+                f"for that station, weekday and quarter-hour is at least {ZERO_TYPICAL_MIN}% of record (or, where TfL gives no typical, "
+                f"the reading falls between {ZERO_HOURS[0]:02d}:00 and {ZERO_HOURS[1] - 1:02d}:59), while the station was open. "
+                "kept_quiet: zeros when the station is normally quiet (mostly overnight). kept_closed: zeros while the station was "
+                "closed or exit-only or all its lines were suspended. most_at_once: the most stations removed in one quarter-hour. "
+                "readings: station readings with a value. The raw files are unchanged.",
+        "rule": {"typical_min": ZERO_TYPICAL_MIN, "hours_without_typical": [ZERO_HOURS[0], ZERO_HOURS[1]]},
+        "totals": tot,
+        "daily": table(zd, ["date", "readings", "zeros", "removed", "kept_quiet", "kept_closed", "most_at_once", "removed_pct"]),
+    })
+
     LEVEL = LEVEL_RAW.copy()
     LEVEL[(CLM > 0) | dead] = np.nan       # a closure or an exit-only control caps the count, so those readings leave every average
 

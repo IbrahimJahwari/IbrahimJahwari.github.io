@@ -24,7 +24,9 @@ GitHub Pages publishes from the repository root, so the web pages stay there.
 1. **Collect** (`collect.yml` runs `code/collect.py`): calls the TfL Unified API and appends raw CSV files to the **`data` branch**
    (`raw/YYYY-MM-DD/*.csv`). The data branch keeps about 100 bot commits a day out of `main` and out of the Pages build.
 2. **Build** (`build.yml` runs `code/fetch_routes.py` then `code/build.py`): recomputes the files in `processed/` on the `data`
-   branch from all the raw files, so numbers always match the data.
+   branch from all the raw files, so numbers always match the data. Crowding readings of exactly zero at times a station is
+   normally in use (a TfL feed fault, frequent from 18 Nov 2026) are treated as missing first; the rule is in `data/README.md`
+   and the daily counts in `processed/cleaning.json`. The raw files are never changed.
 3. **Site**: `assets/js/charts.js` (Vega-Lite and D3) reads the processed files from
    `https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/data/processed/` and draws the plots.
 
