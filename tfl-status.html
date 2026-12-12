@@ -30,6 +30,7 @@ fetch(DATA + "processed/status.json?t=" + Date.now())
       ["Collections today", s.runs_today],
       ["Stations reporting", s.stations_with_data + " of " + s.stations_total],
       ["Exact-zero readings set aside (feed faults)", s.zero_readings_set_aside],
+      ["Feed glitch in this run (crowding dropped)", s.feed_glitch === undefined ? null : (s.feed_glitch ? "yes" : "no")],
       ["Median crowding index", s.median_crowding],
       ["Lines not on good service", (s.lines_not_good_service || []).length],
       ["Stations with a lift out", s.stations_with_lift_out],

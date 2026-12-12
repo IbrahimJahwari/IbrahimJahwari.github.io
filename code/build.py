@@ -21,7 +21,8 @@ Writes  $DATA_DIR/processed/
     waits/<id>.json  observed waits at one station, by line, direction, day type and hour, with the direction named
     moments.json     Plot 7: every station, line and quarter-hour from 06:00 to 22:00, with usual crowding and trains, line status,
                      closures and each line's routes, as compact arrays for strained-moments.html
-    cleaning.json    per day: crowding readings, exact zeros, and how many zeros were treated as missing (see "zero readings")
+    cleaning.json    per day: crowding readings, exact zeros treated as missing, and quarter-hours dropped as feed glitches
+                     (see "zero readings" and "feed glitches")
 
 Run by .github/workflows/build.yml once a day, or by hand:
     DATA_DIR=path/to/data-branch python code/build.py
@@ -50,6 +51,12 @@ Definitions
              at open, busy stations, mostly at the peaks. Zeros overnight and at quiet stations are real and are kept, as are zeros
              while a station is closed or every line through it is suspended. Applied before anything else is computed (the usual
              included); the raw files are not changed.
+  feed glitches  a quarter-hour between 06:00 and 22:59 is dropped for every station (crowding only; trains are kept) when the
+             feed is visibly glitching: at least GLITCH_ZEROS stations give a faulty zero, or at least GLITCH_JUMP more stations
+             answer than on a normal quarter-hour of that day (stations that report nothing all day reappear during the glitches).
+             In those quarter-hours the readings that are not zero are also wrong: about 15% below each station's own level on
+             clean days. The rule flags one quarter-hour before 18 Nov 2026 (9 Nov 09:00) and about a fifth of daytime
+             quarter-hours after it, mostly at the peaks. A dropped quarter-hour does not count against a complete day.
 """
 import base64
 import json
@@ -85,6 +92,7 @@ UNPLANNED = {"Fire alert", "Staff unavailable", "Equipment fault", "Lift fault"}
 PRE, POST = 4, 4                     # event windows run from 1 hour before to 1 hour after
 ZERO_TYPICAL_MIN = 3                 # an exact-zero crowding reading counts as a feed fault where TfL's typical is at least this (% of record)
 ZERO_HOURS = (6, 23)                 # where TfL has no typical value: zeros from 06:00 to 22:59 (London clock) count as faults
+GLITCH_ZEROS, GLITCH_JUMP = 10, 20   # a quarter-hour is a feed glitch with this many faulty zeros, or this many extra stations answering
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
@@ -478,29 +486,51 @@ def main():
     shut = (CLM > 0) | dead
     is_zero = LEVEL_RAW == 0
     ZBAD = is_zero & in_use & ~shut
-    zc = pd.DataFrame({"date": slots_idx.strftime("%Y-%m-%d"), "readings": (~np.isnan(LEVEL_RAW)).sum(axis=0),
-                       "zeros": is_zero.sum(axis=0), "removed": ZBAD.sum(axis=0),
-                       "kept_quiet": (is_zero & ~in_use & ~shut).sum(axis=0), "kept_closed": (is_zero & shut).sum(axis=0)})
+
+    # ---- feed glitches (see "feed glitches" above). In a glitching quarter-hour the zeros are only part of the fault: the
+    # readings that are not zero are also too low (about 15% below each station's own level on clean days), and stations that
+    # report nothing all day reappear. Removing the zeros alone leaves a dip, so the whole quarter-hour is dropped for every
+    # station. "Extra stations answering" is measured against the median for that day's daytime quarter-hours. Trains are kept.
+    answered = (~np.isnan(LEVEL_RAW)).sum(axis=0)                              # stations giving any reading, zeros included
+    nbad = ZBAD.sum(axis=0)
+    dkey = pd.Index(slots_idx.strftime("%Y-%m-%d"))
+    dayh = (H >= ZERO_HOURS[0]) & (H < ZERO_HOURS[1])
+    has = dayh & (answered > 0)                                                # quarter-hours with no run at all do not count
+    usual_n = pd.Series(answered[has], index=dkey[has]).groupby(level=0).median()
+    extra = answered - dkey.map(usual_n).to_numpy(float)
+    WIN = dayh & ((nbad >= GLITCH_ZEROS) | (np.nan_to_num(extra) >= GLITCH_JUMP))
+
+    zc = pd.DataFrame({"date": dkey, "readings": answered, "zeros": is_zero.sum(axis=0), "removed": nbad,
+                       "kept_quiet": (is_zero & ~in_use & ~shut).sum(axis=0), "kept_closed": (is_zero & shut).sum(axis=0),
+                       "glitch_qh": WIN.astype(int), "glitch_readings": np.where(WIN, answered - nbad, 0)})
     zd = zc.groupby("date").agg(readings=("readings", "sum"), zeros=("zeros", "sum"), removed=("removed", "sum"),
                                 kept_quiet=("kept_quiet", "sum"), kept_closed=("kept_closed", "sum"),
-                                most_at_once=("removed", "max")).reset_index()
+                                most_at_once=("removed", "max"), glitch_qh=("glitch_qh", "sum"),
+                                glitch_readings=("glitch_readings", "sum")).reset_index()
     zd["removed_pct"] = np.where(zd.readings > 0, 100 * zd.removed / zd.readings.where(zd.readings > 0, 1), np.nan)
-    tot = {k: int(zd[k].sum()) for k in ["readings", "zeros", "removed", "kept_quiet", "kept_closed"]}
+    tot = {k: int(zd[k].sum()) for k in ["readings", "zeros", "removed", "kept_quiet", "kept_closed", "glitch_qh", "glitch_readings"]}
     LEVEL_RAW[ZBAD] = np.nan
+    LEVEL_RAW[:, WIN] = np.nan
     print(f"exact zeros: {tot['zeros']} of {tot['readings']} readings; treated as missing {tot['removed']}, "
           f"kept {tot['kept_quiet']} (station normally quiet then) and {tot['kept_closed']} (station closed or lines suspended)")
-    worst = zd.sort_values("removed", ascending=False).head(3)
-    print("  most removed: " + ", ".join(f"{r.date} {int(r.removed)} ({r.removed_pct:.1f}%)" for r in worst.itertuples()))
+    print(f"feed glitches: {tot['glitch_qh']} quarter-hours dropped for every station ({tot['glitch_readings']} further readings)")
+    worst = zd.sort_values("glitch_qh", ascending=False).head(3)
+    print("  most glitch quarter-hours: " + ", ".join(f"{r.date} {int(r.glitch_qh)}" for r in worst.itertuples()))
     write("cleaning.json", {
-        "note": "Crowding readings of exactly 0.0, per day (London clock). removed: zeros treated as missing because TfL's own typical "
-                f"for that station, weekday and quarter-hour is at least {ZERO_TYPICAL_MIN}% of record (or, where TfL gives no typical, "
-                f"the reading falls between {ZERO_HOURS[0]:02d}:00 and {ZERO_HOURS[1] - 1:02d}:59), while the station was open. "
-                "kept_quiet: zeros when the station is normally quiet (mostly overnight). kept_closed: zeros while the station was "
-                "closed or exit-only or all its lines were suspended. most_at_once: the most stations removed in one quarter-hour. "
-                "readings: station readings with a value. The raw files are unchanged.",
-        "rule": {"typical_min": ZERO_TYPICAL_MIN, "hours_without_typical": [ZERO_HOURS[0], ZERO_HOURS[1]]},
+        "note": "Crowding readings set aside, per day (London clock); the raw files are unchanged. readings: station readings with a "
+                "value, zeros included. removed: exact zeros treated as missing because TfL's own typical for that station, weekday "
+                f"and quarter-hour is at least {ZERO_TYPICAL_MIN}% of record (or, where TfL gives no typical, the reading falls between "
+                f"{ZERO_HOURS[0]:02d}:00 and {ZERO_HOURS[1] - 1:02d}:59), while the station was open. kept_quiet: zeros when the station "
+                "is normally quiet (mostly overnight). kept_closed: zeros while the station was closed or exit-only or all its lines "
+                "were suspended. most_at_once: the most zeros removed in one quarter-hour. glitch_qh: quarter-hours dropped for every "
+                f"station because the feed was glitching ({GLITCH_ZEROS} or more faulty zeros, or {GLITCH_JUMP} or more stations "
+                "answering above the day's usual number); glitch_readings: the other readings dropped with them.",
+        "rule": {"typical_min": ZERO_TYPICAL_MIN, "hours": [ZERO_HOURS[0], ZERO_HOURS[1]],
+                 "glitch_zeros": GLITCH_ZEROS, "glitch_jump": GLITCH_JUMP},
         "totals": tot,
-        "daily": table(zd, ["date", "readings", "zeros", "removed", "kept_quiet", "kept_closed", "most_at_once", "removed_pct"]),
+        "glitch_quarter_hours": [t.strftime("%Y-%m-%dT%H:%M") for t in slots_idx[WIN]],
+        "daily": table(zd, ["date", "readings", "zeros", "removed", "kept_quiet", "kept_closed", "most_at_once", "removed_pct",
+                            "glitch_qh", "glitch_readings"]),
     })
 
     LEVEL = LEVEL_RAW.copy()
@@ -615,7 +645,7 @@ def main():
     # ---------------------------------------------------------------- weekly.json and typical.json
     dow = slots_idx.dayofweek.to_numpy()                     # 0 = Monday
     dates_arr = slots_idx.strftime("%Y-%m-%d").to_numpy()
-    svc_slots = (H >= 6) & (H < 22) & ~np.isnan(c)
+    svc_slots = (H >= 6) & (H < 22) & (~np.isnan(c) | WIN)    # a quarter-hour dropped as a feed glitch does not count against the day
     per_day = pd.Series(svc_slots).groupby(dates_arr).sum()
     comp = np.isin(dates_arr, per_day[per_day >= 56].index)  # only complete days go into a typical week
     obs = (STM != 9) & (STM != 5)                            # a line that is observed and not closed for the night
@@ -718,8 +748,8 @@ def main():
                      "tr": [[None if np.isnan(v) else int(round(v)) for v in row] for row in day_grid(tt)]}
     write("lines15.json", {"note": "Crowding (c, TfL index, %) and trains with a live prediction (tr) for the whole network (all) and each line, "
                                    "every 15 minutes from 05:00 (slot k is 05:00 + 15 min x k) on each complete day in dates. "
-                                   "A complete day has at least 56 of the 64 quarter-hours between 06:00 and 22:00 with a network crowding value; "
-                                   "skipped lists the other days.",
+                                   "A complete day has at least 56 of the 64 quarter-hours between 06:00 and 22:00 with a network crowding value "
+                                   "or dropped as a feed glitch (crowding is null there; see cleaning.json); skipped lists the other days.",
                            "q0": Q0, "nq": NQ, "dates": cdays, "skipped": skipped, "series": l15})
 
     # ---------------------------------------------------------------- stations.json

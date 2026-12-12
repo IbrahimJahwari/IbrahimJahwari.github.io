@@ -7,8 +7,11 @@ Standard library only, so the GitHub Action needs no extra installs. Writes to $
 
 Exact zeros: a reading of exactly 0.0 is set aside as a feed fault when TfL's typical value for that station, weekday and
 15-minute band is at least 3% of record, or, where TfL gives no typical value, when it falls between 06:00 and 22:59 London
-time; it is then not counted as reporting. Zeros overnight and at quiet stations are real and count as reporting. The same
-rule is applied by code/build.py (kept in step with ZERO_TYPICAL_MIN and ZERO_HOURS there); the raw files are not changed.
+time; it is then not counted as reporting. Zeros overnight and at quiet stations are real and count as reporting.
+Feed glitch: the latest run is flagged when 10 or more stations give such a zero, or 20 or more stations answer than in the
+median run of the day (stations that report nothing all day reappear during the glitches). code/build.py drops those
+quarter-hours. Both rules are kept in step with ZERO_TYPICAL_MIN, ZERO_HOURS, GLITCH_ZEROS and GLITCH_JUMP in code/build.py;
+the raw files are not changed.
 """
 import argparse
 import csv
@@ -26,6 +29,7 @@ DATA = Path(os.environ.get("DATA_DIR") or ROOT / "_data")
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 ZERO_TYPICAL_MIN = 0.03     # TfL's index is a share of record here (build.py works in percent: 3)
 ZERO_HOURS = (6, 23)        # where TfL has no typical value: zeros from 06:00 to 22:59 London time are faults
+GLITCH_ZEROS, GLITCH_JUMP = 10, 20
 
 
 def read(path):
@@ -92,12 +96,19 @@ def main():
         if runs:
             latest = runs[-1]
             # keyed by station, so a manual run in the same minute as a scheduled one is not double counted
-            crowd = {r["naptan"]: r for r in read(day / "crowding.csv") if r["run_utc"] == latest}
+            rows_today = read(day / "crowding.csv")
+            crowd = {r["naptan"]: r for r in rows_today if r["run_utc"] == latest}
             typical = load_typical(raw)
             answered = [r for r in crowd.values() if r["data_available"] == "True" and to_float(r["pct_baseline"]) is not None]
             faults = {r["naptan"] for r in answered if zero_fault(r, typical)}
             with_data = [r for r in answered if r["naptan"] not in faults]
             vals = [float(r["pct_baseline"]) for r in with_data]
+            per_run = {}
+            for r in rows_today:
+                if r["data_available"] == "True" and to_float(r["pct_baseline"]) is not None:
+                    per_run.setdefault(r["run_utc"], set()).add(r["naptan"])
+            usual_n = statistics.median(len(v) for v in per_run.values()) if len(per_run) >= 4 else None
+            glitch = len(faults) >= GLITCH_ZEROS or (usual_n is not None and len(answered) - usual_n >= GLITCH_JUMP)
             lines = [r for r in read(day / "line_status.csv")
                      if r["run_utc"] == latest and r["severity"] not in ("10", "18")]
             lifts = [r for r in read(day / "lifts.csv") if r["run_utc"] == latest]
@@ -108,6 +119,7 @@ def main():
                 "stations_total": len(crowd),
                 "stations_with_data": len(with_data),
                 "zero_readings_set_aside": len(faults),
+                "feed_glitch": glitch,
                 "median_crowding": round(statistics.median(vals), 3) if vals else None,
                 "lines_not_good_service": sorted({r["line_id"] for r in lines}),
                 "stations_with_lift_out": len({r["station_id"] for r in lifts}),
