@@ -11,7 +11,7 @@
 //   crowding  how busy a station is, as a share of the busiest it has been since July 2019 (TfL's own index, from Wi-Fi data)
 //   supply    trains running (trains with a live arrival prediction)
 // Demand (how many people want to travel) is not observed. Crowding is what demand and supply produce together.
-import { getJSON, rows, dec8, palette, mix, LNAME, LINE_COLOURS, LIVE, dataURL, DATA } from "./tube.js";
+import { getJSON, rows, dec8, palette, mix, LNAME, LINE_COLOURS, LIVE, dataURL } from "./tube.js";
 
 const WEEK = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -566,13 +566,6 @@ function setupVersion() {
   });
   const warn = document.getElementById("live-warning");
   if (warn) warn.hidden = !LIVE;
-  // "LIVE: last updated ...": when the daily build last rewrote the live files. cleaning.json is small and changes at every build that
-  // brings in new readings, so its build time is the live version's; it is read from processed/ whichever version the page shows.
-  const when = document.getElementById("live-when");
-  if (when) fetch(DATA + "processed/cleaning.json?t=" + Date.now()).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => {
-    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(j.generated || "");
-    when.textContent = m ? `${+m[3]} ${MON[+m[2] - 1]} ${m[1]}, ${m[4]}:${m[5]} UTC` : "unknown";
-  }).catch(() => { when.textContent = "unavailable"; });
   const src = "strained-moments.html" + (LIVE ? "" : "?data=" + encodeURIComponent(dataURL("processed/moments.json")));
   const frame = document.getElementById("p6-frame"), own = document.getElementById("p6-link");
   if (frame) frame.src = src;
