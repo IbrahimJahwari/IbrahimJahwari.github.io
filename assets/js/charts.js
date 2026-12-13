@@ -91,11 +91,12 @@ const LOADERS = {
 };
 
 // ================================================================ shared pieces
+const TITLE_FONT = '"Hammersmith One", "Gill Sans", "Gill Sans MT", "Trebuchet MS", system-ui, sans-serif';   // the page's title face
 function config(c) {
   return { font: "Atkinson Hyperlegible, system-ui, sans-serif", view: { stroke: null },
     axis: { labelColor: c.ink2, titleColor: c.ink2, domainColor: c.rule, tickColor: c.rule, gridColor: c.rule, labelFontSize: 12, titleFontSize: 12, titleFontWeight: 400, titlePadding: 8 },
     legend: { labelColor: c.ink2, titleColor: c.ink2, labelFontSize: 12, titleFontSize: 12, titleFontWeight: 400 },
-    title: { color: c.ink, fontSize: 13, fontWeight: "bold", anchor: "start", offset: 8 },
+    title: { color: c.ink, font: TITLE_FONT, fontSize: 15, fontWeight: "normal", anchor: "start", offset: 8 },
     header: { labelColor: c.ink, labelFontSize: 13, labelFontWeight: "bold", titleColor: c.ink2 } };
 }
 const hourAxis = (values = [6, 9, 12, 15, 18, 21, 24]) => ({ title: null, values, labelExpr: HOUR_EXPR, grid: false });
@@ -111,8 +112,8 @@ function shell(el, n = 1) {
   const after = document.createElement("p"); after.className = "note";
   const anchor = document.createElement("span");          // marks where the plot itself ends; extra controls go before it
   el.append(ctl, ...areas, anchor);
-  const live = el.closest("figure") && el.closest("figure").querySelector(".live");     // the closed "About this plot" box, if the page has one
-  if (live) { live.textContent = ""; live.append(after); } else el.append(after);
+  const live = el.closest("figure") && el.closest("figure").querySelector(".live");     // a .live box under the plot, if the page has one;
+  if (live) { live.textContent = ""; live.append(after); }                               // otherwise the sentence stays off the page
   return { ctl, area: areas[0], areas, after, anchor };
 }
 async function embed(target, spec, c) {
@@ -327,10 +328,7 @@ async function stationTypes(el, c, W, D) {
       ...labelLayers(hit, geo, c)] }, c);
     const hs = hit[0];
     pinTip(a2, res && res.view, proj, hs, hs ? [hs.name, `Type: ${hs.label}`, `Rush-hour peak over midday: ${hs.peaky.toFixed(1)}`, `Weekend over weekday: ${hs.wkend === null ? "n/a" : hs.wkend.toFixed(2)}`] : null);
-    const bits = [`Showing ${shown.length} stations${want ? ` of the type "${SHORT[SHORT.indexOf(st.type)].toLowerCase()}"` : ""}${on === "all" ? "" : ` on the ${LNAME[on]} line`}.`];
-    if (st.q && !hit.length) bits.push(`"${st.q}" is not a station with a typical week yet.`);
-    if (hit.length) bits.push(`${hit[0].name}: ${SHORT[TYPES.indexOf(hit[0].type)].toLowerCase()} (rush-hour peak ${hit[0].peaky.toFixed(1)} times midday; weekends ${hit[0].wkend === null ? "n/a" : (hit[0].wkend * 100).toFixed(0) + "% of weekdays"}).`);
-    note.textContent = bits.join(" ");
+    note.textContent = st.q && !hit.length ? `"${st.q}" is not a station with a typical week yet.` : "";   // the pinned box covers a match
   };
   const note = document.createElement("p"); note.className = "note"; anchor.before(note);
   const btns = [["all", "All types"], ...SHORT.map((s) => [s, s])].map(([v, t]) => { const b = button(t, () => { st.type = v; btns.forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === v)); paint(); }); b.dataset.v = v; b.setAttribute("aria-pressed", st.type === v); return b; });
@@ -342,52 +340,15 @@ async function stationTypes(el, c, W, D) {
   after.textContent = "Rule of thumb, from each station's own typical week: a commuter station has a rush-hour peak at least 1.8 times its midday level and weekends below 90% of weekdays; a tourist station is at least 10% busier at weekends; the rest are all-day. The weekend figures use the weekends collected so far, so they will firm up. The bars are out of 100%: how each line's stations split by type (interchanges count for every line that serves them).";
 }
 
-// ================================================================ D. When it goes wrong
-// D1. Where does strain concentrate? The bars say how each line's stations split by main cause (out of 100%), the map says where.
-async function strainView(el, c, W, D) {
-  const { ctl, areas, after, anchor } = shell(el, 2), [a1, a2] = areas, st = STATE.e1 || (STATE.e1 = { line: "all", q: "" });
-  const causes = ["Supply-led: fewer trains than usual", "Demand-led: much busier than usual", "Both at once"], LITTLE = "Ordinary (under 12 hours a week)", labs = [...causes, LITTLE], colours = [c.supply, c.busy, mix(c.busy, c.ink, 0.6), c.nodata];
-  const kind = (s) => { const t = s.sl + s.dl + s.cp; return t < 12 ? LITTLE : s.cp >= s.sl && s.cp >= s.dl ? causes[2] : s.sl >= s.dl ? causes[0] : causes[1]; };
-  const all = D.strain.stations.map((s) => ({ ...s, cause: kind(s), total: s.sl + s.dl + s.cp })), onLineOf = (s, l) => s.lines.split(";").includes(l);
-  const rowsL = []; LINES.forEach((l) => { const ss = all.filter((s) => onLineOf(s, l)); labs.forEach((k) => rowsL.push({ line: l, lname: LNAME[l], cause: k, ord: k === LITTLE ? 0 : labs.indexOf(k) + 1, n: ss.filter((s) => s.cause === k).length, pct: ss.length ? (ss.filter((s) => s.cause === k).length / ss.length) * 100 : 0 })); });
-  const under = (l) => rowsL.filter((r) => r.line === l && r.cause !== LITTLE).reduce((s, r) => s + r.pct, 0), order = [...LINES].sort((a, b) => under(b) - under(a));
-  const { mapW, barW } = sideBySide(anchor, a2, a1, W), sx = await data("stations");
-  await embed(a1, { title: { text: "Plot 5b: how each line's stations split", anchor: "start", fontSize: 13 }, width: barW, height: 330, data: { values: rowsL }, mark: "bar", encoding: {
-    x: { field: "line", type: "nominal", sort: order, axis: { title: null, domain: false, ticks: false, labelAngle: -40, labelLimit: 130, labelExpr: lineName } },
-    y: { field: "pct", type: "quantitative", stack: "zero", scale: { domain: [0, 100] }, axis: { title: "% of the line's stations", values: [0, 25, 50, 75, 100] } },
-    color: { field: "cause", type: "nominal", scale: { domain: labs, range: colours }, legend: { title: null, orient: "bottom", columns: 1, labelLimit: 420 } }, order: { field: "ord", type: "quantitative" },
-    tooltip: [{ field: "lname", title: "Line" }, { field: "cause", title: "Main cause" }, { field: "n", title: "Stations" }, { field: "pct", title: "% of the line's stations", format: ".0f" }] } }, c);
-  const paint = async () => {
-    const h = Math.round(Math.min(mapW * 0.8, 600)), proj = fitMercator(mapPoints(D, D.strain.stations), mapW, h, 0.08), on = st.line;
-    const pts = all.filter((s) => on === "all" || onLineOf(s, on)).map((s) => ({ ...s, label: s.cause })).sort((p, q) => p.total - q.total);
-    const hit = st.q ? all.filter((s) => s.name.toLowerCase() === st.q.toLowerCase()).map((s) => ({ ...s, label: s.cause })) : [];
-    const geo = { longitude: { field: "lon", type: "quantitative" }, latitude: { field: "lat", type: "quantitative" } };
-    const res = await embed(a2, { title: { text: "Plot 5: where each station's strain comes from", anchor: "start", fontSize: 13 }, width: mapW, height: h, projection: proj, layer: [boroughLayer(D.boroughs, c), lineLayer({ stations: sx, network: D.network }, c, on),
-      { data: { values: pts }, mark: { type: "circle", size: 110, opacity: 0.88, stroke: c.panel, strokeWidth: 0.8 }, encoding: { ...geo,
-        color: { field: "label", type: "nominal", scale: { domain: labs, range: colours }, legend: null },
-        tooltip: [{ field: "name", title: "Station" }, { field: "label", title: "Main cause" }, { field: "sl", title: "Fewer trains than usual (h/week)", format: ".1f" }, { field: "dl", title: "Much busier than usual (h/week)", format: ".1f" }, { field: "cp", title: "Both (h/week)", format: ".1f" }] } },
-      { data: { values: hit }, mark: { type: "circle", size: 380, filled: false, stroke: c.ink, strokeWidth: 2.5 }, encoding: geo },
-      ...labelLayers(hit, geo, c)] }, c);
-    const hs = hit[0];
-    pinTip(a2, res && res.view, proj, hs, hs ? [hs.name, `Main cause: ${hs.label}`, `Fewer trains than usual (h/week): ${hs.sl.toFixed(1)}`, `Much busier than usual (h/week): ${hs.dl.toFixed(1)}`, `Both (h/week): ${hs.cp.toFixed(1)}`] : null);
-    note.textContent = st.q && !hit.length ? `"${st.q}" is not a station on this map yet (it needs at least a few days of readings).` : "";
-  };
-  const note = document.createElement("p"); note.className = "note"; anchor.before(note);
-  a2.style.position = "relative";
-  ctl.append(stationSearch(all.map((s) => s.name), st.q, "e1-stations", (v) => { st.q = v; paint(); }), select("Map: show stations on", lineOptions("All lines"), st.line, (v) => { st.line = v; paint(); }));
-  await paint();
-  after.textContent = "Fewer trains than usual means the number of trains running on the station's lines in that hour was more than 20% below the median for the same hour on days of the same type (or the station was closed). Much busier than usual means crowding was more than two of the station's own typical deviations above usual. A station is coloured by whichever cause accounts for most of its strain hours. The bars are out of 100%: how each line's stations split by main cause (interchanges count for every line that serves them). Counted from 06:00, only on days with a baseline, planned closures included. Even in an ordinary week about 5% of quarter-hours are more than two deviations above usual by chance, roughly 6 hours a week, so stations under 12 hours are shown as ordinary.";
-}
-
-// ================================================================ Plots 1 and 5: one line per day of the week (D3)
-// Plot 1 is crowding; Plot 5 is trains running (same day colours as Plot 1), with crowding in grey behind it if ticked. Both read lines15.json: every complete day, every
+// ================================================================ Plot 1: one line per day of the week (D3)
+// Measure: crowding, or trains running (same day colours as Plot 1), with crowding in grey behind it if ticked. Both read lines15.json: every complete day, every
 // quarter-hour from 05:00. By default each day of the week is one line (the mean of all the Mondays, all the Tuesdays, and so on);
 // "Show every date separately" draws every date collected as its own thin line instead. 100 = the busiest quarter-hour of the average
 // week, worked out from all complete days whichever days are ticked, so ticking days on and off never moves a line.
 const ORDER = [1, 2, 3, 4, 5, 6, 0], WEEKDAYS = [1, 2, 3, 4, 5], WEEKEND = [6, 0];      // 0 = Sunday, as getUTCDay
 const FULLDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const DAYCOL = {      // a day keeps its colour in Plot 1 and Plot 5
-  crowd: { 1: "#E9A23B", 2: "#E07A1F", 3: "#C9581A", 4: "#A8431A", 5: "#7E3210", 6: "#2F6DB5", 0: "#6FA3DC" },     // weekdays orange, weekend blue
+const DAYCOL = {      // a day keeps its colour in both views of Plot 1: weekdays in shades of TfL red, the weekend in TfL blues
+  crowd: { 1: "#F08A82", 2: "#E5554B", 3: "#DC241F", 4: "#A81B17", 5: "#6E1310", 6: "#0019A8", 0: "#6F8FE6" },
   grey: { wd: "#9AA0AC", we: "#C9CDD5" },                                                                              // crowding behind supply
 };
 const isWd = (d) => d >= 1 && d <= 5;
@@ -575,9 +536,8 @@ export const CHARTS = {
   p2: { needs: ["typical", "typicalSupply", "stations"], draw: stationHeat },     // Plot 2: one station's typical week
   p3: { needs: ["stations", "boroughs", "network"], draw: stationTypes },         // Plots 3 and 3b: what kind of station is each one
   p4: { needs: ["stations"], draw: drawWaits },                                   // Plot 4: how long will I wait
-  p5: { needs: ["strain", "boroughs", "network"], draw: strainView },             // Plots 5 and 5b: where strain concentrates
-  p6: { needs: ["events"], draw: whatNext },                                      // Plot 6: what follows a disruption
-  // Plot 7 is strained-moments.html, in a frame on the page
+  p5: { needs: ["events"], draw: whatNext },                                      // Plot 5: what follows a disruption
+  // Plot 6 is strained-moments.html, in a frame on the page
 };
 
 const redrawChart = async (id) => { const n = document.querySelector(`[data-chart="${id}"]`); if (n) await drawOne(n, palette()); };
@@ -595,7 +555,7 @@ async function drawOne(node, c) {
 }
 
 // The switch at the top of the page: the frozen version (data to 12 Dec 2026, the default) or the live one (?live in the address).
-// The charts read the matching files through tube.js; the frame for Plot 7 and its "own page" link get the matching moments file.
+// The charts read the matching files through tube.js; the frame for Plot 6 and its "own page" link get the matching moments file.
 function setupVersion() {
   document.querySelectorAll("#version [data-version]").forEach((a) => {
     const q = new URLSearchParams(location.search), wantLive = a.dataset.version === "live";
@@ -607,7 +567,7 @@ function setupVersion() {
   const warn = document.getElementById("live-warning");
   if (warn) warn.hidden = !LIVE;
   const src = "strained-moments.html" + (LIVE ? "" : "?data=" + encodeURIComponent(dataURL("processed/moments.json")));
-  const frame = document.getElementById("p7-frame"), own = document.getElementById("p7-link");
+  const frame = document.getElementById("p6-frame"), own = document.getElementById("p6-link");
   if (frame) frame.src = src;
   if (own) own.href = src;
 }

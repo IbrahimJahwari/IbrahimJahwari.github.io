@@ -19,7 +19,7 @@ Writes  $DATA_DIR/processed/
     closures.json    station closure hours by cause, station and line, and how many fell in peak hours
     lifts.json       when each lift-affected station had no working lift, and where
     waits/<id>.json  observed waits at one station, by line, direction, day type and hour, with the direction named
-    moments.json     Plot 7: every station, line and quarter-hour from 06:00 to 22:00, with usual crowding and trains, line status,
+    moments.json     Plot 6: every station, line and quarter-hour from 06:00 to 22:00, with usual crowding and trains, line status,
                      closures and each line's routes, as compact arrays for strained-moments.html
     cleaning.json    per day: crowding readings, exact zeros treated as missing, and quarter-hours dropped as feed glitches
                      (see "zero readings" and "feed glitches")
@@ -250,7 +250,7 @@ def runs_of(a):
 
 
 # ---------------------------------------------------------------- main
-# ---------------------------------------------------------------- moments.json (Plot 7, strained-moments.html)
+# ---------------------------------------------------------------- moments.json (Plot 6, strained-moments.html)
 MOMENT_LINES = [l for l in TUBE if l != "waterloo-city"]     # the ten lines in the plot, as everywhere else
 LINE_COLOURS = {"bakerloo": "#B36305", "central": "#E32017", "circle": "#FFD300", "district": "#00782A",
                 "hammersmith-city": "#F3A9BB", "jubilee": "#A0A5A9", "metropolitan": "#9B0056", "northern": "#000000",
@@ -354,9 +354,9 @@ def write_moments(NAME, NAPTAN, LINES_OF, IDX, slots_idx, tod, daynum, LEVEL, BA
     lines = [{"id": l, "name": LNAME[l], "color": LINE_COLOURS[l], "routes": route_set(routes_json, l, IDX)} for l in MOMENT_LINES]
     lines_of = [[MOMENT_LINES.index(TUBE[x]) for x in LINES_OF[i] if TUBE[x] in MOMENT_LINES] for i in range(len(NAME))]
     write("moments.json", {
-        "note": "Plot 7 (strained-moments.html). Every station, line and quarter-hour from 06:00 to 22:00 (London clock) for each "
+        "note": "Plot 6 (strained-moments.html). Every station, line and quarter-hour from 06:00 to 22:00 (London clock) for each "
                 "day in days. crowd: the crowding index (% of the station's record) with closed, exit-only and fully suspended "
-                "stations left out, exactly as in every other plot; usual: the same usual as Plot 5 (the station's median for "
+                "stations left out, exactly as in every other plot; usual: the usual (the station's median for "
                 "this time on other days of the same type, Mon-Thu, Fri, Sat, Sun, from the 15 minutes either side, the day "
                 "itself left out); trains and trains_usual: trains with a live prediction per line and the usual for that hour "
                 "and day type with disrupted hours left out. Arrays are one byte per value, station (or line) first, then day, "
@@ -607,7 +607,7 @@ def main():
 
     try:
         write_moments(NAME, stations.naptan.tolist(), LINES_OF, IDX, slots_idx, tod, daynum, LEVEL, BASE, TRM, SUPB, STM, CLM)
-    except Exception as e:                 # Plot 7 must never stop the other files being built
+    except Exception as e:                 # Plot 6 must never stop the other files being built
         print(f"  moments.json     skipped: {e!r}")
 
     # ---------------------------------------------------------------- system.json

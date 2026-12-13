@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tfl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='white' stroke='%231E2330' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hammersmith+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
-  <title>PP434 Project | Ibrahim Al Jahwari</title>
+  <title>Investigating Transport for London (TfL) Underground Crowding, Supply and Strains | Ibrahim Al Jahwari</title>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
@@ -25,16 +25,15 @@
   </ul></nav>
 </div></header>
 
-<!-- project.html: the graded project page. Aims, Data, Tools and Conclusions come first, then the seven plots, each with its
-     finding underneath. Open the page with ?words on the end (project.html?words) for a live word count against the 800 limit:
-     text marked data-wc="prose" is the write-up; plot titles are data-wc="chart". The closed "About this plot" box under a plot
-     holds the sentence the chart code writes about the current view (not counted).
-     The page shows the frozen data (raw files to 12 Dec 2026, built to processed/static/ on the data branch) unless the address
-     has ?live; the switch is under the title. Plot 7 is strained-moments.html, shown in a frame. -->
+<!-- project.html: the graded project page. Aims, Data and Tools, then the six plots (each: its title, the finding, the plot), then
+     Conclusions and the word count. Text marked data-wc="prose" is the write-up and is what the word count at the bottom counts;
+     plot titles are data-wc="chart". Add ?words to the address for the full breakdown.
+     The page shows the frozen data (raw files to 12 Dec 2026, built to processed/static/ on the data branch) unless the address has
+     ?live; the switch is under the title. Plot 6 is strained-moments.html, shown in a frame. The TfL look lives in assets/site.css (.tfl). -->
 
 <main id="main" class="wrap">
   <div class="pagehead">
-    <h1 class="ph" data-wc="chart">[Project title]</h1>
+    <h1 data-wc="chart">Investigating Transport for London (TfL) Underground Crowding, Supply and Strains</h1>
     <p class="status" id="status">Loading the data.</p>
     <!-- Which data the page shows. The live warning is your own wording: edit it here. -->
     <div class="version nowords" id="version">
@@ -47,7 +46,7 @@
 
   <section class="text" id="aims">
     <h2>Aims</h2>
-    <p class="prose" data-wc="prose">Transport for London (TfL) carried 3.5 billion journeys in 2025/26, a third of them on the Underground (TfL, 2026). This project asks when and where the Tube comes under strain, and whether crowds or too few trains are to blame. It is aimed at TfL planners deciding where extra trains or staff would help most, and at passengers choosing when and how to travel.</p>
+    <p class="prose" data-wc="prose">Transport for London (TfL) carried 3.5 billion journeys in 2025/26, a third of them on the Underground (TfL, 2026). This project investigates crowding, supply and strains at the network, line, and station-levels. It can be useful for TfL planners deciding when and how to intervene, and at passengers choosing when and how to travel.</p>
   </section>
 
   <section class="text" id="data">
@@ -63,121 +62,90 @@
 
   <section class="text" id="tools">
     <h2>Tools</h2>
-    <p class="prose" data-wc="prose">Python collects and cleans the data. Vega-Lite and D3 draw the charts.</p>
     <p class="prose" data-wc="prose">Crowding is TfL’s Wi-Fi-based index, measured against each station’s own busiest level since July 2019, so levels cannot be compared across stations. So I rescale each weekly pattern so its busiest quarter-hour is 100 (for the network, Tuesday/Wednesday 08:45-09:00). Supply is the number of trains with a live arrival prediction. Wait is the time until the next one.</p>
-    <p class="prose" data-wc="prose">I also construct values of ‘expected crowding’ taking each station's median for that quarter-hour on the same day on prior weeks. ‘Excess crowding’ is then constructed as the actual minus expected crowding. A ‘moment’ counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
-    <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many other started sporadically reporting false “0” crowding. I cleaned 18,570 of 882,334 “0” readings (2.1%) and drop 318 glitched quarter-hours entirely, as even their non-zero readings were not plausible. This is a more conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak findings rest mainly on 30 October-17 November (the pre-feed fault period).</p>
+    <p class="prose" data-wc="prose">‘Expected crowding’ is the station’s median reading from other days of the same type, using the same quarter-hour and the quarter-hours just before and after. ‘Excess crowding’ is then constructed as the actual minus expected crowding. I then flag a station as ‘strained’ when the relative deviation exceeds twice a robust estimate of the station’s usual variation for that part of the day.</p>
+    <p class="prose" data-wc="prose">A moment counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
+    <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many other started sporadically reporting false “0” crowding. I treated 18,570 suspect zero readings as missing and excluded crowding readings from 318 affected quarter-hours. This is a conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak strains are mainly between 30 October-17 November (the pre-feed fault period).</p>
     <p class="prose" data-wc="prose">Limitations:</p>
     <ul class="prose" data-wc="prose">
       <li>The ‘crowding’ index tracks Wi-Fi activity in stations, not how full trains are.</li>
       <li>‘Supply’ counts trains, not capacity.</li>
-      <li>17 stations never report any measure of crowding. Perhaps not random missingness.</li>
-      <li>A six week collection window likely not an annually representative sample.</li>
+      <li>Non-reporting and mis-reporting stations are potentialyl not random.</li>
+      <li>Short collection window likely not annually representative sample.</li>
       <li>Only includes Underground stations, so the Elizabeth line and Overground lines are not included in the analysis.</li>
     </ul>
-  </section>
-
-  <section class="text" id="conclusions">
-    <h2>Conclusions</h2>
-    <p class="prose ph nowords">[Conclusions: not in the text yet. The course brief asks for this section; write it in your own words.]</p>
+    <p class="prose" data-wc="prose">Python collects and cleans the data. Vega-Lite and D3 draw the charts.</p>
   </section>
 
   <section class="aud" id="findings">
-    <h2>Findings (per plot)</h2>
+    <h2>Findings</h2>
     <figure class="chart" id="p1">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 1 &middot;</span> Crowding has predicatble patterns, and supply is rigid</p>
-      <div class="plot" data-chart="p1"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 1</span> <span>Crowding has predicatble patterns, and supply is rigid</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">In terms of crowding, Monday to Thursday share a shape of  having a sharp 08:45 peak, a midday dip, then a broader evening peak. Fridays and weekends peak later and lower. In terms of supply, it is rigid mostly uniform across all days and times. Only variation was  in the 26-27 November strike!</p>
+        <p class="prose" data-wc="prose">Crowding rises sharply around 08:45, eases around midday and rises again more gradually in the evening. On Fridays and weekends, the peak is later and lower. Supply is more rigid and almost uniformly distributed! Use the daily toggle to look at separately daily lines.</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
+      <div class="plot" data-chart="p1"></div>
     </figure>
 
     <figure class="chart" id="p2">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 2 &middot;</span> Not all stations were created equally</p>
-      <div class="plot" data-chart="p2"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 2</span> <span>Not all stations were created equally</span></h3>
       <div class="finding">
         <p class="prose" data-wc="prose">Looking at crowding patterns at the station level, we can see the network-level patterns more granularly. Try comparing Temple to Wembley Park and to Battersea Power Station. These stations clearly have different crowding patterns, so perhaps there is potential for station classification? (foreshadowing…)</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
+      <div class="plot" data-chart="p2"></div>
     </figure>
 
     <figure class="chart" id="p3">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 3 and 3b &middot;</span> Most stations are ‘Commuter’ or ‘All-Day’ stations, few are ‘Tourist’</p>
-      <div class="plot" data-chart="p3"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 3</span> <span>Most stations are ‘Commuter’ or ‘All-Day’ stations, few are ‘Tourist’</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Two ratios (rush-hour peak to midday, and weekend to weekday) sort the 255 reporting stations into 127 commuter, 106 all-day and 22 tourist stations. The cut-offs (1.8, 0.9 and 1.1) are judgement calls. The classifications can advice policymaking in terms of allocating staffing, rush-hour policing, and perhaps helping tourists with directions.</p>
+        <p class="prose" data-wc="prose">Classifying stations based their crowding patterns. These groups offer a starting point for checking when stations need staff.</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
+      <div class="plot" data-chart="p3"></div>
     </figure>
 
     <figure class="chart" id="p4">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 4 &middot;</span> To Euston, the Victoria beats the Northern</p>
-      <div class="plot" data-chart="p4"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 4</span> <span>How long should I expect to wait for the next train?</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Heading from King’s Cross St. Pancras to Euston? The Victoria and Northern lines both take one stop. On weekends (07:00–22:00), the Victoria’s median wait averages about 1.0 minute against the Northern’s 2.1, and varies far less from day to day (spread 1.9 against 5.7 minutes). So take the Victoria!</p>
-        <p class="prose" data-wc="prose">This is just an interested selected example. Wait times can also be used to compare potential wait times and help passengers plan routes and determine how reliable lines are at specific stations and directions.</p>
+        <p class="prose" data-wc="prose">We can compare potential wait times to help passengers plan routes and determine how reliable lines are at specific times, stations and directions. For instance, if I’m at King’s Cross and heading to Euston on the weekend, I should use the Victoria line, not Northern, as it has shorter waiting times with less variation.</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
+      <div class="plot" data-chart="p4"></div>
     </figure>
 
     <figure class="chart" id="p5">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 5 and 5b &middot;</span> Most strain comes from too few trains</p>
-      <div class="plot" data-chart="p5"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 5</span> <span>Types of disruptions and their consequences</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Strain is ‘supply-led’ when trains run at least 20% below usual, and ‘demand-led’ when crowding is well above usual while trains run normally. Most stations (144) are supply-led, against 48 demand-led and 63 ordinary. This is partly by construction as strike days and planned closures count as lost trains. Extra trains would help most at demand-led stations.</p>
+        <p class="prose" data-wc="prose">Disruption duration and recovery vary by incident type. Across minor delays attributed to signal, track or power faults, station crowding averaged about 7% above its usual level 30 minutes after the disruption began. Select a severity category to compare crowding, train availability and the share of incidents still ongoing.</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
+      <div class="plot" data-chart="p5"></div>
     </figure>
 
     <figure class="chart" id="p6">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 6 &middot;</span> Types of disruptions and their consequences</p>
-      <div class="plot" data-chart="p6"></div>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 6</span> <span>Peak moments of excessive strain: when, where, why, and who else is affected?</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Signal faults can be labelled with differing severity by TfL. When they are labelled as minor,  crowding and supply return to normal levels faster than when they are classified as severe. Distruptions also last shorter.</p>
-        <p class="prose" data-wc="prose">Try it with other examples of TfL disruptions and compare effects. This can inform how certain disruptions and shocks can have longer-lasting effects than expected, so advising TfL on the importance of ‘preventative care’.</p>
+        <p class="prose" data-wc="prose">The 11 November crowding peak coincided with service disruption. At 08:45, network crowding was 16.3 index points above expected and the number of trains with live arrival predictions was 64% of expected. Select a different peak or move through the timeline to see how crowding and service conditions changed.</p>
       </div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-      </details>
-    </figure>
-
-    <figure class="chart" id="p7">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 7 &middot;</span> Peak moments of excessive strain: when, where, why, and who else is affected?</p>
       <div class="plot">
-        <iframe id="p7-frame" title="Plot 7: Peak moments of excessive strain (interactive)" style="width:100%;min-height:1500px;border:0;display:block"></iframe>
+        <iframe id="p6-frame" title="Plot 6: Peak moments of excessive strain (interactive)" style="width:100%;min-height:1500px;border:0;display:block"></iframe>
       </div>
-      <p class="nowords"><a id="p7-link" href="strained-moments.html">Open Plot 7 on its own page</a></p>
+      <p class="nowords"><a id="p6-link" href="strained-moments.html">Open Plot 6 on its own page</a></p>
       <script>
         window.addEventListener('message', function (e) {
           if (e.origin !== window.location.origin) return;
           if (e.data && e.data.type === 'strained-moments-height' && e.data.height > 200) {
-            document.getElementById('p7-frame').style.height = e.data.height + 'px';
+            document.getElementById('p6-frame').style.height = e.data.height + 'px';
           }
         });
       </script>
-      <div class="finding">
-        <p class="prose" data-wc="prose">Unexpected, excessive crowding is particularly dangerous as it can lead to various health and safety concerns for passengers. On 11 November, we can see the disruptions leading up to the peak crowding and beyond. You can also ‘deep-dive’ at station-level and line interactions across stations!</p>
-        <p class="prose" data-wc="prose">For the econometricians out there, there is also an interesting question of reverse causality… crowding itself can cause more crowding so this plot shows the temporal precedence of the events (do disruptions precede crowding, or vice versa, or mutually reinforcing?).</p>
-      </div>
     </figure>
 
+  </section>
+
+  <section class="text" id="conclusions">
+    <h2>Conclusions</h2>
+    <p class="prose" data-wc="prose">TfL could use these network-level crowding and station-level profiles to identify where to allocate train supply and staffing interventions effectively. The 11 November peak also shows how crowding and service data can be used together to review a disruption. The longer this keeps running, the more reliable and powerful this becomes.</p>
+    <p class="prose" data-wc="prose">The current short observation period, loss of peak-time readings after 18 November, and aforementioned limitations limit how far these findings can be generalised. Though with the internal data that TfL holds, these exact ideas can be explored further interally.</p>
+    <p class="prose" data-wc="prose">For the econometricians out there, there is also an interesting follow-up question of reverse causality… do disruptions precede crowding, or vice versa, or mutually reinforcing?</p>
+    <p class="wordcount nowords">Word count: <span id="wc-n">counting…</span></p>
   </section>
 </main>
 

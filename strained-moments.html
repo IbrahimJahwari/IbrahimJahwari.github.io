@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plot 7: Peak moments of excessive strain: when, where, why, and who else is affected?</title>
+<title>Plot 6: Peak moments of excessive strain: when, where, why, and who else is affected?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hammersmith+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F5F7;--panel:#FFFFFF;--ink:#16202B;--ink2:#4A5866;--line:#D5DBE1;--grid:#E6EAEE;--obs:#C2410C;--obsfill:#F6B48A;--exp:#5B6B7A;--band:#DDE3E9;--sup:#7A3E8E;--soft:#FDEFE4;--sel:#FFF6EE;--st1bg:#D3D9E1;--st1fg:#16202B;--st2bg:#586678;--st2fg:#FFFFFF;--st3bg:#16202B;--st3fg:#FFFFFF;--focus:#1D4ED8;--r0:#FBE3A0;--r1:#F4A950;--r2:#E0601F;--r3:#A8290A;--r4:#4A0F05;color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10161C;--panel:#18212A;--ink:#E8EDF1;--ink2:#A3B0BC;--line:#2F3B47;--grid:#26313B;--obs:#F28B50;--obsfill:#7B3A19;--exp:#9AA9B7;--band:#2A3641;--sup:#C896D9;--soft:#2A1F18;--sel:#241C17;--st1bg:#3A4654;--st1fg:#E8EDF1;--st2bg:#6C7B8F;--st2fg:#FFFFFF;--st3bg:#D5DCE4;--st3fg:#10161C;--focus:#8AB4FF;--r0:#5A3B14;--r1:#A8601C;--r2:#E58A2E;--r3:#FFB84D;--r4:#FFE29A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10161C;--panel:#18212A;--ink:#E8EDF1;--ink2:#A3B0BC;--line:#2F3B47;--grid:#26313B;--obs:#F28B50;--obsfill:#7B3A19;--exp:#9AA9B7;--band:#2A3641;--sup:#C896D9;--soft:#2A1F18;--sel:#241C17;--st1bg:#3A4654;--st1fg:#E8EDF1;--st2bg:#6C7B8F;--st2fg:#FFFFFF;--st3bg:#D5DCE4;--st3fg:#10161C;--focus:#8AB4FF;--r0:#5A3B14;--r1:#A8601C;--r2:#E58A2E;--r3:#FFB84D;--r4:#FFE29A;color-scheme:dark}
+:root{--bg:#FFFFFF;--panel:#FFFFFF;--ink:#1A1F36;--ink2:#4A5866;--line:#D5DBE1;--grid:#E6EAEE;--obs:#DC241F;--obsfill:#F2A19C;--exp:#5B6B7A;--band:#DDE3E9;--sup:#0019A8;--soft:#FDECEA;--sel:#FFF3F2;--st1bg:#D3D9E1;--st1fg:#16202B;--st2bg:#586678;--st2fg:#FFFFFF;--st3bg:#16202B;--st3fg:#FFFFFF;--focus:#0019A8;--r0:#FBE3A0;--r1:#F4A950;--r2:#E0601F;--r3:#A8290A;--r4:#4A0F05;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10161C;--panel:#18212A;--ink:#E8EDF1;--ink2:#A3B0BC;--line:#2F3B47;--grid:#26313B;--obs:#FF6B63;--obsfill:#7A1F1B;--exp:#9AA9B7;--band:#2A3641;--sup:#8EA8F2;--soft:#2B1A1A;--sel:#241C17;--st1bg:#3A4654;--st1fg:#E8EDF1;--st2bg:#6C7B8F;--st2fg:#FFFFFF;--st3bg:#D5DCE4;--st3fg:#10161C;--focus:#8AB4FF;--r0:#5A3B14;--r1:#A8601C;--r2:#E58A2E;--r3:#FFB84D;--r4:#FFE29A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161C;--panel:#18212A;--ink:#E8EDF1;--ink2:#A3B0BC;--line:#2F3B47;--grid:#26313B;--obs:#FF6B63;--obsfill:#7A1F1B;--exp:#9AA9B7;--band:#2A3641;--sup:#8EA8F2;--soft:#2B1A1A;--sel:#241C17;--st1bg:#3A4654;--st1fg:#E8EDF1;--st2bg:#6C7B8F;--st2fg:#FFFFFF;--st3bg:#D5DCE4;--st3fg:#10161C;--focus:#8AB4FF;--r0:#5A3B14;--r1:#A8601C;--r2:#E58A2E;--r3:#FFB84D;--r4:#FFE29A;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:22px clamp(14px,3vw,32px) 56px}
-h1{font:700 27px/1.2 'Atkinson Hyperlegible',system-ui,sans-serif;margin:0 0 6px}
-h2{font:700 17px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;margin:0}
-h3{font:700 15px/1.3 'Atkinson Hyperlegible',system-ui,sans-serif;margin:0 0 6px}
+h1{font:400 27px/1.2 'Hammersmith One','Gill Sans','Gill Sans MT','Trebuchet MS',system-ui,sans-serif;margin:0 0 6px}
+h2{font:400 19px/1.3 'Hammersmith One','Gill Sans','Gill Sans MT','Trebuchet MS',system-ui,sans-serif;margin:0}
+h3{font:400 16px/1.3 'Hammersmith One','Gill Sans','Gill Sans MT','Trebuchet MS',system-ui,sans-serif;margin:0 0 6px}
 p{margin:0}
 .muted{color:var(--ink2)}
 .banner{display:inline-block;margin-top:6px;border:1px dashed var(--ink2);border-radius:4px;padding:3px 9px;font-size:13px;color:var(--ink2)}
@@ -101,6 +101,11 @@ input[type=date]{font:400 15px 'Atkinson Hyperlegible',system-ui,sans-serif;min-
 .rticks{position:absolute;left:0;right:0;top:136px;height:20px}
 .rticks span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--ink2);white-space:nowrap}
 .rnote{font-size:13px;margin:0}
+.interp{margin:10px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.interp>summary{cursor:pointer;padding:9px 0;font-weight:700;font-size:14px;color:var(--ink)}
+.interp>p{margin:0 0 10px;font-size:14px;color:var(--ink2);max-width:90ch}
+.interp .caption{display:block}
+.banner[hidden]{display:none}
 .tcon{padding:0 18px 16px}
 .chRight{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
 .chk2{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}
@@ -172,8 +177,8 @@ html.embedded .wrap{padding-top:8px}
 <div id="busy" role="status">Loading the data…</div>
 <div class="wrap">
 <header>
-<h1>Plot 7: Peak moments of excessive strain: when, where, why, and who else is affected?</h1>
-<span class="banner" id="dataNote">Loading TfL data…</span>
+<h1>Plot 6: Peak moments of excessive strain: when, where, why, and who else is affected?</h1>
+<span class="banner" id="dataNote" hidden>Loading TfL data…</span>
 </header>
 
 <div class="controls">
@@ -194,8 +199,13 @@ html.embedded .wrap{padding-top:8px}
 <div class="rticks" id="rticks" aria-hidden="true"></div>
 </div>
 </div>
+<details class="interp" id="interp">
+<summary>Interpreting this plot</summary>
 <p class="muted rnote">Dark bars are days with a strain episode; pale bars are days with a peak but no episode. The light background is the selected date range, the outlined day is the one open below. Hover or use the arrow keys to browse days and click (or press Enter) to open that day’s peak. Drag the two handles, type dates, or press All time to set the range.</p>
 <p class="psum" id="psum"></p>
+<p class="caption" id="scaleNote"></p>
+<p class="muted" id="stripNote"></p>
+</details>
 
 <div class="main">
 <p class="empty" id="emptyMsg" style="display:none">No moment in this date range rises above the expected range for this scope.</p>
@@ -224,12 +234,11 @@ html.embedded .wrap{padding-top:8px}
 <span id="legTrains" hidden><i class="sw sup"></i>Trains running</span>
 </div>
 <div id="chartWrap" tabindex="0" aria-label="Chart for the selected moment. Use the left and right arrow keys to move the selected time."><div id="chartInner"><div id="chartSvg"></div><div id="tip"></div></div></div>
-<p class="caption" id="scaleNote"></p>
 <div class="tcon"><p class="muted" id="pinNote"></p></div>
 </div>
 
 <div class="panel" id="stripPanel">
-<div class="stripHead"><div><h2 id="stripTitle"></h2><p class="muted" id="stripNote"></p><div class="skey" id="stripKey"></div></div><div class="sbtns"><button type="button" class="btn" id="branchBtn" aria-pressed="false" hidden>Show intersected lines</button><button type="button" class="btn" id="backNet" hidden>Show all lines</button></div></div>
+<div class="stripHead"><div><h2 id="stripTitle"></h2><div class="skey" id="stripKey"></div></div><div class="sbtns"><button type="button" class="btn" id="branchBtn" aria-pressed="false" hidden>Show intersected lines</button><button type="button" class="btn" id="backNet" hidden>Show all lines</button></div></div>
 <div class="legend2">
 <span class="lg"><svg width="26" height="24" aria-hidden="true"><circle class="sd0" cx="13" cy="12" r="6"/></svg>Within its expected range</span>
 <span class="lg"><svg width="26" height="24" aria-hidden="true"><circle class="sdn" cx="13" cy="12" r="7"/></svg>No usable reading</span>
@@ -244,8 +253,8 @@ html.embedded .wrap{padding-top:8px}
 <summary>How expected is built</summary>
 <ul>
 <li>Data: TfL’s live crowding index for every station, trains with a live arrival prediction for every line, line status and station closures, collected every 15 minutes and built into <code>processed/moments.json</code> by <code>code/build.py</code> each day.</li>
-<li>Expected crowding is the same “usual” as Plot 5: each station’s median for the same quarter-hour (plus or minus 15 minutes) on other days of the same type (Monday to Thursday, Friday, Saturday, Sunday), leaving the day itself out. It needs two other days of the type, so early Fridays and weekends have none.</li>
-<li>Expected trains is the usual for that hour and day type, with disrupted hours left out, as in Plot 5.</li>
+<li>Expected crowding is the same “usual” as the rest of the project: each station’s median for the same quarter-hour (plus or minus 15 minutes) on other days of the same type (Monday to Thursday, Friday, Saturday, Sunday), leaving the day itself out. It needs two other days of the type, so early Fridays and weekends have none.</li>
+<li>Expected trains is the usual for that hour and day type, with disrupted hours left out.</li>
 <li>Closed, exit-only and fully suspended stations are left out of crowding, exactly as in every other plot. Stations that never report show as dashed dots.</li>
 <li>Line and network values are the mean across their stations, for both observed and expected. Each chart is scaled so 100 is the busiest average quarter-hour of the week in the chosen scope.</li>
 <li>The grey band is expected plus or minus two normal spreads, a robust estimate (1.4826 × median absolute deviation) of how far observed usually strays from expected, separately for the morning peak, midday, evening peak and other times.</li>
@@ -268,7 +277,7 @@ html.embedded .wrap{padding-top:8px}
 (function(){
 'use strict';
 var T0=Date.now();
-if(window.self!==window.top)document.documentElement.classList.add('embedded');
+if(window.self!==window.top){document.documentElement.classList.add('embedded');document.documentElement.setAttribute('data-theme','light');}
 var NT=64,ND=0,DAYS=[],DOWS=[];
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var DOWN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];

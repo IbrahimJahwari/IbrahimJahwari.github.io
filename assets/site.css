@@ -141,3 +141,34 @@ svg.dl .rule { stroke: var(--ink3); stroke-dasharray: 2 3; }
 .finding { margin-top: 12px; }
 ul.prose { padding-left: 1.3em; }
 ul.prose li { margin-bottom: 4px; }
+
+/* ================================================================ project page: TfL look (html.tfl)
+   Hammersmith One, a free face in the spirit of the Underground's own lettering, for the title, headings and plot titles;
+   TfL corporate blue for structure (title board, plot badges, headings, links, selected buttons); TfL red for crowding.
+   The roundel is TfL's trademark, so it is not used. Chart colours follow: crowding red, trains blue, weekend blues, greys for usual. */
+.tfl {
+  --tfl-blue: #0019A8; --tfl-red: #DC241F; --tfl-ink: #1A1F36;
+  --ink: var(--tfl-ink); --focus: var(--tfl-blue);
+  --busy: #DC241F; --supply: #0019A8; --quiet: #4A7BD9; --nodata: #B6BAC5; --usual: #EEF0F4;
+}
+.tfl h1, .tfl h2, .tfl h3 { font-family: "Hammersmith One", "Gill Sans", "Gill Sans MT", "Trebuchet MS", system-ui, sans-serif; font-weight: 400; letter-spacing: 0; }
+.tfl main a { color: var(--tfl-blue); }
+.tfl .pagehead { padding-top: 28px; }
+/* the title as a platform name board: white lettering on corporate blue */
+.tfl .pagehead h1 { max-width: none; margin: 0 0 12px; padding: 16px 22px 14px; background: var(--tfl-blue); color: #FFFFFF;
+  border-radius: 3px; font-size: clamp(1.55rem, 3.3vw, 2.25rem); line-height: 1.18; }
+.tfl .text { padding: 26px 0 4px; }
+.tfl .text h2, .tfl section.aud > h2 { color: var(--tfl-blue); font-size: 1.6rem; line-height: 1.2; margin: 0 0 8px; }
+.tfl section.aud { border-top: 6px solid var(--tfl-blue); }
+/* each plot: badge + title as a subsection heading, the finding, then the plot */
+.tfl figure.chart { border-top: 1px solid var(--rule); padding-top: 20px; margin-bottom: 44px; }
+.tfl .ptitle { display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 1.35rem; line-height: 1.25; color: var(--ink); }
+.tfl .ptitle .badge { flex: none; padding: 3px 10px 2px; border-radius: 3px; background: var(--tfl-blue); color: #FFFFFF; font-size: .95rem; position: relative; top: -2px; }
+.tfl .finding .prose { margin-bottom: 10px; }
+.tfl .finding { margin: 0 0 14px; }
+/* controls in the corporate blue when on */
+.tfl button:not(.daybtn)[aria-pressed="true"] { background: var(--tfl-blue); border-color: var(--tfl-blue); color: #FFFFFF; }   /* day buttons keep their light look: their dots carry the colour */
+.tfl .version a[data-version] { color: var(--ink2); }
+.tfl .version a[data-version][aria-current="true"] { background: var(--tfl-blue); border-color: var(--tfl-blue); color: #FFFFFF; }
+.tfl input[type=range] { accent-color: var(--tfl-blue); }
+.tfl .wordcount { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: .95rem; }
