@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plot 6: the most strained moments on the Underground</title>
+<title>Plot 7: Peak moments of excessive strain: when, where, why, and who else is affected?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -172,9 +172,8 @@ html.embedded .wrap{padding-top:8px}
 <div id="busy" role="status">Loading the data…</div>
 <div class="wrap">
 <header>
-<h1>[Plot 6 title, in your own words]</h1>
+<h1>Plot 7: Peak moments of excessive strain: when, where, why, and who else is affected?</h1>
 <span class="banner" id="dataNote">Loading TfL data…</span>
-<p class="def"><b>Excess crowding</b> is observed crowding minus expected crowding. <b>Expected</b> is what the same stations usually show at that time on the same type of day (Mon to Thu, Fri, Sat or Sun), taken from the other days collected. A moment counts as <b>strain</b> when excess stays above the normal spread for at least 30 minutes. <span class="muted">[Placeholder wording: write your own]</span></p>
 </header>
 
 <div class="controls">
@@ -512,8 +511,9 @@ var top2=maxS2<=105?100:Math.ceil(maxS2/25)*25,y2=function(v){return P2+H2*(1-v/
 var rows=[],w0=start,w1=start+NW;
 STATUS.forEach(function(x){if(x.d===d&&sc.lns.indexOf(x.line)>=0&&x.a<w1&&x.b>w0)rows.push({a:x.a,b:x.b,lvl:STL[x.status],text:LINES[x.line].name+': '+x.status.toLowerCase(),exit:false});});
 EXITS.forEach(function(x){if(x.d===d&&sc.stns.indexOf(x.s)>=0&&x.a<w1&&x.b>w0)rows.push({a:x.a,b:x.b,lvl:0,text:ST[x.s].name+(x.kind===1?': closed':': exit only'),exit:true});});
-rows.sort(function(p,q){return p.a-q.a;});
+rows.sort(function(p,q){return (q.lvl-p.lvl)||(p.a-q.a);});   /* most severe first: suspended, then severe delays, then minor delays, then closures */
 var more=rows.length>6?rows.length-6:0;rows=rows.slice(0,6);
+rows.sort(function(p,q){return p.a-q.a;});                     /* the six kept are listed in time order */
 var showT=state.showTrains,P4t=showT?P2+H2+30:P1+H1+34,P4=P4t+12,rowH=26,nr=Math.max(1,rows.length),H4=nr*rowH+4,axisY=P4+H4+8,Ht=axisY+42;
 var bottom=P4+H4;
 var s='<svg viewBox="0 0 '+W+' '+Ht+'" role="img" aria-label="'+esc('Crowding, trains, stations in strain and TfL status for '+dlabel(d)+' around '+tlabel(mo.t))+'">';
@@ -533,7 +533,7 @@ var suF=fillNaN(su),slF=fillNaN(sl),pts2=[];
 for(i=0;i<NW;i++)pts2.push(X(i).toFixed(1)+','+y2(Math.min(suF[i],top2)).toFixed(1));for(i=NW-1;i>=0;i--)pts2.push(X(i).toFixed(1)+','+y2(slF[i]).toFixed(1));
 s+='<polygon class="bandf" points="'+pts2.join(' ')+'"/><path class="exp" d="'+pathOf(se,X,y2)+'"/><path class="sup" d="'+pathOf(sv,X,y2)+'"/>';
 }
-s+='<text class="tb" x="0" y="'+P4t+'">TfL status log (darker = more severe)'+(more?', showing 6 of '+(6+more):'')+'</text>';
+s+='<text class="tb" x="0" y="'+P4t+'">TfL status log (darker = more severe)'+(more?', showing the 6 most severe of '+(6+more):'')+'</text>';
 if(!rows.length){s+='<text class="t" x="'+ML+'" y="'+(P4+17)+'">No disruption logged for the lines in this scope during this window.</text>';}
 rows.forEach(function(r,j){var xa2=X(Math.max(0,r.a-start))-step/2,xb2=X(Math.min(NW-1,r.b-1-start))+step/2,y=P4+j*rowH+2,w=xb2-xa2;
 if(r.exit){s+='<rect class="exitbar" x="'+xa2.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="20" rx="3"/>';}else{s+='<rect class="st'+r.lvl+'" x="'+xa2.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="20" rx="3"/>';}

@@ -247,7 +247,8 @@ async function stationHeat(el, c, W, D) {
 // Fifteen-minute bins; every day gives one wait per bin, so the band is the day-to-day variation and appears as days accumulate.
 async function drawWaits(el, c, W, D) {
   const { ctl, area, after } = shell(el), list = [...D.stations].sort((a, b) => a.name.localeCompare(b.name)), nm = new Map(D.stations.map((s) => [s.naptan, s.name]));
-  const st = STATE.c3 || (STATE.c3 = { a: { id: (list.find((s) => s.name === "King's Cross St. Pancras") || list[0]).naptan, line: "victoria", dir: "inbound" }, b: { id: "", line: null, dir: null }, day: "we" });
+  const kx = (list.find((s) => s.name === "King's Cross St. Pancras") || list[0]).naptan;     // both trains go one stop, to Euston
+  const st = STATE.c3 || (STATE.c3 = { a: { id: kx, line: "victoria", dir: "inbound" }, b: { id: kx, line: "northern", dir: "outbound" }, day: "we" });
   const redraw = () => drawWaits(el, c, W, D);
   const load = async (id) => { try { const j = await getJSON(`processed/waits/${id}.json`), keys = Object.keys(j.groups); return { g: j.groups, towards: j.towards || {}, keys }; } catch (e) { return null; } };
   const A = await load(st.a.id), B = st.b.id ? await load(st.b.id) : null;
@@ -331,7 +332,7 @@ async function stationTypes(el, c, W, D) {
     if (hit.length) bits.push(`${hit[0].name}: ${SHORT[TYPES.indexOf(hit[0].type)].toLowerCase()} (rush-hour peak ${hit[0].peaky.toFixed(1)} times midday; weekends ${hit[0].wkend === null ? "n/a" : (hit[0].wkend * 100).toFixed(0) + "% of weekdays"}).`);
     note.textContent = bits.join(" ");
   };
-  const note = document.createElement("p"); note.className = "note"; after.before(note);
+  const note = document.createElement("p"); note.className = "note"; anchor.before(note);
   const btns = [["all", "All types"], ...SHORT.map((s) => [s, s])].map(([v, t]) => { const b = button(t, () => { st.type = v; btns.forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === v)); paint(); }); b.dataset.v = v; b.setAttribute("aria-pressed", st.type === v); return b; });
   const find = stationSearch(typed.map((s) => s.name), st.q, "b5-stations", (v) => { st.q = v; paint(); });
   a2.style.position = "relative";
@@ -342,48 +343,6 @@ async function stationTypes(el, c, W, D) {
 }
 
 // ================================================================ D. When it goes wrong
-const SEVTXT = { 1: "minor delays", 2: "severe delays or reduced service", 3: "part suspended or part closed", 4: "suspended or closed" };
-
-// D1. The most strained moments, for the whole network or one line, over today / this week / this month / all time.
-// Crowding and supply are built like the week grids (100 = the station's, or the line's, busiest quarter-hour of the typical week).
-// The critical zone is where crowding is among the highest 10% of all station moments and supply among the lowest 10%.
-async function strainMoment(el, c, W, D) {
-  const { ctl, area, after, anchor } = shell(el), S = D.strained, N = D.network, usual = new Map(D.strain.stations.map((s) => [s.naptan, s])), st = STATE.d1 || (STATE.d1 = { scope: "all", period: "week", rank: 0, byLine: false });
-  const PERIODS = [["today", "Today"], ["week", "This week (last 7 days)"], ["month", "This month (last 30 days)"], ["all", "All time"]];
-  const redraw = () => strainMoment(el, c, W, D), idx = new Map(S.stations.map((id, i) => [id, i])), linesOf = (d) => { const l = d.lines.filter((x) => x !== "waterloo-city"); return l.length ? l : d.lines; };
-  const fmtT = (t) => { const d = dayInfo(t.slice(0, 10)); return `${d.dname} ${+t.slice(8, 10)} ${MON[+t.slice(5, 7) - 1]} ${t.slice(11)}`; };
-  const read = (id) => { const m = S.moments[id], ci = dec8(m.ci), si = dec8(m.si), cl = dec8(m.cl), crit = [];
-    N.stations.forEach((d) => { const i = idx.get(d.id), x = si[i], y = ci[i]; if (x === -128 || y === -128 || cl[i] === 1) return; if (y >= S.c_thr && x <= S.s_thr && (st.scope === "all" || d.lines.includes(st.scope))) crit.push(d); }); return { m, ci, si, cl, crit }; };
-  const ids = S.picks[st.scope][st.period]; if (st.rank >= ids.length) st.rank = 0;
-  if (!ids.length) { ctl.append(select("Line", lineOptions("Whole network"), st.scope, (v) => { st.scope = v; st.rank = 0; redraw(); }), select("Over", PERIODS, st.period, (v) => { st.period = v; st.rank = 0; redraw(); })); area.innerHTML = '<p class="err-msg">No data for that period.</p>'; return; }
-  const all = ids.map(read);
-  ctl.append(select("Line", lineOptions("Whole network"), st.scope, (v) => { st.scope = v; st.rank = 0; redraw(); }), select("Over", PERIODS, st.period, (v) => { st.period = v; st.rank = 0; redraw(); }),
-             select("Moment", all.map((r, k) => [k, `${k + 1}. ${fmtT(r.m.t)}: ${r.crit.length} station${r.crit.length === 1 ? "" : "s"} in the critical zone`]), st.rank, (v) => { st.rank = +v; redraw(); }),
-             checkbox("Colour every station by its line", st.byLine, (v) => { st.byLine = v; redraw(); }));
-  const { m, ci, si, cl, crit } = all[st.rank], pts = [];
-  N.stations.forEach((d) => { const i = idx.get(d.id), x = si[i], y = ci[i]; if (x === -128 || y === -128 || cl[i] === 1) return; const onScope = st.scope === "all" || d.lines.includes(st.scope), isCrit = y >= S.c_thr && x <= S.s_thr, primary = linesOf(d)[0];
-    const colour = st.byLine ? LINE_COLOURS[primary] : st.scope !== "all" && onScope ? LINE_COLOURS[st.scope] : c.ink3;
-    pts.push({ name: d.name, ln: d.lines.map((l) => LNAME[l] || l).join(", "), x, y, col: colour, size: st.byLine || (st.scope !== "all" && onScope) ? 85 : 42, op: onScope ? 0.92 : 0.3, ring: isCrit && onScope ? c.ink : "none", shape: cl[i] === 2 ? "diamond" : "circle", state: cl[i] === 2 ? "exit only (entry restricted)" : "open", usual: (() => { const s = usual.get(d.id); return s ? `${s.sl.toFixed(0)} h/week supply-led, ${s.dl.toFixed(0)} h/week demand-led` : "n/a"; })() }); });
-  const xmax = Math.max(110, ...pts.map((p) => p.x)) + 5, ymax = Math.max(110, ...pts.map((p) => p.y)) + 5, X = { type: "quantitative", scale: { domain: [0, xmax], nice: false } }, Y = { type: "quantitative", scale: { domain: [0, ymax], nice: false } };
-  await embed(area, { width: W - 70, height: Math.min(430, Math.round(W * 0.47)), autosize: { type: "fit", contains: "padding" }, layer: [
-    { data: { values: [{ x0: 0, x1: S.s_thr, y0: S.c_thr, y1: ymax }] }, mark: { type: "rect", fill: mix(c.panel, c.busy, 0.16), stroke: c.ink, strokeDash: [5, 4], strokeWidth: 1.5 }, encoding: { x: { ...X, field: "x0", axis: { title: "Supply: trains on the station's lines, 100 = the most those lines run in a typical week", values: [0, 20, 40, 60, 80, 100] } }, x2: { field: "x1" }, y: { ...Y, field: "y0", axis: { title: "Crowding, 100 = the station's busiest quarter-hour of a typical week", values: [0, 20, 40, 60, 80, 100] } }, y2: { field: "y1" } } },
-    { data: { values: [{ x: 2, y: ymax - 3, t: "Critical zone" }] }, mark: { type: "text", align: "left", baseline: "top", fontWeight: "bold", fontSize: 12, color: c.ink }, encoding: { x: { ...X, field: "x" }, y: { ...Y, field: "y" }, text: { field: "t" } } },
-    { data: { values: pts }, mark: { type: "point", filled: true, strokeWidth: 1.6 }, encoding: { x: { ...X, field: "x" }, y: { ...Y, field: "y" }, color: { field: "col", type: "nominal", scale: null }, stroke: { field: "ring", type: "nominal", scale: null }, size: { field: "size", type: "quantitative", scale: null }, opacity: { field: "op", type: "quantitative", scale: null }, shape: { field: "shape", type: "nominal", scale: null },
-      tooltip: [{ field: "name", title: "Station" }, { field: "ln", title: "Lines" }, { field: "y", title: "Crowding (0-100)" }, { field: "x", title: "Supply (0-100)" }, { field: "state", title: "Entry" }, { field: "usual", title: "Usual strain (Plot 5)" }] } }] }, c);
-  const jump = document.createElement("div"); jump.className = "ctl"; jump.append("What usually follows these disruptions (Plot 7)? ");
-  m.lines.filter(([, , g]) => g >= 2).forEach(([ln, sv, g]) => jump.append(button(`${LNAME[ln]} line: ${SEVTXT[sv]} \u2192`, async () => { STATE.d3 = { line: ln, sel: { sev: sv >= 3 ? 3 : sv, grp: g } }; await redrawChart("p7"); document.querySelector('[data-chart="p7"]').scrollIntoView({ behavior: "smooth", block: "start" }); })));
-  if (jump.children.length) anchor.before(jump);
-  const scope = st.scope === "all" ? "the whole network" : `the ${LNAME[st.scope]} line`, period = st.period === "all" ? "in all the data" : "over " + PERIODS.find((p) => p[0] === st.period)[1].toLowerCase();
-  const sevOf = ([ln, sv, g]) => `${LNAME[ln]} line: ${g === 1 ? "planned closure" : SEVTXT[sv]}${g > 1 ? " (" + S.groups[g - 1].toLowerCase() + ")" : ""}`;
-  const names = crit.map((d) => `${d.name} (${linesOf(d).map((l) => LNAME[l]).join(", ")})`).join("; ");
-  const critLines = [...new Set(crit.flatMap((d) => linesOf(d)))], undeclared = critLines.filter((l) => !m.lines.some((x) => x[0] === l)).map((l) => LNAME[l]);
-  const going = (m.lines.length ? m.lines.map(sevOf).join("; ") : "no line was disrupted") + (undeclared.length ? `. No disruption was declared on the ${undeclared.join(" or ")} line${undeclared.length > 1 ? "s" : ""} serving the stations in the zone` : "");
-  const tfl = m.ctl.length ? m.ctl.slice(0, 8).map(([n, s, ca]) => `${n} (${s === 1 ? "closed" : "exit only"}, ${ca.toLowerCase() || "cause not stated"})`).join("; ") + (m.ctl.length > 8 ? `; and ${m.ctl.length - 8} more` : "") : "no station was closed or restricted";
-  const p = (v) => Math.round(v * 100);
-  after.textContent = `${fmtT(m.t)}, ${scope}, ${period} (data up to ${S.asof}). In the critical zone: ${crit.length ? names : "no stations"}. What was going on: ${going}. What TfL had done at stations: ${tfl}. Of all ${S.stats.n} critical station moments so far, ${p(S.stats.line)}% happened while a line serving the station was disrupted, ${p(S.stats.exit)}% while TfL had restricted entry (exit-only) at that station, and ${p(S.stats.neither)}% with neither: crowds the service did not meet with no declared problem. The critical zone is crowding of at least ${S.c_thr.toFixed(0)} with supply of at most ${S.s_thr.toFixed(0)}: the highest 10% of crowding and the lowest 10% of supply across every in-service station moment so far; the thresholds move as data accumulate. Diamonds are exit-only stations; closed stations are left out.`;
-}
-
-
 // D1. Where does strain concentrate? The bars say how each line's stations split by main cause (out of 100%), the map says where.
 async function strainView(el, c, W, D) {
   const { ctl, areas, after, anchor } = shell(el, 2), [a1, a2] = areas, st = STATE.e1 || (STATE.e1 = { line: "all", q: "" });
@@ -413,7 +372,7 @@ async function strainView(el, c, W, D) {
     pinTip(a2, res && res.view, proj, hs, hs ? [hs.name, `Main cause: ${hs.label}`, `Fewer trains than usual (h/week): ${hs.sl.toFixed(1)}`, `Much busier than usual (h/week): ${hs.dl.toFixed(1)}`, `Both (h/week): ${hs.cp.toFixed(1)}`] : null);
     note.textContent = st.q && !hit.length ? `"${st.q}" is not a station on this map yet (it needs at least a few days of readings).` : "";
   };
-  const note = document.createElement("p"); note.className = "note"; after.before(note);
+  const note = document.createElement("p"); note.className = "note"; anchor.before(note);
   a2.style.position = "relative";
   ctl.append(stationSearch(all.map((s) => s.name), st.q, "e1-stations", (v) => { st.q = v; paint(); }), select("Map: show stations on", lineOptions("All lines"), st.line, (v) => { st.line = v; paint(); }));
   await paint();
@@ -564,7 +523,8 @@ function supplyLines(ctl, area, after, st, redraw, L, W) {
 // D3. What happens after a disruption starts? Pick how serious and why (click the matrix); the three pictures say what to expect next:
 // trains running on the line, crowding at its stations, and how long it lasts. 0 = the moment the disruption begins.
 async function whatNext(el, c, W, D) {
-  const { ctl, areas, after } = shell(el, 2), [a1, a2] = areas, E = D.events, st = STATE.d3 || (STATE.d3 = { line: "all", sel: null });
+  // opens on signal, track or power faults with minor delays (the example in the text); picking another line starts from the commonest cell
+  const { ctl, areas, after } = shell(el, 2), [a1, a2] = areas, E = D.events, st = STATE.d3 || (STATE.d3 = { line: "all", sel: { sev: 1, grp: 2 } });
   const SEV = [[1, "Minor delays", "minor"], [2, "Severe delays|or reduced service", "severe"], [3, "Suspended|or part suspended", "susp"]], REASONS = E.groups.slice(1), weeks = Math.max(E.days / 7, 1);
   const redraw = () => whatNext(el, c, W, D), lineEv = E.list.filter((e) => e.kind === "line" && e.grp >= 2 && e.name !== "waterloo-city" && (st.line === "all" || e.lines.split(";").includes(st.line)));
   const cells = []; REASONS.forEach((reason, gi) => SEV.forEach(([sv, sl, key]) => { const part = lineEv.filter((e) => e.shock === key && e.grp === gi + 2), n = part.length, h = part.reduce((s, e) => s + e.dur, 0);
@@ -616,9 +576,8 @@ export const CHARTS = {
   p3: { needs: ["stations", "boroughs", "network"], draw: stationTypes },         // Plots 3 and 3b: what kind of station is each one
   p4: { needs: ["stations"], draw: drawWaits },                                   // Plot 4: how long will I wait
   p5: { needs: ["strain", "boroughs", "network"], draw: strainView },             // Plots 5 and 5b: where strain concentrates
-  // Plot 6 is strained-moments.html, in a frame on the page
-  p7: { needs: ["events"], draw: whatNext },                                      // Plot 7: what follows a disruption
-  appA: { needs: ["strained", "network", "strain"], draw: strainMoment },
+  p6: { needs: ["events"], draw: whatNext },                                      // Plot 6: what follows a disruption
+  // Plot 7 is strained-moments.html, in a frame on the page
 };
 
 const redrawChart = async (id) => { const n = document.querySelector(`[data-chart="${id}"]`); if (n) await drawOne(n, palette()); };
@@ -635,8 +594,8 @@ async function drawOne(node, c) {
   } catch (e) { console.error(id, e); node.innerHTML = `<p class="err-msg">This chart could not be drawn: ${String(e.message || e).slice(0, 200)}</p>`; }
 }
 
-// The switch at the top of the page: the frozen version (data to 6 Dec 2026, the default) or the live one (?live in the address).
-// The charts read the matching files through tube.js; the frame for Plot 6 and its "own page" link get the matching moments file.
+// The switch at the top of the page: the frozen version (data to 12 Dec 2026, the default) or the live one (?live in the address).
+// The charts read the matching files through tube.js; the frame for Plot 7 and its "own page" link get the matching moments file.
 function setupVersion() {
   document.querySelectorAll("#version [data-version]").forEach((a) => {
     const q = new URLSearchParams(location.search), wantLive = a.dataset.version === "live";
@@ -648,7 +607,7 @@ function setupVersion() {
   const warn = document.getElementById("live-warning");
   if (warn) warn.hidden = !LIVE;
   const src = "strained-moments.html" + (LIVE ? "" : "?data=" + encodeURIComponent(dataURL("processed/moments.json")));
-  const frame = document.getElementById("p6-frame"), own = document.getElementById("p6-link");
+  const frame = document.getElementById("p7-frame"), own = document.getElementById("p7-link");
   if (frame) frame.src = src;
   if (own) own.href = src;
 }

@@ -136,3 +136,8 @@ svg.dl .rule { stroke: var(--ink3); stroke-dasharray: 2 3; }
 .lg { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 6px; font-size: .9rem; color: var(--ink2); }
 .lg .sw { display: inline-block; width: 26px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 8px; }
 .lg .sw.dash { border-top-style: dashed; }
+
+/* ---- the finding written under each plot ---- */
+.finding { margin-top: 12px; }
+ul.prose { padding-left: 1.3em; }
+ul.prose li { margin-bottom: 4px; }

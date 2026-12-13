@@ -25,18 +25,12 @@
   </ul></nav>
 </div></header>
 
-<!-- Open this page with ?words on the end (project.html?words) to see a live word count against the 800 limit.
-     Yellow [bracketed] text is placeholder: replace it with your own words. Bracketed text is not counted.
-     Suggested budget: Aims 120, Data 200, Tools 220, Conclusions 150, leaving about 110 for captions.
-     Under every plot a closed "About this plot" box holds the sentence the plot writes about itself, the caption placeholder and a grey
-     working note. The appendix and the "Notes for the write-up" are closed boxes too. The grey working notes and the notes block are
-     reminders for you: they are not counted and MUST be deleted before you submit (the course does not allow AI-drafted prose in the
-     assessed page). That includes the one-line title above each plot (the plot's "point"): it was drafted by the assistant, so write
-     your own or check with Richard Davies whether chart titles count as prose.
-     Plots 1 to 7 are the main plots (3 and 5 each have a second panel, 3b and 5b). Plot 1 shows crowding or supply (Measure); Plot 6 is the
-     interactive view of the most strained moments (strained-moments.html, shown in a frame); Plot 7 is what follows a disruption.
-     Appendix A is an optional extra. The page shows the frozen data (to 6 Dec 2026) unless the address has ?live; the switch is under the
-     title. Numbering until 12 Dec 2026: supply was Plot 5, the strain map Plot 6, the strained moments Plot 7, Plot 7 was Appendix B. -->
+<!-- project.html: the graded project page. Aims, Data, Tools and Conclusions come first, then the seven plots, each with its
+     finding underneath. Open the page with ?words on the end (project.html?words) for a live word count against the 800 limit:
+     text marked data-wc="prose" is the write-up; plot titles are data-wc="chart". The closed "About this plot" box under a plot
+     holds the sentence the chart code writes about the current view (not counted).
+     The page shows the frozen data (raw files to 12 Dec 2026, built to processed/static/ on the data branch) unless the address
+     has ?live; the switch is under the title. Plot 7 is strained-moments.html, shown in a frame. -->
 
 <main id="main" class="wrap">
   <div class="pagehead">
@@ -45,7 +39,7 @@
     <!-- Which data the page shows. The live warning is your own wording: edit it here. -->
     <div class="version nowords" id="version">
       <span class="vlab">Data shown:</span>
-      <a data-version="frozen" href="project.html">Frozen: to 6 Dec 2026, as described in the text</a>
+      <a data-version="frozen" href="project.html">Frozen: to 12 Dec 2026, as described in the text</a>
       <a data-version="live" href="project.html?live">LIVE: updated every day</a>
       <p class="livewarn" id="live-warning" hidden>Live data: I may not have seen these numbers yet, so things might have broken or, more interestingly, new patterns may have emerged. In either case, <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/issues/new">please let me know</a>!</p>
     </div>
@@ -53,482 +47,138 @@
 
   <section class="text" id="aims">
     <h2>Aims</h2>
-    <p class="prose ph" data-wc="prose">[Write the aims in your own words, about 120 words.]</p>
-  </section>
-
-  <section class="aud" id="crowding">
-    <h2>Crowding: when and where</h2>
-    <figure class="chart" id="p1">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 1 &middot;</span> Weekdays peak at the rush hours; weekends build to one midday hump</p>
-      <div class="plot" data-chart="p1"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 1 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>The point</h4>
-<p>Crowding follows a timetable of its own: on weekdays it peaks sharply in the morning and evening rush hours, and at weekends it builds to one broad hump around the middle of the day. How far the weekdays differ from each other (Monday against Friday, say) is not established yet: when this was built there was one Monday and one Tuesday, so check again after a month.</p>
-<h4>What it shows</h4>
-<p>How crowding on the Underground moves through the day, for all lines together or for one line. By default there is one line per day of the week: the average of all the Mondays, all the Tuesdays, and so on. Weekdays are shades of orange, weekend days shades of blue, and each line is named at its right-hand end. Ticking &ldquo;Show every date separately&rdquo; replaces the averages with one thin line for every date collected (each Monday, each Tuesday and so on), which shows how much days of the same kind vary. Hovering reads a line's value at each quarter-hour.</p>
-<h4>Data</h4>
-<ul>
-<li>Raw table <code>crowding.csv</code> on the <code>data</code> branch: one row per station per collection run (about every 15 minutes), with TfL's live crowding index in <code>pct_baseline</code> (the API's percentageOfBaseline, from <code>/crowding/{naptan}/Live</code>).</li>
-<li><code>code/build.py</code> turns it into <code>lines15.json</code>: the whole network and every line, every 15 minutes from 05:00 to 23:45, one row per complete day. (The older hourly <code>lines.json</code> is still built but no plot uses it now; <code>system.json</code> is used only for the status line at the top of the page.)</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>TfL crowding index.</b> How busy a station is right now as a proportion of the busiest it has been since TfL began collecting this Wi-Fi-based data (July 2019). Usually between 0 and 1, but it can exceed 1 (Elm Park, South Wimbledon and Highbury &amp; Islington often do). It is relative to each station's own history, so it is not comparable between stations and is not a head-count. 17 of the original 270 stations never report (for example Arsenal, Holloway Road, Finsbury Park); the list is 272 once Nine Elms and Battersea Power Station are added, and whether those two report is not known yet.</li>
-<li><b>Slots.</b> Each collection run is assigned to the nearest 15 minutes on the London clock (wall-clock London time); if two runs land in one slot the earlier one is used. The plot now uses the 15-minute slots themselves, not hourly means.</li>
-<li><b>Masked readings.</b> A station's reading is left out of every average while the station is closed or exit-only (station-disruption feed) and while every line serving it is suspended or closed. Reason: TfL's count is capped when entry is restricted, so it would look quiet exactly when the station was so busy that TfL stopped entry (see Appendix B on overcrowding controls).</li>
-<li><b>Value for a line in a slot.</b> The unweighted mean of the index over the open, reporting stations on that line (an interchange counts for every line it serves), and only if at least 3 stations report. <b>All lines</b> is the mean over all open reporting stations, and only for slots where at least 100 report.</li>
-<li><b>Day-of-week line.</b> For each day of the week and each quarter-hour, the <b>mean</b> across all complete days of that weekday collected so far. A complete day has at least 56 of the 64 quarter-hours between 06:00 and 22:00 with a network crowding value; today, still running, and any day with a collection gap are left out (the line under the plot lists them).</li>
-<li><b>Scaling to 100.</b> 100 is the largest of the 532 day-of-week averages (7 days times 76 quarter-hours) for the chosen line, worked out from all complete days whichever days are ticked. Ticking days on and off therefore only shows or hides lines and never moves one. A single date can go above 100. The line under the plot also reports what 100 is on TfL's original scale.</li>
-<li><b>Day buttons.</b> Show or hide a day of the week; Weekdays, Weekend and All days are shortcuts.</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li><b>One average line per weekday, replacing the &ldquo;typical weekday&rdquo; and &ldquo;typical weekend&rdquo; lines.</b> Those were medians of whichever days were ticked, so they changed when a different day was ticked (with a single day ticked only the typical line showed). Averaging each weekday separately also lets differences between weekdays show instead of being pooled away.</li>
-<li><b>Mean, not median, across days</b> (a choice made on review). The consequence: one unusual day moves its weekday's line by about one n-th of the gap once n days of that weekday are in. The first Friday, 30 Oct, fell in the Piccadilly closure, so it pulls the Piccadilly Friday line down until more Fridays arrive. The median would have hidden that, and would also hide genuine differences; if a one-off keeps distorting a line, switch to the median or look at the individual dates.</li>
-<li><b>Quarter-hours, not hours,</b> so the rush-hour peaks are drawn where they are. The hover therefore works by quarter-hour.</li>
-<li><b>Own maximum = 100, not TfL's 2019 reference.</b> The question is &ldquo;within a week, when is it busiest&rdquo;, not &ldquo;is this week busier than the last&rdquo;. TfL's reference is a different all-time maximum for every station, mixes in 2019 behaviour, and cannot be compared across lines. Scaling each picture to itself makes shapes comparable.</li>
-<li><b>Mean across stations.</b> Simple, and every station counts equally. I also tried &ldquo;share of stations at or above 40% of their record&rdquo; (TfL's own guidance calls below 0.4 quiet) and dropped it as less direct.</li>
-<li><b>Colour grammar used on the whole page.</b> Orange = crowding (demand), plum = supply (trains), blue = weekend or quiet, grey = usual or no data. The exception is Plots 1 and 5, where the colour is the day of the week, the same in both: weekdays run from light to dark orange (Monday to Friday) and the weekend is two blues. In Plot 5 the measure is named in the axis title and the hover, and crowding is the grey.</li>
-</ul>
-<h4>How to read it / what it means</h4>
-<p>Weekdays show two sharp peaks (a taller morning one around 08:00 to 09:00 and an evening one around 17:00 to 18:00 at the time of building); weekends show a low, broad hump. In the individual-dates view the spread between thin lines is how regular the pattern is. This is descriptive: it says when, not why.</p>
-<h4>Caveats and limits</h4>
-<ul>
-<li>Few days so far (9 complete days when this was built: 2 Fridays, 2 Saturdays, 1 of every other day), so most day-of-week lines are a single day and will change as data accumulates; weekend lines rest on fewer days than weekday lines until several weekends are in.</li>
-<li>The first full day, Fri 30 Oct, falls in a Piccadilly line closure (TfL's status text for the line said no service between Cockfosters and Uxbridge on 28, 29 and 30 October, and the data show almost no Piccadilly trains over the following weekend too). That lowers the Piccadilly line's values and pushes crowding onto neighbouring lines. Four test runs on 29 Oct are in the raw data but not in any complete day.</li>
-<li>The index is a Wi-Fi-based proxy, not a count of people; averaging over stations hides the mix of stations on a line.</li>
-</ul>
-<h4>For the write-up</h4>
-<p>Check how the picture looks after a month (several weekends, no closure week): do the weekdays still differ from each other, and does the weekend hump still peak in the afternoon? Decide whether to describe the index in one sentence and cite TfL's definition (TfL staff on the TfL Tech Forum describe the index as how busy a station is relative to the busiest it has been since data collection began in July 2019).</p>
-</div>
-        <div class="wn nowords"><h3>Working note for the supply view (Plot 5 until 12 Dec 2026), not for the page</h3>
-<h4>The point</h4>
-<p>The number of trains running barely changes through the day and is the same on every weekday, while crowding swings from near empty to its peak. At the rush hours each train is therefore much fuller; in between, much emptier.</p>
-<h4>What it shows</h4>
-<p>Trains running (supply), one line per day of the week: each day of the week keeps the colour it has in Plot 1 (weekdays light to dark orange, Saturday and Sunday blue), all solid (the dashes are gone). Ticking &ldquo;Show crowding (grey)&rdquo; draws crowding for the same days behind it (off to begin with; darker grey for weekdays, lighter grey for weekends). Same line, day-of-week and &ldquo;Show every date separately&rdquo; controls as Plot 1.</p>
-<h4>Data</h4>
-<ul>
-<li><code>line_supply.csv</code>: per run and per line, <code>n_vehicles</code> (the number of distinct trains with a live arrival prediction, from the line's Arrivals feed; the collector stores a row with direction &ldquo;all&rdquo; for both directions together) alongside <code>n_predictions</code> and <code>n_stations</code>.</li>
-<li><code>crowding.csv</code> for the grey crowding lines, built exactly as in Plot 1.</li>
-<li>Both are in <code>lines15.json</code> (every line and the network, every 15 minutes from 05:00, complete days only).</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Supply (trains running).</b> Trains with a live arrival prediction on the line: close to the number of trains running, not an exact count and not the timetable. For all lines it is the total across the Underground lines in a slot (needs at least 9 lines reporting). One value per 15-minute slot.</li>
-<li><b>Averages and scaling.</b> As in Plot 1, separately for supply and for crowding: each line is the mean across all complete days of that weekday, and each of supply and crowding is scaled to its own busiest quarter-hour of the average week (the largest of the 7 times 76 averages = 100), from all complete days whichever days are ticked. So the picture compares shapes: it does not say that a supply of 70 means 30% less capacity than at the peak, only that 70% as many trains were running as at the busiest quarter-hour.</li>
-<li><b>The sentence in the About box</b> is computed live: on an average weekday (all weekdays together) between 06:00 and 22:00, the lowest supply value and the lowest crowding value (on 8 Nov, all lines: supply never below 52% of its busiest quarter-hour, crowding down to 11%).</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>Supply is the main variable because the claim is about supply: it moves, but between a high floor and its peak, while crowding swings from near zero to its peak. Crowding is shown in grey because it is the context, not the subject.</li>
-<li><b>Position in the page.</b> The page tells the crowding story first (Plots 1 to 3), then the supply side: Plot 4 is supply at station level (waits), this plot is supply at network and line level, set against the crowding of Plot 1 (one tick away). It sits just before Plot 6, which needs both.</li>
-<li>Weekday versus weekend is colour, not dashes, and the colours are Plot 1's (so a day keeps its colour from one plot to the next), so every line reads the same way as in Plot 1. The weekday supply lines lie on top of each other: that overlap is the finding (the timetable is the same every weekday), and the stacked labels at the right-hand end say so.</li>
-<li>Same scaling as Plot 1 so that the two are directly comparable in shape. Crowding is off to begin with so the first thing seen is supply.</li>
-<li>Mean, not median, across days, as in Plot 1 (see the note there on what that does with one-off events).</li>
-</ul>
-<h4>How to read it / what it means</h4>
-<p>If supply followed crowding the coloured and grey lines would rise and fall together. They do not: supply is flat for most of the day and drops mainly in the late evening and early morning, while crowding peaks twice and falls to a fraction of its peak between. This is the descriptive basis for the plot on strain that follows.</p>
-<h4>Caveats and limits</h4>
-<ul>
-<li>&ldquo;Trains with a prediction&rdquo; can undercount trains near terminals or not yet in the prediction horizon, and says nothing about train length or capacity; a flat supply line is a flat number of trains, not flat capacity.</li>
-<li>Closures show as unusually low supply days (the Piccadilly closure in the first week), and with the mean one closure day pulls its weekday's line down; try the Piccadilly line with the single-date view.</li>
-<li>Supply and crowding are each scaled to themselves, so heights are not comparable between the two; only shapes are.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-    <figure class="chart" id="p2">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 2 &middot;</span> Each station has its own busy hours</p>
-      <div class="plot" data-chart="p2"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 2 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>The point</h4>
-<p>Each station has its own busy hours: the network's rhythm (Plot 1) is not every station's rhythm. Try a City station against a West End one; check the pair you pick again after more weeks.</p>
-<h4>What it shows</h4>
-<p>A single station's typical week, in the same grid style for crowding (orange) or for trains per hour (plum), with an optional second station to compare. Plot 1 describes the network and its lines; this is the first zoom into one place, and Plot 3 then sorts every station by the shape of its week. By default no second station is shown.</p>
-<h4>Data</h4>
-<ul>
-<li><b>Crowding:</b> <code>typical.json</code>, from <code>crowding.csv</code>: for each station, weekday and quarter-hour, the median crowding index across complete days (masked readings excluded). <code>tn</code> in the same file holds how many days sit behind each cell; <code>typical_supply.json</code> has the same in <code>tpn</code>.</li>
-<li><b>Trains per hour:</b> <code>typical_supply.json</code>, from <code>station_supply.csv</code>: per run, per line and direction at the station, <code>trains_next_15m</code> (trains predicted to arrive in the next 15 minutes). The build multiplies by 4 for trains per hour, sums over every line and both directions at the station, and takes the median across complete days.</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Scaling.</b> Each station is scaled to itself: its own busiest quarter-hour of the typical week is 100 (for either measure), so the picture shows when a station is busiest, not whether it is busier than another station. The note under the plot reports what 100 is on the original scale (percent of the station's record, or trains an hour).</li>
-<li><b>Cell.</b> A weekday and quarter-hour; each is a median across days, so it settles as weeks accumulate. The tooltip says how many days are behind the cell (before 8 Nov 2026 it said &ldquo;null&rdquo;: the build did not store the count). Grey cells have no data yet.</li>
-<li><b>Compare with.</b> Draws a second grid for another station on the same scale; each is scaled to itself.</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>Same self-scaling as Plot 1 so the whole page reads consistently, and so that a quiet suburban station and a hub can be compared for pattern.</li>
-<li>Trains per hour is summed over both directions and all lines because the aim is how much service the station has, which interchange stations have most of.</li>
-</ul>
-<h4>Caveats and limits</h4>
-<ul>
-<li>Station supply was stored only hourly until 4 Nov 2026 (about 18:30 UTC) and every 15 minutes after that, so the trains-per-hour grid has gaps (several weekdays, weekends) that fill in over time.</li>
-<li>The crowding index is relative to the station's own record; interchange stations can have a different index per mode in TfL's data, and only Underground stations are covered.</li>
-<li>The medians rest on few days at the time of building.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-    <figure class="chart" id="p3">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 3 and 3b &middot;</span> Few stations are weekend destinations; most serve commuters or are busy all day</p>
-      <div class="plot" data-chart="p3"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 3 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>The point</h4>
-<p>Stations differ in kind, and the kind matters for what they need. Most are commuter or all-day stations; few are weekend destinations (when built on 8 Nov: of 252 stations typed, 146 commuter, 94 all-day, 12 weekend visitors). Check again after more weekends: the weekend figures rest on two weekends, and the first overlapped the Piccadilly closure.</p>
-<h4>What it shows</h4>
-<p>What kind of station each station is, judged from its own typical week: commuter, weekend visitor or all-day. Plot 3 (the map) says where they are; Plot 3b (the bars, out of 100%) says how each line's stations split. It follows Plot 2 because it takes the shape of one station's week and sorts every station by it: Plot 1 shows weekday peaks against a weekend hump for the network, and this classifies stations by exactly that contrast. Use the search box to find a station, the buttons to show one type, and the Line dropdown to look at one line.</p>
-<h4>Data</h4>
-<ul>
-<li><code>crowding.csv</code> through <code>stations.json</code> (built by <code>code/build.py</code>): for each station, the mean of its crowding index (masked readings excluded) in these windows: <b>wk</b> weekdays 06:00 to 22:00; <b>am</b> weekdays 07:00 to 10:00; <b>mid</b> weekdays 11:00 to 15:00; <b>pm</b> weekdays 16:00 to 19:00; <b>sat</b> and <b>sun</b> 08:00 to 20:00; <b>n</b> the number of weekday readings behind it.</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Rush-hour peak ratio</b> = the larger of am and pm, divided by mid. A value of 1.8 means the busier rush hour is 80% above midday.</li>
-<li><b>Weekend ratio</b> = the mean of the available weekend values (sat, sun), divided by wk. 0.9 means weekends run at 90% of weekdays.</li>
-<li><b>Type rule</b> (applied in this order): <i>weekend visitors</i> if the weekend ratio is at least 1.1; otherwise <i>commuter</i> if the peak ratio is at least 1.8 and the weekend ratio is below 0.9 (or there is no weekend data yet); otherwise <i>all-day</i>.</li>
-<li><b>Which stations.</b> Those with at least 100 weekday readings: 252 of 270 at the time of building (157 commuter, 83 all-day, 12 weekend visitors).</li>
-<li><b>Bars (3b).</b> For each line, the percentage of its stations of each type. An interchange counts once for every line it serves. Lines are sorted by commuter share. Waterloo &amp; City is left out (two stations).</li>
-<li><b>Map (3).</b> All dots are the same size and coloured by type. Filtered-out types fade to small grey dots; the searched station gets a ring and a label.</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>The three thresholds (1.8, 0.9, 1.1) are judgement-based rules of thumb chosen to give interpretable groups. They are not estimated from the data. If asked, say so, and run a sensitivity check (move them and see how the counts change). A formal alternative is clustering the normalised weekly profiles (for example k-means), which would be a next step.</li>
-<li>The purpose is policy-facing: a line serving commuters needs peak capacity, one serving weekend visitors needs weekend and evening service. The bars are out of 100% so lines of different length are comparable.</li>
-</ul>
-<h4>Caveats and limits</h4>
-<ul>
-<li>The weekend ratio rests on one weekend at the time of building, and that weekend overlapped the Piccadilly closure; more weekends will firm it up and may move some stations between types.</li>
-<li>"Commuter" is inferred from a crowding pattern, not from ticketing (entry and exit) data, so it is a label for a pattern.</li>
-<li>Station crowding is relative to each station's own record, so the ratios compare a station with itself, not with other stations.</li>
-</ul>
-<h4>Changed on 8 Nov 2026</h4>
-<ul>
-<li>Colours now follow Plot 1: commuter orange (the weekday rush), weekend visitors blue (the weekend), all-day grey. Before, commuter was blue, which clashed with blue meaning weekend everywhere else on the page.</li>
-<li>The map is fitted to every station as well as the borough outline, so stations beyond Greater London (Amersham, Chesham, Chalfont &amp; Latimer, Chorleywood, Epping) are on it; before, they fell off the edge. A searched-for station's name is kept inside the map.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-  </section>
-
-  <section class="aud" id="supply">
-    <h2>Supply: waits</h2>
-    <figure class="chart" id="p4">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 4 &middot;</span> How long you wait depends on the line, direction and time of day</p>
-      <div class="plot" data-chart="p4"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 4 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>The point</h4>
-<p>How long you wait depends on the station, line, direction and time of day. Kept plain on purpose: in the data built on 8 Nov the median wait (median over all line-directions, weekdays) was 2.0 minutes from 07:00 to 10:00, 2.2 from 11:00 to 16:00 and 2.4 from 22:00 to 24:00, so the rhythm of the day shows up in waits only a little. Sharpen this once there are more weeks, or pick a line where the difference is clear.</p>
-<h4>What it shows</h4>
-<p>How long a passenger arriving at a station at a given time would wait for the next train, for any station, line and direction, optionally against any other. One plot: choose weekdays, weekend, or any single day. It continues from Plot 2 (when is my station busy) and starts the supply side of the story: how often trains actually come.</p>
-<h4>Data</h4>
-<ul>
-<li><code>station_supply.csv</code>: per run, station, line and direction, <code>next_arrival_s</code>, the seconds until the next predicted train at that station (the minimum over the predictions); each run gives one value per station, line and direction.</li>
-<li><code>code/build.py</code> writes one file per station, <code>waits/&lt;naptan&gt;.json</code>, with the waits grouped by line, direction and day group.</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Wait (minutes)</b> = next_arrival_s divided by 60: what someone arriving at that instant would wait. It is a prediction at that moment, not an experienced wait.</li>
-<li><b>Bins.</b> 15-minute bins from 06:00 on the London clock; each day contributes one value per bin (the first run in the bin). Day groups: weekdays (Mon to Fri pooled), weekend (Sat and Sun pooled), or one weekday.</li>
-<li><b>Line</b> = the median across days of the wait in that bin. <b>Dots</b> = each day's value, shown while a bin has fewer than 5 days. <b>Band</b> = the full range of days while a bin has fewer than 10 days (so every dot lies inside it), then the middle 80% of days (10th to 90th percentile) from 10 days on. It therefore shows day-to-day variation, and it is built from accumulating data by design.</li>
-<li><b>Fixed scale</b> 0 to 15 minutes (values above are drawn at the top) so stations can be compared; the plot starts at 06:00 because few trains run earlier and they stretch the axis.</li>
-<li><b>Direction labels.</b> TfL labels directions only "inbound" and "outbound", which mean different things on different lines. Each is turned into a heading and a next stop in two ways. (1) From the data: for two neighbouring stations A and B on a line, if trains in a direction go from A to B, the next train at B is usually later than at A, so the median of (B minus A) is positive; the build uses both directions together (the difference of the two medians, requiring opposite signs and at least 12 slots), which makes it impossible for both directions at a station to have the same next stop. Where one side is known the other is the line's remaining neighbour; where nothing is known the label is "Next stop: X" with no compass heading. (2) From TfL's own route sequences: <code>code/fetch_routes.py</code> downloads each line's ordered stops (Route/Sequence, field orderedLineRoutes) in the build workflow, and if present the label becomes "Northbound to Amersham, next stop Preston Road". At the time of building the data-driven labels cover 97% of line-directions (640 with a heading, 28 "Next stop" only, 5 line ends, 23 none).</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>Fifteen-minute bins and "one value per day" so the band is variation across days (this Friday against last Friday, pooled), which gets more informative as days accumulate; an earlier version pooled snapshots within an hour and showed dots outside the band, which was confusing and was changed.</li>
-<li>Line colours are the lines' own. Comparing two stations on the same line uses a darker, dashed second line.</li>
-</ul>
-<h4>Caveats and limits</h4>
-<ul>
-<li>Predictions are not the timetable and are not experienced waits; they can be missing when no train is predicted.</li>
-<li>Weekdays are pooled, so day-of-week differences are mixed; pick a single day to separate them.</li>
-<li>Routes with fast and slow services (for example the Metropolitan line) share a station sequence, so "next stop" is the next stop on the route and a fast train may skip it; the route-sequence step could not be tested against TfL's live API when this was built, so check the first build log for the line "routes written".</li>
-<li>Few days per bin at the time of building: most bands are still ranges of 2 to 6 days.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-  </section>
-
-  <section class="aud" id="strain">
-    <h2>Where the network strains</h2>
-    <figure class="chart" id="p5">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 5 and 5b &middot;</span> Where strain comes from: too few trains or too many people</p>
-      <div class="plot" data-chart="p5"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 5 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>The point</h4>
-<p>Strain has two different causes that need different fixes: too few trains (run more trains, fix faults) or too many people with normal service (manage crowds, add capacity for events). The map and bars show which dominates where. Kept plain until the data show which cause dominates: at the time of the 8 Nov rebuild, of 252 stations 21 were mainly supply-led, 42 mainly demand-led and 189 ordinary, from only 5 days with a baseline.</p>
-<h4>What it shows</h4>
-<p>Where on the network strain concentrates, and whether it comes from too few trains or too many people. Plot 6 (the map) says where; Plot 6b (the bars, out of 100% as in Plot 3b) says how each line's stations split by main cause. This is the first of the TfL-facing plots.</p>
-<h4>Data</h4>
-<ul>
-<li>Crowding (<code>crowding.csv</code>), line supply (<code>line_supply.csv</code>), line status (<code>line_status.csv</code>) and station disruptions (<code>station_disruptions.csv</code>), combined by <code>code/build.py</code> into <code>strain.json</code>.</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>"Usual" crowding</b> for a station and a quarter-hour: the median of that station's readings in the same quarter-hour and the 15 minutes either side, on other days of the same type, excluding the day itself. The types are Monday to Thursday, Friday, Saturday and Sunday: a Friday is compared with other Fridays, because Fridays are shaped differently from Monday to Thursday (in the first two weeks the 07:00 to 10:00 average was about 19% of record on the two Fridays against about 29% on Monday to Thursday), so against a Mon to Fri baseline a Friday read quieter than it was and real strain would be missed. Friday evenings, by contrast, were no busier than the rest of the week so far (about 16% either way from 19:00 to 22:00). It needs at least 2 other days of the type and 3 readings, so Saturdays and Sundays fill in from the third weekend (14-15 Nov), Fridays from the third Friday (13 Nov), and early days have no baseline.</li>
-<li><b>Deviation</b> = (reading minus usual) divided by the larger of usual and 8 (the floor stops quiet hours looking dramatic), then divided by that station's own typical spread (1.4826 times the median absolute deviation, estimated separately for the morning peak 06 to 10, midday 10 to 16, evening peak 16 to 20, and other times; at least 0.05; capped at plus or minus 6). "Much busier than usual" means deviation above 2.</li>
-<li><b>Supply against usual</b>: for each line, trains against the median trains in the same hour on days of the same type (the same four types as above), with disrupted hours left out of the baseline (hour-only fallback); a station takes the mean over its lines. "Fewer trains than usual" means more than 20% below usual, or the station is closed.</li>
-<li><b>Classification of each station quarter-hour</b> (from 06:00 on days with a baseline): <i>supply-led</i> = fewer trains and not much busier; <i>demand-led</i> = much busier while trains are within 20% of usual; <i>both</i> = fewer trains and much busier.</li>
-<li><b>Hours a week</b> = the number of quarter-hours times 0.25, scaled to a week (times 7 divided by the number of days with a baseline). A station's <b>main cause</b> is the largest of the three; stations under 12 hours a week in total are "ordinary".</li>
-<li><b>Bars (6b).</b> For each line, the share of its stations in each category; interchanges count for every line they serve; lines are sorted by the share of stations under strain. Waterloo &amp; City is left out.</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>Crowding alone cannot separate "more people" from "fewer trains"; comparing crowding with usual and trains with usual, together, can. Supply-led strain is fixed by running trains, demand-led by managing crowds, so the split matters to TfL.</li>
-<li>The 12-hour cut-off is about twice what chance produces: even in an ordinary week roughly 5% of quarter-hours have deviation above 2, about 6 hours a week.</li>
-<li>Planned closures are included in "fewer trains" on purpose (they are real loss of supply); Appendix B excludes planned works because it studies surprises.</li>
-</ul>
-<h4>Caveats and limits</h4>
-<ul>
-<li>The baseline rests on few days at the time of building: 5 days with a baseline on 8 Nov (Monday to Thursday). Fridays and weekends have none yet, so the strain hours a week are scaled up from a handful of days.</li>
-<li>The first week's Piccadilly closure (Fri 30 Oct) used to make the Piccadilly line almost entirely &ldquo;supply-led&rdquo; (98% of its stations on 6 Nov). Since Fridays have their own baseline that Friday has none until the third Friday, so the closure is no longer counted and Piccadilly's supply-led hours a week fell from about 18 to about 4. When the Fridays and weekends do get baselines the closure's effect may return in part, because the baseline will itself include the closure day.</li>
-<li>Crowding is a proxy, supply a count of predicted trains; both have the limits described under Plots 1 and 5.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-
-    <figure class="chart" id="p6">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 6 &middot;</span> [Plot 6 title: one line, in your own words]</p>
-      <div class="plot">
-        <iframe id="p6-frame" title="Plot 6: the most strained moments on the London Underground (interactive)" style="width:100%;min-height:1500px;border:0;display:block"></iframe>
-      </div>
-      <p class="nowords"><a id="p6-link" href="strained-moments.html">Open Plot 6 on its own page</a></p>
-      <script>
-        window.addEventListener('message', function (e) {
-          if (e.origin !== window.location.origin) return;
-          if (e.data && e.data.type === 'strained-moments-height' && e.data.height > 200) {
-            document.getElementById('p6-frame').style.height = e.data.height + 'px';
-          }
-        });
-      </script>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <p class="ph caption" data-wc="chart">[Plot 6 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>What it shows</h4>
-<p>The most strained moments, for the whole network or one line, in a date range you choose: the five quarter-hours where crowding was furthest above its usual level (more than three hours apart). For the chosen moment it shows crowding against usual through the time window, optionally trains running against usual, TfL's status log, and a strip of every station on the line coloured by how far it was above its usual at the selected time. Opening a line draws its branches and loops as in TfL's route data, and "Show intersected lines" draws every other line crossing at each interchange with its neighbouring stations. It asks the same question as Appendix A with finer detail, so Appendix A can go if you keep this.</p>
-<h4>Data</h4>
-<ul>
-<li><code>processed/moments.json</code>, written by <code>code/build.py</code> in the daily build from <code>crowding.csv</code>, <code>line_supply.csv</code>, <code>line_status.csv</code>, <code>station_disruptions.csv</code> and <code>raw/reference/routes.json</code> (TfL's route sequences, fetched by <code>code/fetch_routes.py</code>). The page is <code>strained-moments.html</code>, shown here in a frame; it reads the file from the data branch like every other plot, so it updates after each build.</li>
-</ul>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Crowding and usual</b>: exactly as in Plot 6 (the same masking and the same usual: the station's median for the same quarter-hour and 15 minutes either side on other days of the same type, Mon-Thu, Fri, Sat, Sun, the day itself left out). Every 15 minutes from 06:00 to 22:00.</li>
-<li><b>Excess</b> = crowding minus usual, on a 0 to 100 scale where 100 is the busiest average quarter-hour of the week in the chosen scope (as in Plots 1 and 5). A line or the network is the mean over its stations.</li>
-<li><b>Strain episode</b> (light background): excess above the usual range (usual plus two robust spreads, 1.4826 times the median absolute deviation, by part of the day) for at least 30 minutes. The five moments are the highest peaks of excess inside episodes.</li>
-<li><b>Trains</b>: trains with a live prediction against the usual for that hour and day type with disrupted hours left out (Plot 6's usual trains), on the same 0 to 100 scale.</li>
-<li><b>Checks behind the tags</b>: fewer trains (a line at least 10% below its usual for two quarter-hours); disruption logged (any status other than good on the line; for the whole network, severe delays or worse only); problems on other lines; how widespread (share of stations above their own usual range).</li>
-</ul>
-<h4>Caveats and limits</h4>
-<ul>
-<li>Few days at the time of building (15 days, 30 Oct to 13 Nov): Fridays and weekends have a usual only from their third occurrence, so early Fridays and weekends show no strain.</li>
-<li>At the time of building every one of the 17 network-wide strain episodes coincided with severe delays or worse somewhere on the network; on single lines it varies (Jubilee: 6 of 9 episodes with no service problem visible). Check again with more weeks before saying anything about it.</li>
-<li>Timing and coincidence are not cause. Crowding is TfL's index, not a head-count; only the 10 Underground lines are covered.</li>
-</ul>
-</div>
-      </details>
-    </figure>
-    <figure class="chart" id="p7">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 7 &middot;</span> [Plot 7 title: one line, in your own words]</p>
-      <div class="plot" data-chart="p7"></div>
-      <details class="about">
-        <summary class="nowords">About this plot</summary>
-        <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Plot 7 caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>What it shows</h4>
-<p>The forward-looking view: when a disruption of a given kind starts on a line, what should the control room expect over the next hour? The matrix (what goes wrong and why, in hours of disruption per week) is clickable; below it, trains running on the line, crowding at the line's stations and how long such disruptions last. Moved to the appendix.</p>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Disruption start.</b> The first quarter-hour in which a line's status is other than good after at least an hour of good service, between 06:00 and 22:00.</li>
-<li><b>Severity.</b> From the worst status in the first hour: minor delays; severe delays or reduced service; part suspended or suspended. Planned works (statuses planned closure and part closure) are excluded.</li>
-<li><b>Reason.</b> Read from TfL's status text by keywords: signal, track, power, points, overhead (signal, track or power fault); train fault, cancellation, train shortage (train fault or cancellation); customer, passenger, person, trespass (customer incident); "earlier" (knock-on from an earlier incident); otherwise other or not stated.</li>
-<li><b>Hours per week (matrix)</b> = total length of those disruptions divided by the number of weeks of data (at least 1). A disruption's length is the time until the line returns to good service. Cells with fewer than 5 disruptions are pale.</li>
-<li><b>Trains and crowding panels.</b> Average, over the stations on the line, of supply against usual and crowding against usual (percent), at 30 minutes before to 60 minutes after the start, in 15-minute steps. "Against usual" is as defined under Plot 6. With fewer than 5 events each event is a dot; from 5 a 95% band from resampling events (300 resamples) appears.</li>
-<li><b>How long does it last</b> = the share of events still disrupted after each number of minutes.</li>
-</ul>
-<h4>Why it is built this way</h4>
-<ul>
-<li>It uses every event collected, so it improves as weeks accumulate. Seeing the minutes before the start matters: trains falling before the start would suggest TfL cutting service first (not seen so far); crowding already high before a station control would show TfL reacting to crowds, so crowding is partly TfL's own decision.</li>
-<li>An earlier version had event-by-event grids and a station-control option; they were cut as hard to read.</li>
-</ul>
-<h4>Caveats</h4>
-<ul>
-<li>Many cells have few events at the time of building (22 events for the biggest cell, minor delays from train faults).</li>
-<li>Reasons are text-matched, so some are "other or not stated"; severity uses the worst status in the first hour.</li>
-</ul>
-</div>
-      </details>
-    </figure>
+    <p class="prose" data-wc="prose">Transport for London (TfL) carried 3.5 billion journeys in 2025/26, a third of them on the Underground (TfL, 2026). This project asks when and where the Tube comes under strain, and whether crowds or too few trains are to blame. It is aimed at TfL planners deciding where extra trains or staff would help most, and at passengers choosing when and how to travel.</p>
   </section>
 
   <section class="text" id="data">
     <h2>Data</h2>
-    <p class="prose ph" data-wc="prose">[Write about the data and how it is collected, about 200 words. Say how someone could rerun or update it.]</p>
+    <p class="prose" data-wc="prose">All data come from TfL’s free Unified API. Every 15 minutes, a GitHub Actions workflow saves crowding at each Underground station, live train arrivals, line status and disruptions as raw CSVs on the repository’s public data branch. A daily workflow rebuilds every chart’s data.</p>
     <p class="links" data-wc="other">
       <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io">Code</a>
       <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/tree/data">Collected data</a>
+      <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/blob/main/data/README.md">Data dictionary</a>
       <a href="tfl-status.html">Pipeline status</a>
     </p>
   </section>
 
   <section class="text" id="tools">
     <h2>Tools</h2>
-    <p class="prose ph" data-wc="prose">[Write about cleaning, analysis, the tools used and the challenges, about 220 words.]</p>
+    <p class="prose" data-wc="prose">Python collects and cleans the data. Vega-Lite and D3 draw the charts.</p>
+    <p class="prose" data-wc="prose">Crowding is TfL’s Wi-Fi-based index, measured against each station’s own busiest level since July 2019, so levels cannot be compared across stations. So I rescale each weekly pattern so its busiest quarter-hour is 100 (for the network, Tuesday/Wednesday 08:45-09:00). Supply is the number of trains with a live arrival prediction. Wait is the time until the next one.</p>
+    <p class="prose" data-wc="prose">I also construct values of ‘expected crowding’ taking each station's median for that quarter-hour on the same day on prior weeks. ‘Excess crowding’ is then constructed as the actual minus expected crowding. A ‘moment’ counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
+    <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many other started sporadically reporting false “0” crowding. I cleaned 18,570 of 882,334 “0” readings (2.1%) and drop 318 glitched quarter-hours entirely, as even their non-zero readings were not plausible. This is a more conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak findings rest mainly on 30 October-17 November (the pre-feed fault period).</p>
+    <p class="prose" data-wc="prose">Limitations:</p>
+    <ul class="prose" data-wc="prose">
+      <li>The ‘crowding’ index tracks Wi-Fi activity in stations, not how full trains are.</li>
+      <li>‘Supply’ counts trains, not capacity.</li>
+      <li>17 stations never report any measure of crowding. Perhaps not random missingness.</li>
+      <li>A six week collection window likely not an annually representative sample.</li>
+      <li>Only includes Underground stations, so the Elizabeth line and Overground lines are not included in the analysis.</li>
+    </ul>
   </section>
 
   <section class="text" id="conclusions">
     <h2>Conclusions</h2>
-    <p class="prose ph" data-wc="prose">[Write the conclusions in your own words, about 150 words.]</p>
+    <p class="prose ph nowords">[Conclusions: not in the text yet. The course brief asks for this section; write it in your own words.]</p>
   </section>
 
-  <details class="box" id="appendix">
-    <summary>Appendix</summary>
-    <figure class="chart" id="appA">
-      <p class="tag point" data-wc="chart"><span class="n nowords">Appendix A &middot;</span> The most strained moments, and what was going on</p>
-      <div class="plot" data-chart="appA" data-lazy></div>
+  <section class="aud" id="findings">
+    <h2>Findings (per plot)</h2>
+    <figure class="chart" id="p1">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 1 &middot;</span> Crowding has predicatble patterns, and supply is rigid</p>
+      <div class="plot" data-chart="p1"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">In terms of crowding, Monday to Thursday share a shape of  having a sharp 08:45 peak, a midday dip, then a broader evening peak. Fridays and weekends peak later and lower. In terms of supply, it is rigid mostly uniform across all days and times. Only variation was  in the 26-27 November strike!</p>
+      </div>
       <details class="about">
         <summary class="nowords">About this plot</summary>
         <div class="live nowords"></div>
-        <p class="ph caption" data-wc="chart">[Appendix A caption: one line on how to read it]</p>
-        <div class="wn nowords"><h3>Working note, not for the page</h3>
-<h4>What it shows</h4>
-<p>The most strained moments, for the whole network or one line, over today, this week, this month or all time, and what was going on at each. A station is in the critical zone when crowds are very high and supply very low. Moved to the appendix; the jump buttons under the chart open Appendix B for the kind of disruption on each line at that moment.</p>
-<h4>How each variable is built</h4>
-<ul>
-<li><b>Crowding (vertical axis)</b> = a station's reading as a percentage of its own busiest quarter-hour of the typical week (the median across complete days; same scaling as Plot 2). It can exceed 100.</li>
-<li><b>Supply (horizontal axis)</b> = the trains on the station's lines as a percentage of the most trains those lines run in a quarter-hour of the typical week, averaged over the station's lines.</li>
-<li><b>Critical zone</b> = crowding at or above the 90th percentile of all in-service (06:00 to 22:00) station moments so far, and supply at or below the 10th percentile. At the time of building: crowding 61 or more and supply 44 or less. Either alone happens about one time in ten; if crowding and supply were unrelated both together would be about one in a hundred, so a station inside the box has crowds its service is not meeting. The 10% is a convention and the thresholds move as data accumulate.</li>
-<li><b>Which moments.</b> For each line and period, quarter-hours are scored by the number of stations in the zone (ties broken by mean crowding); the five best are listed, with a rule that they must be more than three hours apart so one bad morning is not listed five times.</li>
-<li><b>What was going on.</b> The lines with a status other than good at that moment (severity and reason from TfL's text); the stations closed or exit-only (state and cause); and, over all critical station moments so far, the share on a disrupted line (63%), with TfL entry restrictions (0%) and with neither (37%) at the time of building.</li>
-<li>Exit-only stations stay in the plot (diamonds; their count is capped so it is a floor); closed stations are left out.</li>
-</ul>
-<h4>Caveats</h4>
-<ul>
-<li>75 critical station moments in the data at the time of building: small, and several come from one morning (Fri 6 Nov 08:45, six stations on the Bakerloo line with no disruption declared).</li>
-<li>Thresholds depend on the data collected so far; a month from now they may differ.</li>
-</ul>
-</div>
       </details>
     </figure>
-  </details>
 
-  <details class="box nowords" id="writeup-notes">
-    <summary class="nowords">Notes for the write-up</summary>
-    <div class="wn nowords">
-<h3>Notes for the write-up (not part of the submission)</h3>
-<p><b>Reminder on the rules.</b> The one-line title above each plot was drafted by the assistant: rewrite it in your own words, or ask whether chart titles count as prose. The course allows AI for coding, debugging, data retrieval and data cleaning, and does not allow it for drafting prose; checks are made and penalties applied. Every grey working note on this page, this block and the yellow bracketed placeholders are reminders, not text to submit: delete them before 4pm on 7 January 2027 and write the page's text yourself (800 words in total, four topics: aims, data, tools and challenges, conclusions).</p>
-<h4>How the system works (one paragraph for your own memory)</h4>
-<ul>
-<li><b>Collector</b> (<code>code/collect.py</code>, <code>.github/workflows/collect.yml</code>): a GitHub Actions workflow calls the TfL Unified API about every 15 minutes (triggered by an external cron service via workflow_dispatch because GitHub's own schedule is unreliable) and appends raw CSVs for crowding, line supply, line status, station disruptions, lifts and station supply to the <code>data</code> branch, with a <code>collection_log.csv</code> of what each run got. <code>tfl-status.html</code> shows the latest runs.</li>
-<li><b>Build</b> (<code>code/build.py</code>, <code>.github/workflows/build.yml</code>): once a day (00:40 UTC) and by hand, recomputes every processed JSON file in <code>processed/</code> on the <code>data</code> branch from all the raw files, so numbers always match the data. It also fetches TfL's route sequences (<code>code/fetch_routes.py</code>) to name train directions.</li>
-<li><b>Site</b> (<code>index.html</code>, <code>project.html</code>, <code>portfolio.html</code>, <code>assets/</code>): static pages on GitHub Pages; the JavaScript (<code>assets/js/charts.js</code>, Vega-Lite and D3) reads the processed files from <code>raw.githubusercontent.com/.../data/processed/</code> and draws every chart in the browser, so charts update without anyone touching them.</li>
-</ul>
-<h4>Changes made on 8 November 2026 (after the first review)</h4>
-<ul>
-<li><b>Plot order: crowding first, then supply.</b> Plot 1 crowding by day (network and line); Plot 2 one station's week (was 4); Plots 3 and 3b station types (were 2 and 2b); Plot 4 waits at a station (was 5); Plot 5 trains running (was 3); Plots 6 and 6b strain. The chart ids in <code>charts.js</code> and <code>project.html</code> were renamed to match (p1 to p6).</li>
-<li>Every plot has a one-line point as its title. Sections: &ldquo;Crowding: when and where&rdquo; (Plots 1 to 3), &ldquo;Supply: waits and trains running&rdquo; (4 and 5), &ldquo;Where the network strains&rdquo; (6).</li>
-<li>Plots 1 and 5: one mean line per day of the week, named on the plot; &ldquo;Show every date separately&rdquo; for single dates; scale fixed to all data; hover by quarter-hour showing day, time and value only; no dashed lines; crowding off by default in Plot 5. They read the new <code>lines15.json</code>.</li>
-<li>Plot 2: the tooltip's &ldquo;days behind this cell&rdquo; works (the build now stores the counts). No second station by default.</li>
-<li>Plot 3: colours follow Plot 1. Plots 3 and 6: every station is on the map.</li>
-<li>Plot 6: Fridays have their own baseline (see the note under Plot 6).</li>
-<li>The sentence each plot writes about itself, the caption placeholder and the working note are in a closed &ldquo;About this plot&rdquo; box under each plot; the appendix and these notes are closed boxes.</li>
-</ul>
-<h4>Changes made on 10 November 2026</h4>
-<ul>
-<li>Every tooltip uses one format: the first line in bold (day, station or line), then plain lines. The time-based plots (1, 2, 4, 5) read: day, time range, &ldquo;X on the 0&ndash;100 crowding scale&rdquo; (or supply, or trains per hour), and Plots 2 and 4 add how many days sit behind the cell.</li>
-<li>Plot 5 uses the same day colours as Plot 1 (weekdays orange, weekend blue); the plum and pink are gone.</li>
-<li><b>Stations.</b> Nine Elms and Battersea Power Station (the Northern line extension, ids <code>940GZZNEUGST</code> and <code>940GZZBPSUST</code>) were dropped when the station list was built, because the code kept only ids starting <code>940GZZLU</code>. They are now kept, with the two links to Kennington added to the map's network file. They appear after the <code>reference</code> workflow is run (it takes their coordinates from TfL); trains at both were already in the raw supply data, and whether TfL reports crowding for them is not known until the collector has tried (as with the 17 stations that never report).</li>
-<li><b>Metropolitan line at Willesden Green and Neasden.</b> TfL's station and arrivals feeds list the Metropolitan line there, but Metropolitan trains run non-stop on the fast tracks between Finchley Road and Wembley Park, so both are Jubilee stations only. Metropolitan is taken off Willesden Green's lines and its predictions at both stations are left out of supply; the Metropolitan line has 34 stations.</li>
-<li><b>Scope.</b> The page covers the 11 Underground lines (TfL's tube mode). The Elizabeth line is a separate mode with its own stations and ids, and the DLR, Overground and Trams are out too.</li>
-<li>Corrected: weekend baselines (for strain) start at the third weekend, not the second (a baseline needs two other days of the same type); the first two weekends have none. This was wrong in the notes and in <code>build.py</code> and <code>data/README.md</code>.</li>
-<li>Fixed: the Plot 1 and 5 tooltip printed &ldquo;0\u2013100&rdquo; instead of &ldquo;0&ndash;100&rdquo;.</li>
-</ul>
-<h4>Changes made on 13 November 2026</h4>
-<ul>
-<li>Plot 7 added: the most strained moments, interactive (<code>strained-moments.html</code>, shown in a frame under Plot 6). It reads a new file, <code>processed/moments.json</code>, which <code>code/build.py</code> now writes; no other processed file changes. The collector and the workflows are not touched.</li>
-<li>Its station strip draws each line with its branches and loops from TfL's route sequences (<code>raw/reference/routes.json</code>), with the Metropolitan line taken off Neasden and Willesden Green as everywhere else.</li>
-</ul>
-<h4>Changes made on 12 December 2026</h4>
-<ul>
-<li><b>New numbering.</b> Plot 1 now has Measure (Crowding or Supply); the supply view was Plot 5. The strain map is Plot 5 (was 6), the most strained moments Plot 6 (was 7), and what follows a disruption Plot 7 (was Appendix B). Older notes on this page use the old numbers.</li>
-<li><b>Frozen and live versions.</b> The page shows the frozen data (raw files to 6 Dec 2026, built to <code>processed/static/</code>) unless the address has <code>?live</code>; the switch is under the title, and the live view shows your warning. <code>build.yml</code> builds both every day with the same code; the frozen files only change if the code does.</li>
-<li><b>Cleaning</b> (12 Dec): exact-zero readings at times a station is normally in use, and every reading in quarter-hours where TfL's feed glitches, are treated as missing. Rules in <code>data/README.md</code>, counts in <code>processed/cleaning.json</code>.</li>
-<li><b>Defaults and labels:</b> Plot 2 opens on Temple; Plot 4 on King's Cross St. Pancras, Victoria line, south-westbound, weekends, with the line named in a legend above the plot; Plot 3's &ldquo;weekend visitors&rdquo; are now &ldquo;Tourist&rdquo;; Plot 6 opens on the whole day (06:00 to 22:00).</li>
-<li><b>Search:</b> on Plots 3 and 5, a station found with the search box is ringed and its hover box is pinned beside it.</li>
-<li><b>Plot 7:</b> crowding left, trains middle, how long it lasts right, all from 15 minutes before the start to 3 hours after; <code>events.json</code> now holds that window (the events themselves are defined as before).</li>
-</ul>
-<h4>Decision log</h4>
-<ul>
-<li><b>Demand is not observed.</b> Crowding at stations is the outcome of demand and supply (and of TfL's own controls); supply is observed only through trains with a live prediction.</li>
-<li><b>Self-scaled 0 to 100</b> (busiest quarter-hour or hour of the typical week) for all week-pattern plots, instead of TfL's fixed 2019 reference, because the questions are about patterns within a week.</li>
-<li><b>Median across days</b> for a station's typical week (Plot 2), for waits (Plot 4) and for every &ldquo;usual&rdquo; (Plot 6); <b>mean across days</b> for the day-of-week lines of Plots 1 and 5 (a choice made on review: one unusual day moves its weekday's line, see the note under Plot 1). <b>Complete days</b> only (56 of 64 daytime quarter-hours); mean across stations within a slot.</li>
-<li><b>Masking</b> of closed, exit-only and fully suspended stations because TfL's count is capped when entry is restricted.</li>
-<li><b>Waterloo &amp; City left out</b> of every line list and chart (two stations).</li>
-<li><b>15-minute grid</b> on the London clock; the earlier of two runs in one slot is used.</li>
-<li><b>Planned works</b> are counted as lost supply in Plot 6 and excluded from Appendix B.</li>
-<li><b>Colours:</b> orange crowding, plum supply, blue weekend or quiet, grey usual or no data; line colours are TfL's. Plots 1 and 5 use the same shade per day of the week (orange for weekdays, blue for the weekend; in Plot 5 the measure is named in the axis title and the hover, and crowding is the grey behind supply). In Plot 3 commuter is orange, weekend visitors blue, all-day grey.</li>
-<li><b>Thresholds that are judgement, not estimated:</b> station types 1.8 / 0.9 / 1.1 (Plot 3); 20% fewer trains, deviation above 2, 12 hours a week (Plot 6); top and bottom 10% (Appendix A); 5 and 10 days for dots and bands (Plot 4); 5 events for a band (Appendix B).</li>
-</ul>
-<h4>Checks on TfL's station and line lists (10 Nov 2026)</h4>
-<ul>
-<li>Over 5 to 9 Nov, TfL's arrivals feed gave Hammersmith &amp; City predictions at about 20 stations that the station list does not give that line, mostly stations on the Circle and District lines (for example Blackfriars, Cannon Street, Bayswater, Notting Hill Gate), 130 to 1,100 predictions each. The cause is unclear, so they are still counted in station supply (Plots 2 and 4); check before relying on station-level supply on the Circle and Hammersmith &amp; City lines. The two Metropolitan cases (Willesden Green, Neasden) are excluded.</li>
-<li>The 17 stations that never report crowding (Arsenal, Caledonian Road, Canning Town, Colindale, Finsbury Park, Heathrow Terminal 5, Hammersmith (District and Piccadilly), Holloway Road, Kensington (Olympia), Ladbroke Grove, Pimlico, Russell Square, St. James's Park, South Kenton, Seven Sisters, Willesden Junction, West Acton) still appear in the waits and supply plots but not in the crowding ones. TfL's typical-profile file covers 16 of them, so having a typical profile does not mean a station reports.</li>
-</ul>
-<h4>Things that were different in the first weeks (check before interpreting)</h4>
-<ul>
-<li>Continuous collection starts Fri 30 Oct 2026 about 05:51 UTC (four test runs on 29 Oct).</li>
-<li>Piccadilly line closure 28 to 30 October and near-zero Piccadilly trains the following weekend.</li>
-<li>Station supply stored hourly until 4 Nov about 18:30 UTC, every 15 minutes after.</li>
-<li>Baselines for strain (Plot 6): Saturdays and Sundays fill in only from the third weekend (14-15 Nov), and Fridays (which have their own baseline since 8 Nov) from the third Friday, 13 Nov. Until then the Piccadilly closure on Fri 30 Oct is not counted in Plot 6.</li>
-</ul>
-<h4>Where the marking criteria are evidenced (facts only)</h4>
-<ul>
-<li><b>Open-data approach:</b> public repository; raw CSVs and processed JSON on the <code>data</code> branch; code in <code>code/</code>; data dictionary in <code>data/README.md</code>.</li>
-<li><b>Data design:</b> each plot has a stated question and the variables that answer it (notes above).</li>
-<li><b>Automation and replication:</b> two scheduled workflows (collect, build); charts read the processed files, nothing is hand-edited.</li>
-<li><b>Visual impact and grammar of graphics:</b> Vega-Lite specifications (encodings of position, colour, size) for Plots 2 to 4 and 6; Plots 1 and 5 are drawn with D3 (scales for position and colour, hover by quarter-hour, direct labels) because they needed per-line hover and end-of-line labels; interactive controls on every plot; consistent colour grammar.</li>
-</ul>
-<h4>Open questions to ask Richard Davies</h4>
-<ul>
-<li>Do the 800 words include captions and technical notes?</li>
-<li>Does a plot with two linked panels (3 and 3b; 6 and 6b) count as one chart? Do the two appendix charts count towards the 5 to 8?</li>
-<li>Where should the portfolio page live and what should it be called (the brief for the 10 portfolio challenges has not been seen)?</li>
-</ul>
-<h4>When you come back</h4>
-<ul>
-<li>Open <code>tfl-status.html</code> and the Actions tab: look for gaps in collection.</li>
-<li>Look at every plot again: do the shapes still hold with a month of data, several weekends and no closure week? Re-read each plot's thresholds above.</li>
-<li>Screenshot the final plots into <code>output/figures/</code> (the files there are from 10 Nov 2026 with 11 complete days of data).</li>
-<li>Rewrite the one-line titles above the plots in your own words, and check the ones that were kept plain (Plots 3, 4 and 6) against the data.</li>
-<li>Decide what to do with the appendix, write the text, delete the grey notes, check the count with <code>project.html?words</code>.</li>
-</ul>
-</div>
-  </details>
+    <figure class="chart" id="p2">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 2 &middot;</span> Not all stations were created equally</p>
+      <div class="plot" data-chart="p2"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Looking at crowding patterns at the station level, we can see the network-level patterns more granularly. Try comparing Temple to Wembley Park and to Battersea Power Station. These stations clearly have different crowding patterns, so perhaps there is potential for station classification? (foreshadowing…)</p>
+      </div>
+      <details class="about">
+        <summary class="nowords">About this plot</summary>
+        <div class="live nowords"></div>
+      </details>
+    </figure>
+
+    <figure class="chart" id="p3">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 3 and 3b &middot;</span> Most stations are ‘Commuter’ or ‘All-Day’ stations, few are ‘Tourist’</p>
+      <div class="plot" data-chart="p3"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Two ratios (rush-hour peak to midday, and weekend to weekday) sort the 255 reporting stations into 127 commuter, 106 all-day and 22 tourist stations. The cut-offs (1.8, 0.9 and 1.1) are judgement calls. The classifications can advice policymaking in terms of allocating staffing, rush-hour policing, and perhaps helping tourists with directions.</p>
+      </div>
+      <details class="about">
+        <summary class="nowords">About this plot</summary>
+        <div class="live nowords"></div>
+      </details>
+    </figure>
+
+    <figure class="chart" id="p4">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 4 &middot;</span> To Euston, the Victoria beats the Northern</p>
+      <div class="plot" data-chart="p4"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Heading from King’s Cross St. Pancras to Euston? The Victoria and Northern lines both take one stop. On weekends (07:00–22:00), the Victoria’s median wait averages about 1.0 minute against the Northern’s 2.1, and varies far less from day to day (spread 1.9 against 5.7 minutes). So take the Victoria!</p>
+        <p class="prose" data-wc="prose">This is just an interested selected example. Wait times can also be used to compare potential wait times and help passengers plan routes and determine how reliable lines are at specific stations and directions.</p>
+      </div>
+      <details class="about">
+        <summary class="nowords">About this plot</summary>
+        <div class="live nowords"></div>
+      </details>
+    </figure>
+
+    <figure class="chart" id="p5">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plots 5 and 5b &middot;</span> Most strain comes from too few trains</p>
+      <div class="plot" data-chart="p5"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Strain is ‘supply-led’ when trains run at least 20% below usual, and ‘demand-led’ when crowding is well above usual while trains run normally. Most stations (144) are supply-led, against 48 demand-led and 63 ordinary. This is partly by construction as strike days and planned closures count as lost trains. Extra trains would help most at demand-led stations.</p>
+      </div>
+      <details class="about">
+        <summary class="nowords">About this plot</summary>
+        <div class="live nowords"></div>
+      </details>
+    </figure>
+
+    <figure class="chart" id="p6">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 6 &middot;</span> Types of disruptions and their consequences</p>
+      <div class="plot" data-chart="p6"></div>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Signal faults can be labelled with differing severity by TfL. When they are labelled as minor,  crowding and supply return to normal levels faster than when they are classified as severe. Distruptions also last shorter.</p>
+        <p class="prose" data-wc="prose">Try it with other examples of TfL disruptions and compare effects. This can inform how certain disruptions and shocks can have longer-lasting effects than expected, so advising TfL on the importance of ‘preventative care’.</p>
+      </div>
+      <details class="about">
+        <summary class="nowords">About this plot</summary>
+        <div class="live nowords"></div>
+      </details>
+    </figure>
+
+    <figure class="chart" id="p7">
+      <p class="tag point" data-wc="chart"><span class="n nowords">Plot 7 &middot;</span> Peak moments of excessive strain: when, where, why, and who else is affected?</p>
+      <div class="plot">
+        <iframe id="p7-frame" title="Plot 7: Peak moments of excessive strain (interactive)" style="width:100%;min-height:1500px;border:0;display:block"></iframe>
+      </div>
+      <p class="nowords"><a id="p7-link" href="strained-moments.html">Open Plot 7 on its own page</a></p>
+      <script>
+        window.addEventListener('message', function (e) {
+          if (e.origin !== window.location.origin) return;
+          if (e.data && e.data.type === 'strained-moments-height' && e.data.height > 200) {
+            document.getElementById('p7-frame').style.height = e.data.height + 'px';
+          }
+        });
+      </script>
+      <div class="finding">
+        <p class="prose" data-wc="prose">Unexpected, excessive crowding is particularly dangerous as it can lead to various health and safety concerns for passengers. On 11 November, we can see the disruptions leading up to the peak crowding and beyond. You can also ‘deep-dive’ at station-level and line interactions across stations!</p>
+        <p class="prose" data-wc="prose">For the econometricians out there, there is also an interesting question of reverse causality… crowding itself can cause more crowding so this plot shows the temporal precedence of the events (do disruptions precede crowding, or vice versa, or mutually reinforcing?).</p>
+      </div>
+    </figure>
+
+  </section>
 </main>
 
 <footer class="site-foot"><div class="wrap">

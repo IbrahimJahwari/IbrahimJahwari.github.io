@@ -7,11 +7,11 @@ raw/YYYY-MM-DD/*.csv      one folder per day (UTC), one CSV per source, one row 
 raw/reference/*           files built once or monthly (station list, typical profiles, disruption texts)
 processed/*.json          small files built daily by code/build.py from all the raw files (the live version)
 processed/waits/<naptan>.json   one file per station
-processed/static/...      the same files built from the raw files up to 6 Dec 2026 (the frozen version the write-up describes)
+processed/static/...      the same files built from the raw files up to 12 Dec 2026 (the frozen version the write-up describes)
 ```
 
 project.html shows the frozen version unless its address has `?live` (the switch under the page title). `build.yml` builds both every
-day with the same code (`BUILD_END=2026-12-06 BUILD_OUT=processed/static` for the frozen one). A file whose content has not changed is
+day with the same code (`BUILD_END=2026-12-12 BUILD_OUT=processed/static` for the frozen one). A file whose content has not changed is
 not rewritten, so the frozen files only change when the code does.
 
 Times: `run_utc` is when a collection run started (about every 15 minutes, from Fri 30 Oct 2026 05:51 UTC; four test runs on 29 Oct).
@@ -51,10 +51,10 @@ Tables are `{"cols": [...], "rows": [[...], ...]}`; matrices are base64 int8 (`-
 | `typical.json` | Median crowding per station, weekday x quarter-hour (complete days); `tn` holds the number of days behind each cell | Plot 2 |
 | `typical_supply.json` | Median trains per hour per station, weekday x quarter-hour; `tpn` holds the number of days behind each cell | Plot 2 |
 | `waits/<naptan>.json` | Waits at one station by line, direction and day group (weekdays, weekend, each weekday), 72 15-minute bins from 06:00; per bin `n` days, band bounds `a` and `b`, median `m`, single-day values `v`; plus `towards` (direction labels) | Plot 4 |
-| `strain.json` | Per station and per line: hours per week supply-led, demand-led, both | Plots 5 and 5b (and tooltips in Appendix A) |
-| `strained.json` | The five most strained, distinct moments per line and period, with what was going on; thresholds | Appendix A |
-| `moments.json` | Every station, line and quarter-hour from 06:00 to 22:00: crowding and usual crowding, trains and usual trains (one byte each), line status and closures as runs, and each line's routes | Plot 6 (`strained-moments.html`) |
-| `events.json` | Every line disruption and station closure with crowding and trains from 15 minutes before to 3 hours after (an event still needs good service for the hour before it and an hour of data after its start) | Plot 7 |
+| `strain.json` | Per station and per line: hours per week supply-led, demand-led, both | Plots 5 and 5b |
+| `strained.json` | The five most strained, distinct moments per line and period, with what was going on; thresholds | None now (Appendix A was removed on 12 Dec 2026; Plot 7 covers this) |
+| `moments.json` | Every station, line and quarter-hour from 06:00 to 22:00: crowding and usual crowding, trains and usual trains (one byte each), line status and closures as runs, and each line's routes | Plot 7 (`strained-moments.html`) |
+| `events.json` | Every line disruption and station closure with crowding and trains from 15 minutes before to 3 hours after (an event still needs good service for the hour before it and an hour of data after its start) | Plot 6 |
 | `cleaning.json` | Per day: crowding readings, exact zeros treated as missing (`removed`), zeros kept because the station is normally quiet then (`kept_quiet`) or was closed (`kept_closed`), the most zeros removed in one quarter-hour, quarter-hours dropped as feed glitches (`glitch_qh`) and the other readings dropped with them (`glitch_readings`); totals; and the list of every dropped quarter-hour (`glitch_quarter_hours`) | No plot: the record of the cleaning |
 | `weekly.json`, `recent.json`, `reliability.json`, `closures.json`, `controls.json`, `lifts.json` | Typical week, last 7 days, disruption hours by reason, closure hours by cause, closures by cause and time, lift outages | built daily, not used by a current plot |
 

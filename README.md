@@ -27,7 +27,7 @@ GitHub Pages publishes from the repository root, so the web pages stay there.
    branch from all the raw files, so numbers always match the data. Crowding readings of exactly zero at times a station is
    normally in use, and every crowding reading in quarter-hours where TfL's feed is glitching (both frequent from 18 Nov 2026),
    are treated as missing first; the rules are in `data/README.md` and the daily counts in `processed/cleaning.json`.
-   The raw files are never changed. A second step builds the frozen version, from the raw files up to 6 Dec 2026 (the data
+   The raw files are never changed. A second step builds the frozen version, from the raw files up to 12 Dec 2026 (the data
    the write-up describes), into `processed/static/`.
 3. **Site**: `assets/js/charts.js` (Vega-Lite and D3) reads the processed files from
    `https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/data/processed/` and draws the plots: the frozen
@@ -39,7 +39,7 @@ GitHub Pages publishes from the repository root, so the web pages stay there.
 git clone --branch data --single-branch https://github.com/IbrahimJahwari/IbrahimJahwari.github.io.git data-branch
 pip install -r code/requirements-build.txt
 DATA_DIR=data-branch python code/build.py      # rewrites data-branch/processed/
-BUILD_END=2026-12-06 BUILD_OUT=processed/static DATA_DIR=data-branch python code/build.py   # the frozen version
+BUILD_END=2026-12-12 BUILD_OUT=processed/static DATA_DIR=data-branch python code/build.py   # the frozen version
 python -m http.server                          # then open http://localhost:8000/project.html
 ```
 

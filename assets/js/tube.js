@@ -3,7 +3,7 @@
 export const DATA = "https://raw.githubusercontent.com/IbrahimJahwari/IbrahimJahwari.github.io/data/";
 
 // Two versions of the processed files sit on the data branch. processed/static/ is the frozen version: the raw files up to
-// 6 Dec 2026, the data the write-up describes. processed/ is the live version, rebuilt every day. The page shows the frozen
+// 12 Dec 2026, the data the write-up describes. processed/ is the live version, rebuilt every day. The page shows the frozen
 // version unless its address has ?live in it (the switch at the top of project.html adds or removes it).
 export const LIVE = new URLSearchParams(location.search).has("live");
 export const FROZEN = "processed/static/";

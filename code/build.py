@@ -28,7 +28,7 @@ Run by .github/workflows/build.yml once a day, or by hand:
     DATA_DIR=path/to/data-branch python code/build.py
 
 The frozen version (the one the write-up describes) is the same build on the raw files up to one date, written to its own folder:
-    BUILD_END=2026-12-06 BUILD_OUT=processed/static DATA_DIR=path/to/data-branch python code/build.py
+    BUILD_END=2026-12-12 BUILD_OUT=processed/static DATA_DIR=path/to/data-branch python code/build.py
 build.yml runs both every day. The raw files up to that date never change, so the frozen files only change if this code does.
 A file whose content is unchanged is not rewritten, so the frozen files are not committed again every day.
 
@@ -356,7 +356,7 @@ def write_moments(NAME, NAPTAN, LINES_OF, IDX, slots_idx, tod, daynum, LEVEL, BA
     write("moments.json", {
         "note": "Plot 7 (strained-moments.html). Every station, line and quarter-hour from 06:00 to 22:00 (London clock) for each "
                 "day in days. crowd: the crowding index (% of the station's record) with closed, exit-only and fully suspended "
-                "stations left out, exactly as in every other plot; usual: the same usual as Plot 6 (the station's median for "
+                "stations left out, exactly as in every other plot; usual: the same usual as Plot 5 (the station's median for "
                 "this time on other days of the same type, Mon-Thu, Fri, Sat, Sun, from the 15 minutes either side, the day "
                 "itself left out); trains and trains_usual: trains with a live prediction per line and the usual for that hour "
                 "and day type with disrupted hours left out. Arrays are one byte per value, station (or line) first, then day, "
