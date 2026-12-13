@@ -1,17 +1,16 @@
 {
- "generated_utc": "2026-12-13T04:46:51Z",
- "latest_run_utc": "2026-12-13T04:46:00Z",
- "latest_observation_utc": "2026-12-13T04:41:00.000Z",
- "runs_today": 21,
+ "generated_utc": "2026-12-13T05:02:08Z",
+ "latest_run_utc": "2026-12-13T05:02:00Z",
+ "latest_observation_utc": "2026-12-13T04:56:00.000Z",
+ "runs_today": 22,
  "stations_total": 272,
- "stations_with_data": 157,
+ "stations_with_data": 161,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.004,
+ "median_crowding": 0.003,
  "lines_not_good_service": [
   "central",
   "elizabeth",
-  "northern",
   "piccadilly",
   "suffragette",
   "waterloo-city"
