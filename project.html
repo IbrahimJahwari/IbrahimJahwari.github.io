@@ -26,8 +26,8 @@
 </div></header>
 
 <!-- project.html: the graded project page. Aims, Data and Tools, then the six plots (each: its title, the finding, the plot), then
-     Conclusions and the word count. Text marked data-wc="prose" is the write-up and is what the word count at the bottom counts;
-     plot titles are data-wc="chart". Add ?words to the address for the full breakdown.
+     Conclusions and the word count (the author's own count, typed in). Text marked data-wc="prose" is the write-up; plot titles are
+     data-wc="chart". Add ?words to the address for a live breakdown.
      The page shows the frozen data (raw files to 12 Dec 2026, built to processed/static/ on the data branch) unless the address has
      ?live; the switch is under the title. Plot 6 is strained-moments.html, shown in a frame. The TfL look lives in assets/site.css (.tfl). -->
 
@@ -37,21 +37,21 @@
     <p class="status" id="status">Loading the data.</p>
     <!-- Which data the page shows. The live warning is your own wording: edit it here. -->
     <div class="version nowords" id="version">
-      <span class="vlab">Data shown:</span>
-      <a data-version="frozen" href="project.html">Frozen: to 12 Dec 2026, as described in the text</a>
-      <a data-version="live" href="project.html?live">LIVE: updated every day</a>
-      <p class="livewarn" id="live-warning" hidden>Live data: I may not have seen these numbers yet, so things might have broken or, more interestingly, new patterns may have emerged. In either case, <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/issues/new">please let me know</a>!</p>
+      <span class="vlab">Data Shown:</span>
+      <a data-version="frozen" href="project.html">Frozen to 12 Dec 2026</a>
+      <a data-version="live" href="project.html?live">LIVE: last updated <span id="live-when">&hellip;</span></a>
+      <p class="livewarn" id="live-warning" hidden>LIVE data! I may not have seen these numbers yet, so things might have broken or, more interestingly, new patterns may have emerged. In either case, <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/issues/new">please let me know</a>!</p>
     </div>
   </div>
 
   <section class="text" id="aims">
     <h2>Aims</h2>
-    <p class="prose" data-wc="prose">Transport for London (TfL) carried 3.5 billion journeys in 2025/26, a third of them on the Underground (TfL, 2026). This project investigates crowding, supply and strains at the network, line, and station-levels. It can be useful for TfL planners deciding when and how to intervene, and at passengers choosing when and how to travel.</p>
+    <p class="prose" data-wc="prose">Transport for London (TfL) carried 3.5 billion journeys in 2025/26, a third of them on the Underground (<a href="https://www.london.gov.uk/about-us/londonassembly/meetings/documents/b31788/Quarter%204%20202526%20GLA%20Group%20Monitoring%20Reports%20TfL%20Thursday%2009-Jul-2026%2010.00%20Budget%20and%20Performa.pdf?T=9">TfL, 2026</a>). This project investigates crowding, supply and strains at the network, line, and station-levels. It can be useful for TfL planners deciding when and how to intervene, and for passengers choosing when and how to travel.</p>
   </section>
 
   <section class="text" id="data">
     <h2>Data</h2>
-    <p class="prose" data-wc="prose">All data come from TfL’s free Unified API. Every 15 minutes, a GitHub Actions workflow saves crowding at each Underground station, live train arrivals, line status and disruptions as raw CSVs on the repository’s public data branch. A daily workflow rebuilds every chart’s data.</p>
+    <p class="prose" data-wc="prose">All data come from TfL’s free <a href="https://api-portal.tfl.gov.uk/">Unified API</a>. Every 15 minutes, a GitHub Actions workflow saves crowding at each Underground station, live train arrivals, line status and disruptions as raw CSVs on the repository’s public data branch. A daily workflow rebuilds every chart’s data.</p>
     <p class="links" data-wc="other">
       <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io">Code</a>
       <a href="https://github.com/IbrahimJahwari/IbrahimJahwari.github.io/tree/data">Collected data</a>
@@ -63,18 +63,8 @@
   <section class="text" id="tools">
     <h2>Tools</h2>
     <p class="prose" data-wc="prose">Crowding is TfL’s Wi-Fi-based index, measured against each station’s own busiest level since July 2019, so levels cannot be compared across stations. So I rescale each weekly pattern so its busiest quarter-hour is 100 (for the network, Tuesday/Wednesday 08:45-09:00). Supply is the number of trains with a live arrival prediction. Wait is the time until the next one.</p>
-    <p class="prose" data-wc="prose">‘Expected crowding’ is the station’s median reading from other days of the same type, using the same quarter-hour and the quarter-hours just before and after. ‘Excess crowding’ is then constructed as the actual minus expected crowding. I then flag a station as ‘strained’ when the relative deviation exceeds twice a robust estimate of the station’s usual variation for that part of the day.</p>
-    <p class="prose" data-wc="prose">A moment counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
+    <p class="prose" data-wc="prose">‘Expected crowding’ is the station’s median reading from other days of the same type, using the same quarter-hour and the quarter-hours just before and after. ‘Excess crowding’ is then constructed as the actual minus expected crowding. I then flag a station as ‘strained’ when the relative deviation exceeds twice a robust estimate of the station’s usual variation for that part of the day. A moment counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
     <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many other started sporadically reporting false “0” crowding. I treated 18,570 suspect zero readings as missing and excluded crowding readings from 318 affected quarter-hours. This is a conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak strains are mainly between 30 October-17 November (the pre-feed fault period).</p>
-    <p class="prose" data-wc="prose">Limitations:</p>
-    <ul class="prose" data-wc="prose">
-      <li>The ‘crowding’ index tracks Wi-Fi activity in stations, not how full trains are.</li>
-      <li>‘Supply’ counts trains, not capacity.</li>
-      <li>Non-reporting and mis-reporting stations are potentialyl not random.</li>
-      <li>Short collection window likely not annually representative sample.</li>
-      <li>Only includes Underground stations, so the Elizabeth line and Overground lines are not included in the analysis.</li>
-    </ul>
-    <p class="prose" data-wc="prose">Python collects and cleans the data. Vega-Lite and D3 draw the charts.</p>
   </section>
 
   <section class="aud" id="findings">
@@ -142,10 +132,10 @@
 
   <section class="text" id="conclusions">
     <h2>Conclusions</h2>
-    <p class="prose" data-wc="prose">TfL could use these network-level crowding and station-level profiles to identify where to allocate train supply and staffing interventions effectively. The 11 November peak also shows how crowding and service data can be used together to review a disruption. The longer this keeps running, the more reliable and powerful this becomes.</p>
-    <p class="prose" data-wc="prose">The current short observation period, loss of peak-time readings after 18 November, and aforementioned limitations limit how far these findings can be generalised. Though with the internal data that TfL holds, these exact ideas can be explored further interally.</p>
-    <p class="prose" data-wc="prose">For the econometricians out there, there is also an interesting follow-up question of reverse causality… do disruptions precede crowding, or vice versa, or mutually reinforcing?</p>
-    <p class="wordcount nowords">Word count: <span id="wc-n">counting…</span></p>
+    <p class="prose" data-wc="prose">TfL could use these network-level crowding and station-level profiles to identify where to allocate train supply and staffing interventions effectively. They can also track the consequences of crowding and supply shocks and how long they persistent and where. The longer this project keeps running, the more reliable and powerful these estimations become.</p>
+    <p class="prose" data-wc="prose">Some limitations are worth mentioning and they guide policy interpretation and also future analysis directions. ‘Crowding’ tracks Wi-Fi activity in stations, not how full trains are; ‘supply’ counts trains, not capacity; non-reporting and mis-reporting stations are potentially not random; and anlaysis does not include the Elizabeth and Overground lines. The current short observation period, loss of peak-time readings after 18 November, and aforementioned limitations limit how far these findings can be generalised.</p>
+    <p class="prose" data-wc="prose">TfL (assumably) has the internal data that would allow the exact ideas to be explored further interally.  Additionally, for the fellow econometricians out there, there is also an interesting follow-up question of reverse causality… do disruptions precede crowding, or vice versa, or mutually reinforcing?</p>
+    <p class="wordcount nowords">Word count: 799</p>
   </section>
 </main>
 
