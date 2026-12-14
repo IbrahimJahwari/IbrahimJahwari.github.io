@@ -1,16 +1,17 @@
 {
- "generated_utc": "2026-12-14T21:16:54Z",
- "latest_run_utc": "2026-12-14T21:16:00Z",
- "latest_observation_utc": "2026-12-14T21:11:00.000Z",
- "runs_today": 87,
+ "generated_utc": "2026-12-14T21:32:22Z",
+ "latest_run_utc": "2026-12-14T21:32:00Z",
+ "latest_observation_utc": "2026-12-14T21:26:00.000Z",
+ "runs_today": 88,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": true,
- "median_crowding": 0.093,
+ "median_crowding": 0.09,
  "lines_not_good_service": [
   "bakerloo",
   "central",
+  "district",
   "tram"
  ],
  "stations_with_lift_out": 15,
