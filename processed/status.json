@@ -1,17 +1,18 @@
 {
- "generated_utc": "2026-12-14T07:16:47Z",
- "latest_run_utc": "2026-12-14T07:16:00Z",
- "latest_observation_utc": "2026-12-14T07:11:00.000Z",
- "runs_today": 31,
+ "generated_utc": "2026-12-14T07:32:09Z",
+ "latest_run_utc": "2026-12-14T07:32:00Z",
+ "latest_observation_utc": "2026-12-14T07:26:00.000Z",
+ "runs_today": 32,
  "stations_total": 272,
  "stations_with_data": 173,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.111,
+ "median_crowding": 0.135,
  "lines_not_good_service": [
   "bakerloo",
   "central",
-  "mildmay"
+  "mildmay",
+  "victoria"
  ],
  "stations_with_lift_out": 13,
  "failed_source_calls_today": 0
