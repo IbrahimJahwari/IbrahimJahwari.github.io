@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-15T23:32:22Z",
- "latest_run_utc": "2026-12-15T23:32:00Z",
- "latest_observation_utc": "2026-12-15T23:26:00.000Z",
- "runs_today": 95,
+ "generated_utc": "2026-12-15T23:44:44Z",
+ "latest_run_utc": "2026-12-15T23:44:00Z",
+ "latest_observation_utc": "2026-12-15T23:41:00.000Z",
+ "runs_today": 96,
  "stations_total": 272,
- "stations_with_data": 252,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 251,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.078,
+ "median_crowding": 0.068,
  "lines_not_good_service": [
   "bakerloo",
-  "district",
   "elizabeth"
  ],
  "stations_with_lift_out": 16,
