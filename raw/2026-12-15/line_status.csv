@@ -1535,3 +1535,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-15T18:47:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-15T18:47:00Z,weaver,overground,0,10,Good Service,
 2026-12-15T18:47:00Z,windrush,overground,0,10,Good Service,
+2026-12-15T19:02:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays due to train cancellations. Tickets being accepted on London Buses, Lioness line and Thameslink."
+2026-12-15T19:02:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-15T19:02:00Z,circle,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,district,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,dlr,dlr,0,10,Good Service,
+2026-12-15T19:02:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-15T19:02:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,jubilee,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,liberty,overground,0,10,Good Service,
+2026-12-15T19:02:00Z,lioness,overground,0,10,Good Service,
+2026-12-15T19:02:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,mildmay,overground,0,6,Severe Delays,Mildmay Line: Severe delays due to an earlier faulty freight train at Stratford.
+2026-12-15T19:02:00Z,northern,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,suffragette,overground,0,10,Good Service,
+2026-12-15T19:02:00Z,tram,tram,0,10,Good Service,
+2026-12-15T19:02:00Z,victoria,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-15T19:02:00Z,weaver,overground,0,10,Good Service,
+2026-12-15T19:02:00Z,windrush,overground,0,3,Part Suspended,Windrush Line: No service between Highbury & Islington and Dalston Junction while we fix a signalling problem at Dalston Junction. GOOD SERVICE on the rest of the line.
