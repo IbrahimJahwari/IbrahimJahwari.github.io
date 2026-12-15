@@ -1,17 +1,17 @@
 {
- "generated_utc": "2026-12-15T05:32:20Z",
- "latest_run_utc": "2026-12-15T05:32:00Z",
- "latest_observation_utc": "2026-12-15T05:26:00.000Z",
- "runs_today": 23,
+ "generated_utc": "2026-12-15T05:47:01Z",
+ "latest_run_utc": "2026-12-15T05:46:00Z",
+ "latest_observation_utc": "2026-12-15T05:41:00.000Z",
+ "runs_today": 24,
  "stations_total": 272,
  "stations_with_data": 249,
  "zero_readings_set_aside": 2,
  "feed_glitch": false,
- "median_crowding": 0.007,
+ "median_crowding": 0.019,
  "lines_not_good_service": [
-  "lioness",
   "mildmay",
   "piccadilly",
+  "suffragette",
   "waterloo-city"
  ],
  "stations_with_lift_out": 15,
