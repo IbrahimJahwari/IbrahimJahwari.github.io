@@ -1,18 +1,17 @@
 {
- "generated_utc": "2026-12-15T05:47:01Z",
- "latest_run_utc": "2026-12-15T05:46:00Z",
- "latest_observation_utc": "2026-12-15T05:41:00.000Z",
- "runs_today": 24,
+ "generated_utc": "2026-12-15T06:02:41Z",
+ "latest_run_utc": "2026-12-15T06:02:00Z",
+ "latest_observation_utc": "2026-12-15T05:56:00.000Z",
+ "runs_today": 25,
  "stations_total": 272,
- "stations_with_data": 249,
- "zero_readings_set_aside": 2,
+ "stations_with_data": 251,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.019,
+ "median_crowding": 0.031,
  "lines_not_good_service": [
   "mildmay",
   "piccadilly",
-  "suffragette",
-  "waterloo-city"
+  "suffragette"
  ],
  "stations_with_lift_out": 15,
  "failed_source_calls_today": 0
