@@ -1467,3 +1467,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-16T18:02:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-16T18:02:00Z,weaver,overground,0,10,Good Service,
 2026-12-16T18:02:00Z,windrush,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays due to train cancellations. Tickets are being accepted on London Buses, Lioness line, London Northwestern and Thameslink services."
+2026-12-16T18:17:00Z,central,tube,0,6,Severe Delays,"Central Line: Severe delays due to an earlier customer incident at Barkingside. Tickets are being accepted on London Buses, Elizabeth line, Great Western Railway, Chiltern Railway's and Greater Anglia."
+2026-12-16T18:17:00Z,circle,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,district,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,dlr,dlr,0,10,Good Service,
+2026-12-16T18:17:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-16T18:17:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,jubilee,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,liberty,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,lioness,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,mildmay,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,northern,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,suffragette,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,tram,tram,0,10,Good Service,
+2026-12-16T18:17:00Z,victoria,tube,0,9,Minor Delays,Victoria Line: Minor delays due to an earlier points failure at Brixton.
+2026-12-16T18:17:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-16T18:17:00Z,weaver,overground,0,10,Good Service,
+2026-12-16T18:17:00Z,windrush,overground,0,10,Good Service,
