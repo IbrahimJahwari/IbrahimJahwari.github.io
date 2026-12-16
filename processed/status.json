@@ -1,15 +1,16 @@
 {
- "generated_utc": "2026-12-16T05:16:54Z",
- "latest_run_utc": "2026-12-16T05:16:00Z",
- "latest_observation_utc": "2026-12-16T05:11:00.000Z",
- "runs_today": 22,
+ "generated_utc": "2026-12-16T05:32:34Z",
+ "latest_run_utc": "2026-12-16T05:32:00Z",
+ "latest_observation_utc": "2026-12-16T05:31:00.000Z",
+ "runs_today": 23,
  "stations_total": 272,
- "stations_with_data": 244,
- "zero_readings_set_aside": 1,
+ "stations_with_data": 248,
+ "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.002,
+ "median_crowding": 0.008,
  "lines_not_good_service": [
   "district",
+  "lioness",
   "mildmay",
   "waterloo-city"
  ],
