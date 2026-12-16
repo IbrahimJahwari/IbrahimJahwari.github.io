@@ -1929,3 +1929,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-16T23:32:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-16T23:32:00Z,weaver,overground,0,10,Good Service,
 2026-12-16T23:32:00Z,windrush,overground,0,10,Good Service,
+2026-12-16T23:46:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-16T23:46:00Z,circle,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between Earl's Court and Wimbledon due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-16T23:46:00Z,dlr,dlr,0,10,Good Service,
+2026-12-16T23:46:00Z,elizabeth,elizabeth-line,0,7,Reduced Service,"ELIZABETH LINE: Tuesday 15 and Wednesday 16 December, the 2217 Abbey Wood to Reading train will terminate at Maidenhead. Customers travelling to Twyford and Reading should change at Maidenhead to the 2338 GWR service to Twyford and Reading. At Maidenhead, connecting westbound GWR trains to Twyford and Reading use Platform 1. For step-free interchange from platform 3 to platform 1, please use the lift to the main entrance, and then continue at street level under the railway bridge and up Shoppenhangers Road to the car park. Please ask staff to open the gate to platform 1, and allow extra time for your journey. The 2317 Reading to Paddington train is revised to start at Maidenhead at 2333, a later GWR service operates at 2350 from Reading to Paddington calling at Twyford, Reading and Slough"
+2026-12-16T23:46:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,jubilee,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,liberty,overground,0,10,Good Service,
+2026-12-16T23:46:00Z,lioness,overground,0,7,Reduced Service,"LIONESS LINE: Monday 14, Tuesday 15, Wednesday 16 and Thursday 17 December, the 2345 train from Euston to Watford Junction will terminate at Willesden Junction at 2359"
+2026-12-16T23:46:00Z,metropolitan,tube,0,9,Minor Delays,Metropolitan Line: Minor delays between Harrow-on-the-Hill and Uxbridge due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-16T23:46:00Z,mildmay,overground,0,5,Part Closure,"MILDMAY LINE: Monday 14, Tuesday 15, Wednesday 16 and Thursday 17 December, after 2345 each evening, no westbound service from Camden Road to Willesden Junction. The 2359 and 0015 services from Stratford will terminate at Camden Road. Use London Overground services from Euston to Willesden Junction, Northern line from Camden Town, or local bus routes 1, 24, 46 88 and 214 from Camden Road / Camden Town."
+2026-12-16T23:46:00Z,northern,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,suffragette,overground,0,10,Good Service,
+2026-12-16T23:46:00Z,tram,tram,0,10,Good Service,
+2026-12-16T23:46:00Z,victoria,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-16T23:46:00Z,weaver,overground,0,10,Good Service,
+2026-12-16T23:46:00Z,windrush,overground,0,10,Good Service,
