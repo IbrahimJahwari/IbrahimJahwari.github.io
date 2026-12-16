@@ -460,3 +460,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-16T05:32:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
 2026-12-16T05:32:00Z,weaver,overground,0,10,Good Service,
 2026-12-16T05:32:00Z,windrush,overground,0,10,Good Service,
+2026-12-16T05:46:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,central,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,circle,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,district,tube,0,6,Severe Delays,District Line: Severe delays between Earl's Court and Wimbledon due to an earlier signal failure at Wimbledon Park. GOOD SERVICE on the rest of the line. Tickets are being accepted on South Western Railway and London Buses via any reasonable route.
+2026-12-16T05:46:00Z,dlr,dlr,0,10,Good Service,
+2026-12-16T05:46:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-16T05:46:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,jubilee,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,liberty,overground,0,10,Good Service,
+2026-12-16T05:46:00Z,lioness,overground,0,10,Good Service,
+2026-12-16T05:46:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,mildmay,overground,0,5,Part Closure,"MILDMAY LINE: Tuesday 15, Wednesday 16, Thursday 17 and Friday 18 December, until 0615 each morning, no southbound service from Willesden Junction to Shepherds Bush. The 0552 first train from Willesden Junction to Clapham Junction starts from Shepherd's Bush and the 0608 second train from Willesden Junction to Clapham Junction does not run. Use the next service at 0623 or local bus routes 220 or 228. The 0611 Stratford to Clapham Junction train starts at Shepherds Bush, and the 0651 Stratford to Richmond train starts at Acton Central."
+2026-12-16T05:46:00Z,northern,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,suffragette,overground,0,7,Reduced Service,"SUFFRAGETTE LINE: Tuesday 15, Wednesday 16, Thursday 17 and Friday 18 December, the 0548 train from Barking Riverside to Gospel Oak and the 0624 train from Gospel Oak to Barking Riverside will not run"
+2026-12-16T05:46:00Z,tram,tram,0,10,Good Service,
+2026-12-16T05:46:00Z,victoria,tube,0,10,Good Service,
+2026-12-16T05:46:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
+2026-12-16T05:46:00Z,weaver,overground,0,10,Good Service,
+2026-12-16T05:46:00Z,windrush,overground,0,10,Good Service,
