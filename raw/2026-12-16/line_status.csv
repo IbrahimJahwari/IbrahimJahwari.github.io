@@ -1426,3 +1426,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-16T17:32:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-16T17:32:00Z,weaver,overground,0,10,Good Service,
 2026-12-16T17:32:00Z,windrush,overground,0,9,Minor Delays,Windrush Line: Minor delays between Surrey Quays and New Cross due to train cancellations.
+2026-12-16T17:47:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays due to train cancellations. Tickets are being accepted on London Buses, Lioness line, London Northwestern and Thameslink services."
+2026-12-16T17:47:00Z,central,tube,0,9,Minor Delays,Central Line: No service between Newbury Park and Hainault eastbound only while we respond to a customer incident at Barkingside. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses and the Elizabeth line.
+2026-12-16T17:47:00Z,central,tube,1,3,Part Suspended,Central Line: No service between Newbury Park and Hainault eastbound only while we respond to a customer incident at Barkingside. MINOR DELAYS on the rest of the line due to train cancellations. Tickets are being accepted on London Buses and the Elizabeth line.
+2026-12-16T17:47:00Z,circle,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,district,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,dlr,dlr,0,10,Good Service,
+2026-12-16T17:47:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-16T17:47:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,jubilee,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,liberty,overground,0,10,Good Service,
+2026-12-16T17:47:00Z,lioness,overground,0,10,Good Service,
+2026-12-16T17:47:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,mildmay,overground,0,10,Good Service,
+2026-12-16T17:47:00Z,northern,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,suffragette,overground,0,10,Good Service,
+2026-12-16T17:47:00Z,tram,tram,0,10,Good Service,
+2026-12-16T17:47:00Z,victoria,tube,0,9,Minor Delays,Victoria Line: Minor delays due to an earlier points failure at Brixton.
+2026-12-16T17:47:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-16T17:47:00Z,weaver,overground,0,10,Good Service,
+2026-12-16T17:47:00Z,windrush,overground,0,9,Minor Delays,Windrush Line: Minor delays between Surrey Quays and New Cross due to train cancellations.
