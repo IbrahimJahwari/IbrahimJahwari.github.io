@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-17T05:47:02Z",
- "latest_run_utc": "2026-12-17T05:46:00Z",
- "latest_observation_utc": "2026-12-17T05:41:00.000Z",
- "runs_today": 25,
+ "generated_utc": "2026-12-17T06:02:41Z",
+ "latest_run_utc": "2026-12-17T06:02:00Z",
+ "latest_observation_utc": "2026-12-17T05:56:00.000Z",
+ "runs_today": 26,
  "stations_total": 272,
- "stations_with_data": 250,
- "zero_readings_set_aside": 1,
+ "stations_with_data": 252,
+ "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.016,
+ "median_crowding": 0.029,
  "lines_not_good_service": [
   "central",
   "circle",
+  "district",
   "mildmay",
   "suffragette",
-  "tram",
-  "waterloo-city"
+  "tram"
  ],
  "stations_with_lift_out": 18,
  "failed_source_calls_today": 0
