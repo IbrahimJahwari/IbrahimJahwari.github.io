@@ -543,3 +543,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-17T06:17:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-17T06:17:00Z,weaver,overground,0,10,Good Service,
 2026-12-17T06:17:00Z,windrush,overground,0,10,Good Service,
+2026-12-17T06:34:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays between Leytonstone and Hainault via Newbury Park due to train cancellations. GOOD SERVICE on the rest of the line.
+2026-12-17T06:34:00Z,circle,tube,0,9,Minor Delays,Circle Line: Minor delays due to train cancellations.
+2026-12-17T06:34:00Z,district,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,dlr,dlr,0,10,Good Service,
+2026-12-17T06:34:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-17T06:34:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,jubilee,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,liberty,overground,0,10,Good Service,
+2026-12-17T06:34:00Z,lioness,overground,0,10,Good Service,
+2026-12-17T06:34:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,mildmay,overground,0,10,Good Service,
+2026-12-17T06:34:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays from Camden Town to Battersea Power Station via Charring Cross southbound only due to a points failure at Kennington. GOOD SERVICE on the rest of the line.
+2026-12-17T06:34:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,suffragette,overground,0,7,Reduced Service,"SUFFRAGETTE LINE: Tuesday 15, Wednesday 16, Thursday 17 and Friday 18 December, the 0548 train from Barking Riverside to Gospel Oak and the 0624 train from Gospel Oak to Barking Riverside will not run"
+2026-12-17T06:34:00Z,tram,tram,0,9,Minor Delays,London Tramlink: Minor delays due to earlier technical issues.
+2026-12-17T06:34:00Z,victoria,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-17T06:34:00Z,weaver,overground,0,10,Good Service,
+2026-12-17T06:34:00Z,windrush,overground,0,10,Good Service,
