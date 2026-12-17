@@ -1,20 +1,21 @@
 {
- "generated_utc": "2026-12-17T05:32:13Z",
- "latest_run_utc": "2026-12-17T05:32:00Z",
- "latest_observation_utc": "2026-12-17T05:26:00.000Z",
- "runs_today": 24,
+ "generated_utc": "2026-12-17T05:47:02Z",
+ "latest_run_utc": "2026-12-17T05:46:00Z",
+ "latest_observation_utc": "2026-12-17T05:41:00.000Z",
+ "runs_today": 25,
  "stations_total": 272,
- "stations_with_data": 248,
- "zero_readings_set_aside": 2,
+ "stations_with_data": 250,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.007,
+ "median_crowding": 0.016,
  "lines_not_good_service": [
+  "central",
   "circle",
-  "lioness",
   "mildmay",
+  "suffragette",
   "tram",
   "waterloo-city"
  ],
- "stations_with_lift_out": 17,
+ "stations_with_lift_out": 18,
  "failed_source_calls_today": 0
 }
