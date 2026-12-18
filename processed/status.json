@@ -1,19 +1,19 @@
 {
- "generated_utc": "2026-12-18T20:32:17Z",
- "latest_run_utc": "2026-12-18T20:32:00Z",
- "latest_observation_utc": "2026-12-18T20:26:00.000Z",
- "runs_today": 87,
+ "generated_utc": "2026-12-18T20:47:14Z",
+ "latest_run_utc": "2026-12-18T20:47:00Z",
+ "latest_observation_utc": "2026-12-18T20:41:00.000Z",
+ "runs_today": 88,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.131,
+ "median_crowding": 0.121,
  "lines_not_good_service": [
+  "bakerloo",
   "central",
   "circle",
   "hammersmith-city",
-  "metropolitan",
-  "mildmay"
+  "metropolitan"
  ],
  "stations_with_lift_out": 16,
  "failed_source_calls_today": 0
