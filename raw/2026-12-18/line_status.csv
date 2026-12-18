@@ -1399,3 +1399,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-18T16:32:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-18T16:32:00Z,weaver,overground,0,10,Good Service,
 2026-12-18T16:32:00Z,windrush,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays due to train cancellations. Tickets are being accepted on London Buses, Lioness line, London Northwestern Railway and Thameslink."
+2026-12-18T16:47:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-18T16:47:00Z,circle,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,district,tube,0,6,Severe Delays,District Line: Severe delays between Earl's Court and Upminster eastbound only due to an earlier faulty train at Barons Court. GOOD SERVICE on the rest of the line. London Buses are accepting tickets via any reasonable route.
+2026-12-18T16:47:00Z,dlr,dlr,0,10,Good Service,
+2026-12-18T16:47:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-18T16:47:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,jubilee,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,liberty,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,lioness,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,metropolitan,tube,0,3,Part Suspended,Metropolitan Line: No service between Harrow-on-the-Hill and Uxbridge while we deal with trespassers on the track at Eastcote. GOOD SERVICE on the rest of the line.
+2026-12-18T16:47:00Z,mildmay,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,northern,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,suffragette,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,tram,tram,0,10,Good Service,
+2026-12-18T16:47:00Z,victoria,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-18T16:47:00Z,weaver,overground,0,10,Good Service,
+2026-12-18T16:47:00Z,windrush,overground,0,10,Good Service,
