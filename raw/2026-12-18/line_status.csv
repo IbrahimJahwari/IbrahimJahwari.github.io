@@ -79,3 +79,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-18T00:46:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
 2026-12-18T00:46:00Z,weaver,overground,0,10,Good Service,
 2026-12-18T00:46:00Z,windrush,overground,0,10,Good Service,
+2026-12-18T01:02:00Z,bakerloo,tube,0,6,Severe Delays,"Bakerloo Line: Severe delays due to due to train cancellations. Tickets will be accepted on London Buses, Lioness line and London Northwestern Railway services."
+2026-12-18T01:02:00Z,central,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,circle,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,district,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,dlr,dlr,0,10,Good Service,
+2026-12-18T01:02:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-18T01:02:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,jubilee,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,liberty,overground,0,10,Good Service,
+2026-12-18T01:02:00Z,lioness,overground,0,10,Good Service,
+2026-12-18T01:02:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,mildmay,overground,0,5,Part Closure,"MILDMAY LINE: Monday 14, Tuesday 15, Wednesday 16 and Thursday 17 December, after 2345 each evening, no westbound service from Camden Road to Willesden Junction. The 2359 and 0015 services from Stratford will terminate at Camden Road. Use London Overground services from Euston to Willesden Junction, Northern line from Camden Town, or local bus routes 1, 24, 46 88 and 214 from Camden Road / Camden Town."
+2026-12-18T01:02:00Z,northern,tube,0,9,Minor Delays,Northern Line: Minor delays between Camden Town and Battersea Power Station via Charing Cross due to a points failure at Kennington. GOOD SERVICE on the rest of the line.
+2026-12-18T01:02:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,suffragette,overground,0,10,Good Service,
+2026-12-18T01:02:00Z,tram,tram,0,10,Good Service,
+2026-12-18T01:02:00Z,victoria,tube,0,10,Good Service,
+2026-12-18T01:02:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
+2026-12-18T01:02:00Z,weaver,overground,0,10,Good Service,
+2026-12-18T01:02:00Z,windrush,overground,0,10,Good Service,
