@@ -1,17 +1,16 @@
 {
- "generated_utc": "2026-12-18T14:47:40Z",
- "latest_run_utc": "2026-12-18T14:47:00Z",
- "latest_observation_utc": "2026-12-18T14:41:00.000Z",
- "runs_today": 62,
+ "generated_utc": "2026-12-18T15:02:40Z",
+ "latest_run_utc": "2026-12-18T15:02:00Z",
+ "latest_observation_utc": "2026-12-18T14:56:00.000Z",
+ "runs_today": 63,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.167,
+ "median_crowding": 0.162,
  "lines_not_good_service": [
   "bakerloo",
   "central",
-  "jubilee",
   "piccadilly"
  ],
  "stations_with_lift_out": 16,
