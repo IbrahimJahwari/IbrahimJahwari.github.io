@@ -379,3 +379,8 @@ run_utc,source,ok,http_status,n_items,n_errors,seconds,note
 2026-12-19T18:32:00Z,lifts,True,200,17,0,0.25,
 2026-12-19T18:32:00Z,station_disruptions,True,200,16,0,0.58,1 new texts
 2026-12-19T18:32:00Z,supply,True,,41,0,0.97,"3831 predictions, hourly=True"
+2026-12-19T18:46:00Z,crowding,True,,272,0,4.64,252 stations with data
+2026-12-19T18:46:00Z,line_status,True,200,22,0,0.18,
+2026-12-19T18:46:00Z,lifts,True,200,17,0,0.18,
+2026-12-19T18:46:00Z,station_disruptions,True,200,16,0,0.94,1 new texts
+2026-12-19T18:46:00Z,supply,True,,41,0,1.7,"3690 predictions, hourly=True"
