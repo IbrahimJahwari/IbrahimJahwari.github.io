@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-19T21:17:07Z",
- "latest_run_utc": "2026-12-19T21:16:00Z",
- "latest_observation_utc": "2026-12-19T21:11:00.000Z",
- "runs_today": 88,
+ "generated_utc": "2026-12-19T21:32:20Z",
+ "latest_run_utc": "2026-12-19T21:32:00Z",
+ "latest_observation_utc": "2026-12-19T21:26:00.000Z",
+ "runs_today": 89,
  "stations_total": 272,
  "stations_with_data": 251,
  "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.104,
+ "median_crowding": 0.096,
  "lines_not_good_service": [
   "bakerloo",
   "central",
@@ -17,6 +17,6 @@
   "victoria",
   "waterloo-city"
  ],
- "stations_with_lift_out": 13,
+ "stations_with_lift_out": 15,
  "failed_source_calls_today": 0
 }
