@@ -1,23 +1,22 @@
 {
- "generated_utc": "2026-12-19T17:32:34Z",
- "latest_run_utc": "2026-12-19T17:32:00Z",
- "latest_observation_utc": "2026-12-19T17:26:00.000Z",
- "runs_today": 72,
+ "generated_utc": "2026-12-19T17:47:02Z",
+ "latest_run_utc": "2026-12-19T17:46:00Z",
+ "latest_observation_utc": "2026-12-19T17:41:00.000Z",
+ "runs_today": 73,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.159,
+ "median_crowding": 0.164,
  "lines_not_good_service": [
   "bakerloo",
   "central",
   "circle",
   "district",
-  "metropolitan",
   "mildmay",
   "victoria",
   "waterloo-city"
  ],
- "stations_with_lift_out": 14,
+ "stations_with_lift_out": 13,
  "failed_source_calls_today": 0
 }
