@@ -1,14 +1,16 @@
 {
- "generated_utc": "2026-12-19T01:02:42Z",
- "latest_run_utc": "2026-12-19T01:02:00Z",
- "latest_observation_utc": "2026-12-19T00:56:00.000Z",
- "runs_today": 4,
+ "generated_utc": "2026-12-19T01:17:01Z",
+ "latest_run_utc": "2026-12-19T01:16:00Z",
+ "latest_observation_utc": "2026-12-19T01:11:00.000Z",
+ "runs_today": 5,
  "stations_total": 272,
- "stations_with_data": 252,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 249,
+ "zero_readings_set_aside": 2,
  "feed_glitch": false,
- "median_crowding": 0.045,
+ "median_crowding": 0.037,
  "lines_not_good_service": [
+  "bakerloo",
+  "circle",
   "hammersmith-city",
   "piccadilly",
   "waterloo-city"
