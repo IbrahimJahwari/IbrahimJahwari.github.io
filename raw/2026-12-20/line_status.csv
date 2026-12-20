@@ -1371,3 +1371,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-20T16:02:00Z,waterloo-city,tube,0,4,Planned Closure,"Waterloo & City line: service operates 0600 until 0030, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays. Services finish at around 2320 Christmas Eve. The line does not run from Christmas Day, 25 December to Monday 28 December, or on New Years Eve and New Years Day."
 2026-12-20T16:02:00Z,weaver,overground,0,10,Good Service,
 2026-12-20T16:02:00Z,windrush,overground,0,3,Part Suspended,Windrush Line: No service between West Croydon and Sydenham while we fix a faulty train at Norwood Junction. London Buses are accepting valid tickets via any reasonable route. GOOD SERVICE on the rest of the line.
+2026-12-20T16:13:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,central,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,circle,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,district,tube,0,9,Minor Delays,District Line: Minor delays between Earl's Court and Kensington (Olympia) due to train cancellations . GOOD SERVICE on the rest of the line.
+2026-12-20T16:13:00Z,dlr,dlr,0,10,Good Service,
+2026-12-20T16:13:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-20T16:13:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,jubilee,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,liberty,overground,0,10,Good Service,
+2026-12-20T16:13:00Z,lioness,overground,0,10,Good Service,
+2026-12-20T16:13:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,mildmay,overground,0,10,Good Service,
+2026-12-20T16:13:00Z,northern,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,suffragette,overground,0,10,Good Service,
+2026-12-20T16:13:00Z,tram,tram,0,10,Good Service,
+2026-12-20T16:13:00Z,victoria,tube,0,10,Good Service,
+2026-12-20T16:13:00Z,waterloo-city,tube,0,4,Planned Closure,"Waterloo & City line: service operates 0600 until 0030, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays. Services finish at around 2320 Christmas Eve. The line does not run from Christmas Day, 25 December to Monday 28 December, or on New Years Eve and New Years Day."
+2026-12-20T16:13:00Z,weaver,overground,0,10,Good Service,
+2026-12-20T16:13:00Z,windrush,overground,0,3,Part Suspended,Windrush Line: No service between West Croydon and Sydenham while we fix a faulty train at Norwood Junction. London Buses are accepting valid tickets via any reasonable route. GOOD SERVICE on the rest of the line.
