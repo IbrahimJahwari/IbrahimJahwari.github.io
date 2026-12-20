@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-20T02:02:35Z",
- "latest_run_utc": "2026-12-20T02:02:00Z",
- "latest_observation_utc": "2026-12-20T01:56:00.000Z",
- "runs_today": 10,
+ "generated_utc": "2026-12-20T02:17:09Z",
+ "latest_run_utc": "2026-12-20T02:17:00Z",
+ "latest_observation_utc": "2026-12-20T02:11:00.000Z",
+ "runs_today": 11,
  "stations_total": 272,
- "stations_with_data": 240,
- "zero_readings_set_aside": 5,
+ "stations_with_data": 243,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.014,
+ "median_crowding": 0.01,
  "lines_not_good_service": [
   "bakerloo",
   "circle",
@@ -25,6 +25,6 @@
   "waterloo-city",
   "weaver"
  ],
- "stations_with_lift_out": 13,
+ "stations_with_lift_out": 12,
  "failed_source_calls_today": 0
 }
