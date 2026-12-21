@@ -1,16 +1,16 @@
 {
- "generated_utc": "2026-12-21T05:02:34Z",
- "latest_run_utc": "2026-12-21T05:02:00Z",
- "latest_observation_utc": "2026-12-21T04:56:00.000Z",
- "runs_today": 22,
+ "generated_utc": "2026-12-21T05:17:15Z",
+ "latest_run_utc": "2026-12-21T05:17:00Z",
+ "latest_observation_utc": "2026-12-21T05:11:00.000Z",
+ "runs_today": 23,
  "stations_total": 272,
- "stations_with_data": 238,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 244,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.001,
+ "median_crowding": 0.002,
  "lines_not_good_service": [
   "waterloo-city"
  ],
- "stations_with_lift_out": 15,
+ "stations_with_lift_out": 16,
  "failed_source_calls_today": 0
 }
