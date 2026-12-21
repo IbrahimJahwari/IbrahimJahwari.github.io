@@ -1919,3 +1919,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-21T23:03:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-21T23:03:00Z,weaver,overground,0,5,Part Closure,"WEAVER LINE: Monday 21 and Tuesday 22 December, after 2245 each evening, no service between Hackney Downs and Chingford. Last through trains operate at 2231 from Liverpool Street and at 2253 from Chingford. Replacement bus service L3 operates between Hackney Downs and Chingford via Clapton, St James Street, Walthamstow Central, Wood Street and Highams Park. The last three northbound buses operate from Liverpool Street at 0014 0044 and 0114 and also call at Bethnal Green, Cambridge Heath and London Fields (Mare Street)"
 2026-12-21T23:03:00Z,windrush,overground,0,10,Good Service,
+2026-12-21T23:17:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-21T23:17:00Z,circle,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,district,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,dlr,dlr,0,10,Good Service,
+2026-12-21T23:17:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-21T23:17:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,jubilee,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,liberty,overground,0,10,Good Service,
+2026-12-21T23:17:00Z,lioness,overground,0,10,Good Service,
+2026-12-21T23:17:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,mildmay,overground,0,10,Good Service,
+2026-12-21T23:17:00Z,northern,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,piccadilly,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,suffragette,overground,0,10,Good Service,
+2026-12-21T23:17:00Z,tram,tram,0,10,Good Service,
+2026-12-21T23:17:00Z,victoria,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-21T23:17:00Z,weaver,overground,0,5,Part Closure,"WEAVER LINE: Monday 21 and Tuesday 22 December, after 2245 each evening, no service between Hackney Downs and Chingford. Last through trains operate at 2231 from Liverpool Street and at 2253 from Chingford. Replacement bus service L3 operates between Hackney Downs and Chingford via Clapton, St James Street, Walthamstow Central, Wood Street and Highams Park. The last three northbound buses operate from Liverpool Street at 0014 0044 and 0114 and also call at Bethnal Green, Cambridge Heath and London Fields (Mare Street)"
+2026-12-21T23:17:00Z,windrush,overground,0,10,Good Service,
