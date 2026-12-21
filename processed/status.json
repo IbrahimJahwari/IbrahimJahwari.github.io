@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-21T12:47:26Z",
- "latest_run_utc": "2026-12-21T12:47:00Z",
- "latest_observation_utc": "2026-12-21T12:41:00.000Z",
- "runs_today": 54,
+ "generated_utc": "2026-12-21T13:02:46Z",
+ "latest_run_utc": "2026-12-21T13:02:00Z",
+ "latest_observation_utc": "2026-12-21T12:56:00.000Z",
+ "runs_today": 55,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.144,
+ "median_crowding": 0.147,
  "lines_not_good_service": [
-  "bakerloo",
-  "windrush"
+  "bakerloo"
  ],
  "stations_with_lift_out": 14,
  "failed_source_calls_today": 1
