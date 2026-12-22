@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-22T11:02:42Z",
- "latest_run_utc": "2026-12-22T11:02:00Z",
- "latest_observation_utc": "2026-12-22T10:56:00.000Z",
- "runs_today": 47,
+ "generated_utc": "2026-12-22T11:17:19Z",
+ "latest_run_utc": "2026-12-22T11:17:00Z",
+ "latest_observation_utc": "2026-12-22T11:11:00.000Z",
+ "runs_today": 48,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.127,
+ "median_crowding": 0.126,
  "lines_not_good_service": [
   "district",
   "windrush"
