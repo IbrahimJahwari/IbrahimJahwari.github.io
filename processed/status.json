@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-22T17:47:19Z",
- "latest_run_utc": "2026-12-22T17:47:00Z",
- "latest_observation_utc": "2026-12-22T17:41:00.000Z",
- "runs_today": 75,
+ "generated_utc": "2026-12-22T18:03:12Z",
+ "latest_run_utc": "2026-12-22T18:03:00Z",
+ "latest_observation_utc": "2026-12-22T17:56:00.000Z",
+ "runs_today": 76,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.206,
+ "median_crowding": 0.201,
  "lines_not_good_service": [
   "central",
   "elizabeth"
