@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-22T00:02:49Z",
- "latest_run_utc": "2026-12-22T00:02:00Z",
- "latest_observation_utc": "2026-12-21T23:56:00.000Z",
- "runs_today": 1,
+ "generated_utc": "2026-12-22T00:17:16Z",
+ "latest_run_utc": "2026-12-22T00:17:00Z",
+ "latest_observation_utc": "2026-12-22T00:11:00.000Z",
+ "runs_today": 2,
  "stations_total": 272,
- "stations_with_data": 249,
- "zero_readings_set_aside": 3,
+ "stations_with_data": 250,
+ "zero_readings_set_aside": 2,
  "feed_glitch": false,
- "median_crowding": 0.053,
+ "median_crowding": 0.041,
  "lines_not_good_service": [
   "hammersmith-city",
   "weaver"
