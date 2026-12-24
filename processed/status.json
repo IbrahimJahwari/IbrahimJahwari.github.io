@@ -1,21 +1,20 @@
 {
- "generated_utc": "2026-12-24T18:03:08Z",
- "latest_run_utc": "2026-12-24T18:03:00Z",
- "latest_observation_utc": "2026-12-24T17:56:00.000Z",
- "runs_today": 76,
+ "generated_utc": "2026-12-24T18:17:18Z",
+ "latest_run_utc": "2026-12-24T18:17:00Z",
+ "latest_observation_utc": "2026-12-24T18:11:00.000Z",
+ "runs_today": 77,
  "stations_total": 272,
- "stations_with_data": 251,
- "zero_readings_set_aside": 1,
+ "stations_with_data": 252,
+ "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.117,
+ "median_crowding": 0.111,
  "lines_not_good_service": [
   "central",
   "district",
   "jubilee",
   "mildmay",
-  "piccadilly",
-  "waterloo-city"
+  "piccadilly"
  ],
- "stations_with_lift_out": 13,
+ "stations_with_lift_out": 14,
  "failed_source_calls_today": 0
 }
