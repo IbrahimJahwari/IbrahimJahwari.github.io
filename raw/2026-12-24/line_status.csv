@@ -2023,3 +2023,23 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-24T23:17:00Z,waterloo-city,tube,0,10,Good Service,
 2026-12-24T23:17:00Z,weaver,overground,0,10,Good Service,
 2026-12-24T23:17:00Z,windrush,overground,0,10,Good Service,
+2026-12-24T23:32:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to train cancellations.
+2026-12-24T23:32:00Z,circle,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,district,tube,0,5,Part Closure,"DISTRICT LINE: Christmas Eve, 24 December, no service between Earls Court and Kensington (Olympia) due to our amended Christmas timetable."
+2026-12-24T23:32:00Z,dlr,dlr,0,10,Good Service,
+2026-12-24T23:32:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-24T23:32:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,jubilee,tube,0,9,Minor Delays,Jubilee Line: Minor delays due to earlier faulty platform edge doors at Canada Water.
+2026-12-24T23:32:00Z,liberty,overground,0,20,Service Closed,Liberty Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-24T23:32:00Z,lioness,overground,0,20,Service Closed,Lioness Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-24T23:32:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,mildmay,overground,0,20,Service Closed,Mildmay Line: Service closed. Service will resume between Shepherd's Bush and Clapham Junction and between Willesden Junction and Stratford after 07:00 on 26 December.
+2026-12-24T23:32:00Z,northern,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,piccadilly,tube,0,5,Part Closure,"PICCADILLY LINE: Christmas Eve, 24 December, no service between Rayners Lane and Uxbridge due to our amended Christmas timetable. Please use METROPOLITAN LINE services instead."
+2026-12-24T23:32:00Z,suffragette,overground,0,20,Service Closed,Suffragette Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-24T23:32:00Z,tram,tram,0,10,Good Service,
+2026-12-24T23:32:00Z,victoria,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,waterloo-city,tube,0,10,Good Service,
+2026-12-24T23:32:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-24T23:32:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service closed. Service will resume between Highbury & Islington and Surrey Quays and between Surrey Quays and West Croydon after 07:00 on 26 December.
