@@ -587,3 +587,24 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-24T06:47:00Z,waterloo-city,tube,0,2,Suspended,Waterloo and City Line: No service while we fix a signal system failure. Tickets are being accepted on London Buses.
 2026-12-24T06:47:00Z,weaver,overground,0,10,Good Service,
 2026-12-24T06:47:00Z,windrush,overground,0,10,Good Service,
+2026-12-24T07:02:00Z,bakerloo,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,central,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,circle,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,district,tube,0,5,Part Closure,"DISTRICT LINE: Christmas Eve, 24 December, no service between Earls Court and Kensington (Olympia) due to our amended Christmas timetable."
+2026-12-24T07:02:00Z,dlr,dlr,0,10,Good Service,
+2026-12-24T07:02:00Z,elizabeth,elizabeth-line,0,10,Good Service,
+2026-12-24T07:02:00Z,hammersmith-city,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,jubilee,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,liberty,overground,0,10,Good Service,
+2026-12-24T07:02:00Z,lioness,overground,0,10,Good Service,
+2026-12-24T07:02:00Z,metropolitan,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,mildmay,overground,0,9,Minor Delays,Mildmay Line: No service between Richmond and Willesden Junction due to train cancellations. MINOR DELAYS on the rest of the line. London Underground are accepting valid tickets via any reasonable route.
+2026-12-24T07:02:00Z,mildmay,overground,1,3,Part Suspended,Mildmay Line: No service between Richmond and Willesden Junction due to train cancellations. MINOR DELAYS on the rest of the line. London Underground are accepting valid tickets via any reasonable route.
+2026-12-24T07:02:00Z,northern,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,piccadilly,tube,0,5,Part Closure,"PICCADILLY LINE: Christmas Eve, 24 December, no service between Rayners Lane and Uxbridge due to our amended Christmas timetable. Please use METROPOLITAN LINE services instead."
+2026-12-24T07:02:00Z,suffragette,overground,0,10,Good Service,
+2026-12-24T07:02:00Z,tram,tram,0,10,Good Service,
+2026-12-24T07:02:00Z,victoria,tube,0,10,Good Service,
+2026-12-24T07:02:00Z,waterloo-city,tube,0,6,Severe Delays,Waterloo and City Line: Severe delays while we fix a signal system failure. Tickets are being accepted on London Buses.
+2026-12-24T07:02:00Z,weaver,overground,0,10,Good Service,
+2026-12-24T07:02:00Z,windrush,overground,0,10,Good Service,
