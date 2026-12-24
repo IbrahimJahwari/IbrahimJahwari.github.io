@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-24T19:02:44Z",
- "latest_run_utc": "2026-12-24T19:02:00Z",
- "latest_observation_utc": "2026-12-24T18:56:00.000Z",
- "runs_today": 80,
+ "generated_utc": "2026-12-24T19:17:14Z",
+ "latest_run_utc": "2026-12-24T19:17:00Z",
+ "latest_observation_utc": "2026-12-24T19:11:00.000Z",
+ "runs_today": 81,
  "stations_total": 272,
- "stations_with_data": 252,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 249,
+ "zero_readings_set_aside": 3,
  "feed_glitch": false,
- "median_crowding": 0.095,
+ "median_crowding": 0.088,
  "lines_not_good_service": [
   "central",
   "district",
@@ -15,6 +15,6 @@
   "mildmay",
   "piccadilly"
  ],
- "stations_with_lift_out": 14,
+ "stations_with_lift_out": 13,
  "failed_source_calls_today": 0
 }
