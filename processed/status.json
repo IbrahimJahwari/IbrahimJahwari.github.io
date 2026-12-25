@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-25T18:47:21Z",
- "latest_run_utc": "2026-12-25T18:47:00Z",
- "latest_observation_utc": "2026-12-25T18:41:00.000Z",
- "runs_today": 79,
+ "generated_utc": "2026-12-25T19:02:42Z",
+ "latest_run_utc": "2026-12-25T19:02:00Z",
+ "latest_observation_utc": "2026-12-25T19:01:00.000Z",
+ "runs_today": 80,
  "stations_total": 272,
- "stations_with_data": 120,
- "zero_readings_set_aside": 99,
+ "stations_with_data": 129,
+ "zero_readings_set_aside": 85,
  "feed_glitch": true,
  "median_crowding": 0.002,
  "lines_not_good_service": [
