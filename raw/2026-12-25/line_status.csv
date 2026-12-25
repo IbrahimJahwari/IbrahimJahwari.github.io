@@ -152,3 +152,43 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-25T01:17:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service closed.
 2026-12-25T01:17:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service closed. Service will resume after 07:00 on 27 December.
 2026-12-25T01:17:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,bakerloo,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,bakerloo,tube,1,20,Service Closed,Bakerloo Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,central,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,central,tube,1,20,Service Closed,Central Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,circle,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,circle,tube,1,20,Service Closed,Circle Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,district,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,district,tube,1,20,Service Closed,District Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,dlr,dlr,0,4,Planned Closure,"DOCKLANDS LIGHT RAILWAY: Christmas Day, 25 December, no service throughout the network. Services resume on Boxing Day morning to a revised Sunday timetable."
+2026-12-25T01:32:00Z,dlr,dlr,1,20,Service Closed,Docklands Light Railway: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,elizabeth,elizabeth-line,0,4,Planned Closure,"ELIZABETH LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service throughout the network. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-25T01:32:00Z,elizabeth,elizabeth-line,1,20,Service Closed,Service closed. Service will resume after 07:00 on 27 December.
+2026-12-25T01:32:00Z,hammersmith-city,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,hammersmith-city,tube,1,20,Service Closed,Hammersmith and City Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,jubilee,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,jubilee,tube,1,20,Service Closed,Jubilee Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,liberty,overground,0,4,Planned Closure,"LIBERTY LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-25T01:32:00Z,liberty,overground,1,20,Service Closed,Liberty Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-25T01:32:00Z,lioness,overground,0,4,Planned Closure,"LIONESS LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable. On Boxing Day, use BAKERLOO LINE services between Queens Park and Harrow & Wealdstone."
+2026-12-25T01:32:00Z,lioness,overground,1,20,Service Closed,Lioness Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-25T01:32:00Z,metropolitan,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,metropolitan,tube,1,20,Service Closed,Metropolitan Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,mildmay,overground,0,4,Planned Closure,"MILDMAY LINE: Christmas Day, 25 December, no service throughout the line. Services resume on Boxing Day morning to a revised Sunday timetable."
+2026-12-25T01:32:00Z,mildmay,overground,1,20,Service Closed,Mildmay Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,northern,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,northern,tube,1,20,Service Closed,Northern Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,piccadilly,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,piccadilly,tube,1,20,Service Closed,Piccadilly Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,suffragette,overground,0,4,Planned Closure,"SUFFRAGETTE LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-25T01:32:00Z,suffragette,overground,1,20,Service Closed,Suffragette Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-25T01:32:00Z,tram,tram,0,4,Planned Closure,"LONDON TRAMS: Christmas Day, 25 December, no service throughout the network. Services resume on Boxing Day morning to a revised Sunday timetable."
+2026-12-25T01:32:00Z,tram,tram,1,20,Service Closed,London Tramlink: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,victoria,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,victoria,tube,1,20,Service Closed,Victoria Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-25T01:32:00Z,waterloo-city,tube,0,4,Planned Closure,"LONDON UNDERGROUND: Christmas Day, 25 December, no service on any line. Services resume on Boxing Day morning to a revised Sunday timetable. No Night Tube services operate on Christmas Eve or Boxing Day."
+2026-12-25T01:32:00Z,waterloo-city,tube,1,20,Service Closed,Waterloo and City Line: Service closed.
+2026-12-25T01:32:00Z,weaver,overground,0,4,Planned Closure,"WEAVER LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-25T01:32:00Z,weaver,overground,1,20,Service Closed,Weaver Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-25T01:32:00Z,windrush,overground,0,4,Planned Closure,"WINDRUSH LINE: Christmas Day, 25 December, no service throughout the line. Services resume on Boxing Day morning to a revised Sunday timetable."
+2026-12-25T01:32:00Z,windrush,overground,1,20,Service Closed,Windrush Line: Service closed. Service will resume after 07:00 on 26 December.
