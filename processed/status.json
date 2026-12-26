@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-26T07:17:23Z",
- "latest_run_utc": "2026-12-26T07:17:00Z",
- "latest_observation_utc": "2026-12-26T07:11:00.000Z",
- "runs_today": 32,
+ "generated_utc": "2026-12-26T07:32:31Z",
+ "latest_run_utc": "2026-12-26T07:32:00Z",
+ "latest_observation_utc": "2026-12-26T07:31:00.000Z",
+ "runs_today": 33,
  "stations_total": 272,
- "stations_with_data": 217,
- "zero_readings_set_aside": 29,
+ "stations_with_data": 237,
+ "zero_readings_set_aside": 13,
  "feed_glitch": true,
- "median_crowding": 0.003,
+ "median_crowding": 0.005,
  "lines_not_good_service": [
   "bakerloo",
   "central",
@@ -23,6 +23,6 @@
   "weaver",
   "windrush"
  ],
- "stations_with_lift_out": 10,
+ "stations_with_lift_out": 11,
  "failed_source_calls_today": 0
 }
