@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-26T13:17:30Z",
- "latest_run_utc": "2026-12-26T13:17:00Z",
- "latest_observation_utc": "2026-12-26T13:11:00.000Z",
- "runs_today": 56,
+ "generated_utc": "2026-12-26T13:32:58Z",
+ "latest_run_utc": "2026-12-26T13:32:00Z",
+ "latest_observation_utc": "2026-12-26T13:26:00.000Z",
+ "runs_today": 57,
  "stations_total": 272,
- "stations_with_data": 251,
- "zero_readings_set_aside": 1,
+ "stations_with_data": 249,
+ "zero_readings_set_aside": 3,
  "feed_glitch": true,
- "median_crowding": 0.103,
+ "median_crowding": 0.105,
  "lines_not_good_service": [
   "central",
   "district",
@@ -22,6 +22,6 @@
   "weaver",
   "windrush"
  ],
- "stations_with_lift_out": 11,
+ "stations_with_lift_out": 12,
  "failed_source_calls_today": 0
 }
