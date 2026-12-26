@@ -299,3 +299,28 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-26T03:02:00Z,weaver,overground,0,4,Planned Closure,"WEAVER LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
 2026-12-26T03:02:00Z,weaver,overground,1,20,Service Closed,Weaver Line: Service closed. Service will resume after 07:00 on 27 December.
 2026-12-26T03:02:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,bakerloo,tube,0,20,Service Closed,Bakerloo Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,central,tube,0,20,Service Closed,Central Line: Service closed. Service will resume after 07:00 on 26 December. There will be no service between White City and Ealing Broadway / Northolt due to planned engineering works.
+2026-12-26T03:17:00Z,circle,tube,0,20,Service Closed,Circle Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,district,tube,0,20,Service Closed,District Line: Service closed. Service will resume after 07:00 on 26 December. There will be no service between East Ham and Barking eastbound only and between Upney and East Ham westbound only due to planned engineering works and no service between Earl's Court and Kensington (Olympia) due to our amended Christmas timetable.
+2026-12-26T03:17:00Z,dlr,dlr,0,20,Service Closed,Docklands Light Railway: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,elizabeth,elizabeth-line,0,4,Planned Closure,"ELIZABETH LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service throughout the network. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-26T03:17:00Z,elizabeth,elizabeth-line,1,20,Service Closed,Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,hammersmith-city,tube,0,20,Service Closed,Hammersmith and City Line: Service closed. Service will resume after 07:00 on 26 December. There will be no service between Moorgate and Barking due to planned engineering works.
+2026-12-26T03:17:00Z,jubilee,tube,0,20,Service Closed,Jubilee Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,liberty,overground,0,4,Planned Closure,"LIBERTY LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-26T03:17:00Z,liberty,overground,1,20,Service Closed,Liberty Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,lioness,overground,0,4,Planned Closure,"LIONESS LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable. On Boxing Day, use BAKERLOO LINE services between Queens Park and Harrow & Wealdstone."
+2026-12-26T03:17:00Z,lioness,overground,1,20,Service Closed,Lioness Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,metropolitan,tube,0,20,Service Closed,Metropolitan Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,mildmay,overground,0,20,Service Closed,Mildmay Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,northern,tube,0,20,Service Closed,Northern Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,piccadilly,tube,0,20,Service Closed,Piccadilly Line: Service closed. Service will resume after 07:00 on 26 December. There will be no service between Rayners Lane and Uxbridge due to our amended Christmas timetable.
+2026-12-26T03:17:00Z,suffragette,overground,0,4,Planned Closure,"SUFFRAGETTE LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-26T03:17:00Z,suffragette,overground,1,20,Service Closed,Suffragette Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,tram,tram,0,20,Service Closed,London Tramlink: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,victoria,tube,0,20,Service Closed,Victoria Line: Service closed. Service will resume after 07:00 on 26 December.
+2026-12-26T03:17:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service closed. Service will resume at 06:00 on 29 December.
+2026-12-26T03:17:00Z,weaver,overground,0,4,Planned Closure,"WEAVER LINE: Christmas Day, 25 December, and Boxing Day, 26 December, no service on the line. Services resume on Sunday 27 December to a revised Sunday timetable."
+2026-12-26T03:17:00Z,weaver,overground,1,20,Service Closed,Weaver Line: Service closed. Service will resume after 07:00 on 27 December.
+2026-12-26T03:17:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service closed. Service will resume after 07:00 on 27 December.
