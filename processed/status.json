@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-26T22:02:49Z",
- "latest_run_utc": "2026-12-26T22:02:00Z",
- "latest_observation_utc": "2026-12-26T21:56:00.000Z",
- "runs_today": 93,
+ "generated_utc": "2026-12-26T22:17:34Z",
+ "latest_run_utc": "2026-12-26T22:17:00Z",
+ "latest_observation_utc": "2026-12-26T22:11:00.000Z",
+ "runs_today": 94,
  "stations_total": 272,
- "stations_with_data": 247,
- "zero_readings_set_aside": 5,
+ "stations_with_data": 249,
+ "zero_readings_set_aside": 3,
  "feed_glitch": false,
- "median_crowding": 0.052,
+ "median_crowding": 0.051,
  "lines_not_good_service": [
   "central",
   "circle",
@@ -24,6 +24,6 @@
   "weaver",
   "windrush"
  ],
- "stations_with_lift_out": 14,
+ "stations_with_lift_out": 13,
  "failed_source_calls_today": 0
 }
