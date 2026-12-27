@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-27T06:17:21Z",
- "latest_run_utc": "2026-12-27T06:17:00Z",
- "latest_observation_utc": "2026-12-27T06:11:00.000Z",
- "runs_today": 27,
+ "generated_utc": "2026-12-27T06:32:47Z",
+ "latest_run_utc": "2026-12-27T06:32:00Z",
+ "latest_observation_utc": "2026-12-27T06:31:00.000Z",
+ "runs_today": 28,
  "stations_total": 272,
- "stations_with_data": 249,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 244,
+ "zero_readings_set_aside": 4,
  "feed_glitch": false,
- "median_crowding": 0.008,
+ "median_crowding": 0.011,
  "lines_not_good_service": [
   "district",
   "elizabeth",
@@ -17,6 +17,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 14,
+ "stations_with_lift_out": 15,
  "failed_source_calls_today": 0
 }
