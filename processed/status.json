@@ -1,8 +1,8 @@
 {
- "generated_utc": "2026-12-27T15:44:49Z",
- "latest_run_utc": "2026-12-27T15:44:00Z",
+ "generated_utc": "2026-12-27T15:47:21Z",
+ "latest_run_utc": "2026-12-27T15:47:00Z",
  "latest_observation_utc": "2026-12-27T15:41:00.000Z",
- "runs_today": 66,
+ "runs_today": 67,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
