@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-27T21:47:38Z",
- "latest_run_utc": "2026-12-27T21:47:00Z",
- "latest_observation_utc": "2026-12-27T21:41:00.000Z",
- "runs_today": 92,
+ "generated_utc": "2026-12-27T22:02:59Z",
+ "latest_run_utc": "2026-12-27T22:02:00Z",
+ "latest_observation_utc": "2026-12-27T21:56:00.000Z",
+ "runs_today": 93,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.062,
+ "median_crowding": 0.06,
  "lines_not_good_service": [
   "bakerloo",
   "district",
@@ -18,6 +18,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 12,
+ "stations_with_lift_out": 11,
  "failed_source_calls_today": 0
 }
