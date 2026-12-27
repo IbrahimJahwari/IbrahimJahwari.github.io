@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-27T19:02:47Z",
- "latest_run_utc": "2026-12-27T19:02:00Z",
- "latest_observation_utc": "2026-12-27T18:56:00.000Z",
- "runs_today": 80,
+ "generated_utc": "2026-12-27T19:17:18Z",
+ "latest_run_utc": "2026-12-27T19:17:00Z",
+ "latest_observation_utc": "2026-12-27T19:11:00.000Z",
+ "runs_today": 81,
  "stations_total": 272,
- "stations_with_data": 251,
- "zero_readings_set_aside": 1,
+ "stations_with_data": 252,
+ "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.111,
+ "median_crowding": 0.105,
  "lines_not_good_service": [
   "bakerloo",
-  "central",
   "district",
   "elizabeth",
   "hammersmith-city",
@@ -19,6 +18,6 @@
   "waterloo-city",
   "windrush"
  ],
- "stations_with_lift_out": 12,
+ "stations_with_lift_out": 14,
  "failed_source_calls_today": 0
 }
