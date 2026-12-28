@@ -4,7 +4,8 @@
   "title": {
     "text": "UK electricity generation by source, 1990–2025",
     "subtitle": [
-      "Share of total generation, %. Click a source in the key to pick it out. Source: Ember and Energy Institute, via Our World in Data",
+      "Share of total generation, %. Click a source in the key to pick it out.",
+      "Source: Ember and Energy Institute, via Our World in Data",
       ""
     ]
   },
@@ -18,22 +19,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -94,10 +97,10 @@
           "Coal"
         ],
         "range": [
-          "#D2601A",
-          "#2F6DB5",
-          "#8E3A93",
-          "#5E8C31",
+          "#DC241F",
+          "#0019A8",
+          "#9B0056",
+          "#00782A",
           "#C99700",
           "#3D3D3D"
         ]

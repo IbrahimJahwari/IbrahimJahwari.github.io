@@ -1,5 +1,5 @@
 /* portfolio.css - styles for portfolio.html and DevolutionDashboard.html only.
-   Colours and fonts come from assets/site.css, so the pages match the rest of the site. */
+   Colours, fonts and the title board come from the project page's theme (html.tfl in assets/site.css). */
 
 /* ---- index table of the ten challenges ---- */
 .intro { max-width: 68ch; color: var(--ink2); margin: 0 0 18px; }
@@ -22,7 +22,6 @@ section.cc h3 { margin: 26px 0 6px; font-size: 1.12rem; }
 /* ---- a chart and everything that documents it ---- */
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 22px 28px; align-items: start; }
 figure.cell { margin: 0; padding-top: 10px; border-top: 1px solid var(--rule); min-width: 0; }
-figure.cell .label { margin: 0 0 8px; font-size: .85rem; font-weight: 700; color: var(--ink3); }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; font-size: .88rem; }
 .meta a { color: #1D4E89; }
 details.code { margin-top: 6px; font-size: .88rem; }
@@ -63,3 +62,26 @@ figure.original figcaption { color: var(--ink2); font-size: .9rem; margin-top: 6
 .vega-bindings, .vega-bindings .vega-bind { max-width: 100%; flex-wrap: wrap; }
 .vega-bindings input[type=range] { max-width: 60vw; }
 .task, .facts dd, .meta, .intro { overflow-wrap: anywhere; }
+
+/* ---- the project page's look, using its variables, so a change to the theme changes both pages ---- */
+.tfl section.cc { margin-top: 44px; padding-top: 30px; border-top: 6px solid var(--tfl-blue); }
+.tfl section.cc > h2 { align-items: center; gap: 12px; margin-bottom: 10px; color: var(--tfl-blue); font-size: 1.6rem; }
+.tfl section.cc > h2 .num { height: auto; min-width: 0; padding: 4px 11px 3px; border: 0; border-radius: 3px; background: var(--tfl-blue); color: #FFFFFF; font-size: 1.05rem; }
+.tfl section.cc h3 { margin: 30px 0 8px; font-size: 1.35rem; line-height: 1.25; }
+.tfl figure.cell { margin: 26px 0 0; padding-top: 18px; }
+.tfl figure.cell h3.ptitle { margin: 0 0 6px; }
+.sub { margin: 0 0 12px; max-width: 78ch; color: var(--ink2); font-size: .92rem; }
+.sub:empty { margin: 0; }
+.tfl .index caption { font-family: "Hammersmith One", "Gill Sans", "Trebuchet MS", sans-serif; font-weight: 400; font-size: 1.35rem; color: var(--tfl-blue); }
+.tfl table.index th { border-bottom-color: var(--tfl-blue); }
+.tfl main a.button { border: 1.5px solid var(--tfl-blue); border-radius: 3px; background: #FFFFFF; color: var(--tfl-blue); }
+.tfl main a.button:hover { background: var(--tfl-blue); color: #FFFFFF; }
+.tfl .dash .tile { padding-top: 14px; }
+
+/* side-by-side charts share rows, so titles, charts and links line up even when one title is longer */
+.tfl .grid2 { gap: 0 32px; }
+.tfl .grid2 figure.cell { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+.tfl .grid2 .ptitle { font-size: 1.2rem; }
+/* the heading font's 1 looks like a capital I, so short codes such as CC1 and 1a use the body font */
+.tfl section.cc > h2 .num, .tfl figure.cell .badge { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-weight: 700; }
+.grid2 + .prose, figure.cell + .prose { margin-top: 18px; }

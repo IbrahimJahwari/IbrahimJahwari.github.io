@@ -18,22 +18,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -101,8 +103,8 @@
               "Gas"
             ],
             "range": [
-              "#1E2330",
-              "#D2601A"
+              "#1A1F36",
+              "#DC241F"
             ]
           },
           "legend": {

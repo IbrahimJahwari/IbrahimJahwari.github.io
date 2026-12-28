@@ -17,22 +17,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -102,7 +104,7 @@
       ],
       "mark": {
         "type": "rect",
-        "color": "#EAF1FA"
+        "color": "#EEF1FB"
       },
       "encoding": {
         "x": {
@@ -135,7 +137,7 @@
         "type": "text",
         "align": "right",
         "fontSize": 11,
-        "color": "#2F6DB5",
+        "color": "#0019A8",
         "fontStyle": "italic"
       },
       "encoding": {
@@ -155,7 +157,7 @@
     {
       "mark": {
         "type": "rule",
-        "color": "#B9BDC6"
+        "color": "#B6BAC5"
       },
       "data": {
         "values": [
@@ -192,9 +194,9 @@
         "color": {
           "condition": {
             "test": "datum.country == 'United Kingdom'",
-            "value": "#D2601A"
+            "value": "#DC241F"
           },
-          "value": "#2F6DB5"
+          "value": "#0019A8"
         },
         "opacity": {
           "condition": {
@@ -234,7 +236,7 @@
         "align": "left",
         "dx": 9,
         "fontWeight": 700,
-        "color": "#D2601A"
+        "color": "#DC241F"
       },
       "encoding": {
         "text": {
@@ -255,7 +257,7 @@
       ],
       "mark": {
         "type": "line",
-        "color": "#1E2330",
+        "color": "#1A1F36",
         "strokeWidth": 1.8
       }
     },
@@ -278,7 +280,7 @@
         "x": 6,
         "y": 4,
         "fontSize": 12,
-        "color": "#1E2330"
+        "color": "#1A1F36"
       },
       "encoding": {
         "x": null,

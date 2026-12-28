@@ -172,3 +172,7 @@ ul.prose li { margin-bottom: 4px; }
 .tfl .version a[data-version][aria-current="true"] { background: var(--tfl-blue); border-color: var(--tfl-blue); color: #FFFFFF; }
 .tfl input[type=range] { accent-color: var(--tfl-blue); }
 .tfl .wordcount { margin: 22px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: .95rem; }
+
+/* home page in the TfL look */
+.tfl .box { border-color: var(--tfl-blue); color: var(--tfl-blue); font-family: "Hammersmith One", "Gill Sans", "Trebuchet MS", sans-serif; font-size: 1.6rem; }
+.tfl .box:hover { background: var(--tfl-blue); color: #FFFFFF; }

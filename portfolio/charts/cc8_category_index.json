@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Weekly chained price index by product category, built from AutoCPI daily supermarket prices",
+  "description": "Same-item, same-venue price index by category, London cafes, pubs and bakeries, 2017 to 2026",
   "title": {
-    "text": "Supermarket prices by category, AutoCPI",
+    "text": "Menu prices at London cafes, pubs and bakeries",
     "subtitle": [
-      "Weekly chained index (geometric mean of week-on-week price changes), first week = 100. Click a category in the key to pick it out.",
-      "Source: AutoCPI daily prices (Davies and McEvoy 2024; Davies and Hellings 2025), my calculations",
+      "Same item at the same venue, year on year, 2017 = 100. 2026 is to July. Click a category in the key to pick it out.",
+      "Source: LSE Growth Lab, AutoCPI (menu photos)",
       ""
     ]
   },
@@ -17,22 +17,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -52,7 +54,7 @@
     {
       "mark": {
         "type": "rule",
-        "color": "#B9BDC6",
+        "color": "#B6BAC5",
         "strokeDash": [
           3,
           3
@@ -87,17 +89,27 @@
       ],
       "mark": {
         "type": "line",
-        "interpolate": "monotone"
+        "point": {
+          "size": 22,
+          "filled": true
+        }
       },
       "encoding": {
         "x": {
-          "field": "date",
-          "type": "temporal",
+          "field": "year",
+          "type": "quantitative",
           "title": null,
+          "scale": {
+            "domain": [
+              2017,
+              2026
+            ],
+            "nice": false
+          },
           "axis": {
-            "format": "%b %Y",
+            "format": "d",
             "grid": false,
-            "tickCount": 6
+            "tickCount": 9
           }
         },
         "y": {
@@ -116,12 +128,44 @@
             "orient": "right"
           },
           "scale": {
-            "scheme": "tableau10"
-          }
+            "domain": [
+              "All items",
+              "Breakfast & brunch",
+              "Sides, snacks & bar food",
+              "Coffee & hot drinks",
+              "Sandwiches & light lunch",
+              "British & traditional",
+              "Salads, bowls & vegetarian",
+              "Soft drinks & juices",
+              "Bakery, cakes & desserts"
+            ],
+            "range": [
+              "#1A1F36",
+              "#0019A8",
+              "#DC241F",
+              "#00782A",
+              "#B36305",
+              "#9B0056",
+              "#0098D4",
+              "#8A909C",
+              "#C99700"
+            ]
+          },
+          "sort": [
+            "All items",
+            "Breakfast & brunch",
+            "Sides, snacks & bar food",
+            "Coffee & hot drinks",
+            "Sandwiches & light lunch",
+            "British & traditional",
+            "Salads, bowls & vegetarian",
+            "Soft drinks & juices",
+            "Bakery, cakes & desserts"
+          ]
         },
         "strokeWidth": {
           "condition": {
-            "test": "datum.category == 'All products'",
+            "test": "datum.category == 'All items'",
             "value": 3.2
           },
           "value": 1.6
@@ -139,20 +183,22 @@
             "title": "Category"
           },
           {
-            "field": "date",
-            "type": "temporal",
-            "format": "%d %b %Y",
-            "title": "Week of"
+            "field": "year",
+            "title": "Year",
+            "format": "d",
+            "type": "quantitative"
           },
           {
             "field": "index",
             "title": "Index",
-            "format": ".1f"
+            "format": ".1f",
+            "type": "quantitative"
           },
           {
-            "field": "n_products",
-            "title": "Products compared",
-            "format": ","
+            "field": "matches",
+            "title": "Matched prices",
+            "format": ",",
+            "type": "quantitative"
           }
         ]
       }

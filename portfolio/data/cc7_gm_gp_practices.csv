@@ -1,0 +1,407 @@
+practice_code,practice_name,postcode,borough,lat,long,patients
+Y00186,3D Medical Centre,BL3 5DP,Bolton,53.573058,-2.444009,1590
+P82640,Al Fal Medical Group,BL3 5HP,Bolton,53.572744,-2.446346,4830
+P82616,Beehive Surgery,BL3 2JR,Bolton,53.564177,-2.41917,3550
+Y03079,Bolton Community Practice,BL1 8TT,Bolton,53.590447,-2.427769,15737
+Y02319,Bolton General Practice,BL1 4TH,Bolton,53.577666,-2.434874,7737
+Y02790,Bolton Medical Centre,BL3 6PY,Bolton,53.565509,-2.431443,7819
+P82033,Bradford Street Surgery,BL2 1HT,Bolton,53.576854,-2.418223,1961
+P82643,Bromley Meadows Surgery,BL7 9RG,Bolton,53.617605,-2.426381,7592
+P82025,Burnside Surgery,BL1 8TT,Bolton,53.590447,-2.427769,4273
+P82627,Cornerstone Surgery,BL1 6AH,Bolton,53.588171,-2.457401,4115
+P82607,Crompton View Surgery,BL1 8UP,Bolton,53.597502,-2.415224,6091
+P82010,Dalefield Surgery,BL1 4JP,Bolton,53.588183,-2.451811,7631
+P82660,Deane Clinic 1,BL3 4LU,Bolton,53.567776,-2.464443,3548
+P82030,Deane Medical Centre,BL3 5AH,Bolton,53.572715,-2.441982,3676
+P82022,Dr Rizwan And Dr Awan,BL1 3RG,Bolton,53.588338,-2.431736,5796
+P82629,Dr S Naseef,BL3 5HP,Bolton,53.572744,-2.446346,2024
+P82625,"Dr Sidda's Surgery, Waters Meeting Hc",BL1 8TT,Bolton,53.590447,-2.427769,2217
+P82034,Edgworth Medical Centre,BL7 9RG,Bolton,53.617605,-2.426381,4238
+P82652,Farnworth Family Practice,BL4 9AH,Bolton,53.546138,-2.397758,4341
+P82037,Fig Tree Medical Practice,BL4 9AH,Bolton,53.546138,-2.397758,5035
+P82633,Great Lever One,BL3 6RN,Bolton,53.56564,-2.432441,2438
+P82029,Halliwell Surgery 2,BL1 3RG,Bolton,53.588338,-2.431736,3487
+P82626,Halliwell Surgery 3,BL1 3RG,Bolton,53.588338,-2.431736,5142
+P82016,Harwood Medical Centre,BL2 3HQ,Bolton,53.604085,-2.398151,12070
+P82031,Heaton Medical Centre,BL1 5PU,Bolton,53.587999,-2.469348,10487
+P82007,Kearsley Medical Centre,BL4 8EP,Bolton,53.543221,-2.382836,12972
+P82003,Kildonan House,BL6 5NW,Bolton,53.594804,-2.545363,14458
+P82020,Little Lever Health Centre 1,BL3 1HH,Bolton,53.562266,-2.371957,4743
+P82036,Little Lever Health Centre 2,BL3 1HH,Bolton,53.562266,-2.371957,2825
+P82023,Mandalay Medical Centre,BL1 7LR,Bolton,53.610583,-2.432114,8306
+P82012,Octagon Medical Centre,BL1 1SQ,Bolton,53.577119,-2.43206,5995
+Y03366,Olive Family Practice,BL3 5HP,Bolton,53.572744,-2.446346,5569
+P82624,Orient House Medical Centre,BL3 5QE,Bolton,53.568959,-2.460817,3447
+P82006,"Pike View, Dr Malhotra & Partners",BL6 5PY,Bolton,53.598485,-2.542327,11741
+P82002,Pikes Lane 1,BL3 5HP,Bolton,53.572744,-2.446346,6932
+P82609,Shanti Medical Centre,BL3 3PH,Bolton,53.563386,-2.451456,6290
+P82014,Spring House Surgery,BL1 6AF,Bolton,53.58839,-2.463551,6392
+P82613,Spring View Medical Centre,BL3 1HQ,Bolton,53.560852,-2.36974,5372
+P82009,St Helens Road Practice,BL3 3RR,Bolton,53.559568,-2.457847,8013
+P82005,Stable Fold Surgery,BL5 3SF,Bolton,53.552405,-2.52343,7129
+P82008,Stonehill Medical Centre,BL4 9QZ,Bolton,53.543651,-2.402443,14482
+P82004,Swan Lane Medical Centre,BL3 6TL,Bolton,53.566961,-2.442389,9464
+P82018,The Alastair Ross Medical Practice,BL2 6NT,Bolton,53.58237,-2.384277,7558
+P82013,The Bolton Family Practice,BL3 6RN,Bolton,53.56564,-2.432441,3867
+P82001,The Dunstan Partnership,BL2 6NT,Bolton,53.58237,-2.384277,9925
+P82021,The Oaks Family Practice,BL1 8UP,Bolton,53.597502,-2.415224,6782
+P82011,Tonge Fold Health Centre,BL2 6DY,Bolton,53.579135,-2.40577,6956
+P82015,Unsworth Group Practice,BL5 3UB,Bolton,53.550474,-2.508554,20127
+P82634,Wyresdale Road Surgery,BL1 4DN,Bolton,53.581575,-2.452194,3897
+P83009,Blackford House Medical Centre,BL9 8QA,Bury,53.574203,-2.283415,7384
+P83001,Fairfax Group Practice,M25 1BT,Bury,53.533845,-2.283568,14017
+P83620,Garden City Medical Centre,BL0 9TN,Bury,53.629531,-2.330375,5551
+P83027,Greyland Medical Centre,M25 1NL,Bury,53.537682,-2.27617,1764
+P83621,Huntley Mount Medical Centre,BL9 6JA,Bury,53.600217,-2.278587,2595
+P83024,Knowsley Medical Centre,BL9 0ST,Bury,53.588515,-2.300612,4401
+P83623,Longfield Medical Practice,M25 1BT,Bury,53.533845,-2.283568,4506
+P83612,Mile Lane Health Centre,BL8 2JR,Bury,53.587829,-2.335247,5430
+P83010,Monarch Medical Centre,M26 2QZ,Bury,53.564213,-2.316821,3466
+P83021,Peel Gps,BL9 0SN,Bury,53.590325,-2.298978,9574
+P83007,Radcliffe Medical Practice,M26 2SP,Bury,53.560186,-2.323629,11453
+P83006,Ramsbottom Medical Practice,BL0 9DD,Bury,53.648796,-2.319286,7841
+P83603,Red Bank Group Practice,M26 2SP,Bury,53.560186,-2.323629,8809
+P83015,Ribblesdale Medical Practice,BL9 0SN,Bury,53.590325,-2.298978,7169
+Y02755,Rock Healthcare Limited,BL9 0NJ,Bury,53.595546,-2.288589,9225
+P83025,St Gabriel's Medical Centre,M25 0HT,Bury,53.520825,-2.265789,8665
+P83609,The Birches Medical Centre,M25 2GN,Bury,53.538377,-2.271089,3822
+P83608,The Elms Medical Centre,M45 7FD,Bury,53.553249,-2.295199,6172
+P83004,The Uplands Medical Practice,M45 8GH,Bury,53.548583,-2.295816,7585
+P83012,Tower Family Healthcare,BL8 4AD,Bury,53.614768,-2.341446,47624
+P83005,Townside Surgery,BL9 0SN,Bury,53.590325,-2.298978,4331
+P83011,Unsworth Medical Centre,BL9 8JR,Bury,53.560672,-2.273089,7384
+P83611,Walmersley Road Medical Practice,BL9 6DX,Bury,53.599894,-2.289556,4708
+P83605,Whittaker Lane Med Centre,M25 1EX,Bury,53.528486,-2.268658,7334
+P83017,Woodbank Surgery,BL8 1EG,Bury,53.605086,-2.3088,6970
+P84009,Ailsa Craig Medical Centre,M13 0YL,Manchester,53.454191,-2.208541,10315
+P84047,All Saints Medical Centre,M40 2JF,Manchester,53.501011,-2.181197,5995
+P84673,Ancoats Urban Village Medical Practice,M4 6EE,Manchester,53.482835,-2.219621,14471
+P84037,Ardwick Medical Practice,M13 9UJ,Manchester,53.470565,-2.224996,5157
+P84053,Ashcroft Surgery,M19 3BS,Manchester,53.445465,-2.191168,7361
+P84038,Ashville Surgery,M16 9RT,Manchester,53.452536,-2.268044,13466
+P84034,Barlow Medical Centre,M20 2RN,Manchester,53.413178,-2.231433,15892
+P84033,Beacon Medical Centre,M9 0FN,Manchester,53.534358,-2.219209,4322
+P84029,Benchill Medical Practice,M22 9UH,Manchester,53.386739,-2.255633,10388
+P84035,Bodey Medical Centre,M14 6WP,Manchester,53.440652,-2.214797,15919
+P84024,Bowland Medical Practice,M23 1JX,Manchester,53.393153,-2.285265,7724
+P84061,Brooklands Medical Practice,M23 9JH,Manchester,53.401062,-2.303847,5964
+P84611,Brunswick Medical Practice,M13 9UJ,Manchester,53.470565,-2.224996,7497
+Y02325,Charlestown Md,M9 7ED,Manchester,53.522656,-2.1869,5141
+P84046,Cheetham Hill Medical Centre,M8 8AU,Manchester,53.500835,-2.235844,20502
+P84068,Chorlton Family Practice,M21 9NJ,Manchester,53.44379,-2.279718,21229
+P84065,Church View Medical Centre,M9 4BE,Manchester,53.512058,-2.213619,4127
+Y02849,City Health Centre,M1 1PL,Manchester,53.482754,-2.242932,16466
+P84040,Conran Medical Centre,M9 5BH,Manchester,53.510563,-2.210656,7446
+P84669,Cornbrook Medical Practice,M15 4EA,Manchester,53.468158,-2.259872,18450
+P84041,Cornerstone Family Practice,M11 3AA,Manchester,53.474438,-2.195096,7477
+P84043,Cornishway Group Practice,M22 5RX,Manchester,53.379941,-2.265017,9098
+P84684,Crumpsall Medical Practice,M8 5RB,Manchester,53.517898,-2.229499,6402
+P84690,Dam Head Medical Centre,M9 7HD,Manchester,53.526155,-2.212318,2602
+P84066,David Medical Centre,M21 8HA,Manchester,53.431977,-2.268728,7350
+P84026,Dickenson Road Medical Centre,M13 0WQ,Manchester,53.456107,-2.202285,8942
+P84678,Didsbury Medical Centre - Dr Whitaker,M20 2ER,Manchester,53.429718,-2.249163,15212
+P84637,Dr Khan's Practice,M11 4EJ,Manchester,53.484324,-2.184155,2876
+P84032,Drs Hanif & Bannuru,M11 4EJ,Manchester,53.484324,-2.184155,5733
+P84051,Eastlands Medical Centre,M11 4EJ,Manchester,53.484324,-2.184155,5471
+P84639,Fallowfield Medical Centre,M14 6YL,Manchester,53.438839,-2.213508,2853
+P84605,Fernclough Surgery,M9 5RD,Manchester,53.505906,-2.216151,1924
+P84004,Five Oaks Family Practice,M11 3BB,Manchester,53.475706,-2.194469,8168
+P84042,Florence House Medical Practice,M11 1JG,Manchester,53.472591,-2.162034,10643
+P84028,Gorton Medical Centre,M18 8HE,Manchester,53.462189,-2.175881,10807
+Y02890,Hawthorn Mc,M14 6FS,Manchester,53.443016,-2.204602,5966
+P84067,Hazeldene Medical Centre,M40 3HD,Manchester,53.516203,-2.161371,9098
+P84022,Kingsway Medical Practice,M19 1UG,Manchester,53.420153,-2.212692,5918
+P84017,Ladybarn Group Practice,M20 4SS,Manchester,53.429939,-2.21396,12138
+P84016,Levenshulme Medical Practice,M19 3BX,Manchester,53.446368,-2.188523,8836
+P84059,Lime Square Medical Centre,M11 1DA,Manchester,53.473665,-2.1649,9055
+P84689,Manchester Integrative Medical Practice,M13 0RR,Manchester,53.4576,-2.201886,14060
+P84018,Mauldeth Medical Centre,M14 6SQ,Manchester,53.434839,-2.213428,3041
+P84050,Mount Road Surgery,M18 7BQ,Manchester,53.459826,-2.181398,7658
+Y01695,Mp Victoria Mill,M40 7LH,Manchester,53.489649,-2.21429,3877
+Y02960,New Bank Health,M12 4JE,Manchester,53.460139,-2.204383,5977
+P84030,New Collegiate Medical Centre,M8 0DA,Manchester,53.504394,-2.236075,13036
+P84064,New Islington Medical Centre,M4 6EE,Manchester,53.482835,-2.219621,13070
+P84070,Newton Heath Medical Centre,M40 2JF,Manchester,53.501011,-2.181197,8205
+P84012,Northenden Group Practice,M22 4DH,Manchester,53.406431,-2.265032,8046
+P84651,Northern Moor Medical Practice,M23 0PH,Manchester,53.408065,-2.28511,6275
+P84645,Park View Medical Centre,M8 4RF,Manchester,53.51852,-2.233303,5803
+P84644,Parkside Surgery,M12 5RU,Manchester,53.453205,-2.190842,6927
+P84020,Peel Hall Medical Centre,M22 5RX,Manchester,53.379941,-2.265017,9647
+P84056,Princess Road Surgery,M20 1BH,Manchester,53.44039,-2.243625,3987
+P84014,Rk Medical Practice,M22 9UH,Manchester,53.386739,-2.255633,5073
+Y02520,Simpson Medical Practice,M40 9NB,Manchester,53.514045,-2.198037,5231
+P84025,St George's Medical Centre,M40 5HP,Manchester,53.509682,-2.18903,7181
+P84023,Surrey Lodge Practice,M14 5BY,Manchester,53.458281,-2.218726,8771
+P84650,The Alexandra Practice,M16 8NG,Manchester,53.443142,-2.255745,6231
+P84630,The Arch Medical Practice,M15 5TJ,Manchester,53.467757,-2.249611,24625
+P84049,The Avenue Medical Centre,M9 6BA,Manchester,53.533194,-2.211674,11414
+P84010,The Borchardt Medical Centre,M20 1EB,Manchester,53.434307,-2.237795,9637
+P84683,The Doc's Surgery,M1 3LY,Manchester,53.476948,-2.238062,15766
+P84021,The Maples Medical Centre,M23 2SY,Manchester,53.384862,-2.286712,8907
+P84663,The Neville Family Centre,M9 8DX,Manchester,53.522831,-2.22111,5597
+P84045,The Park Medical Centre,M23 9AB,Manchester,53.401056,-2.28807,5790
+P84039,The Range Medical Centre,M16 8EE,Manchester,53.452326,-2.257065,14938
+P84072,The Robert Darbishire Practice,M14 5NP,Manchester,53.454635,-2.226162,36671
+P84635,The Whitswood Practice,M16 7AP,Manchester,53.455785,-2.253502,4914
+P84048,Tregenna Group Practice,M22 0EP,Manchester,53.370756,-2.256528,6750
+P84019,Valentine Medical Centre,M9 8PP,Manchester,53.515718,-2.21308,10372
+P84005,Vallance Medical,M13 9UJ,Manchester,53.470565,-2.224996,15604
+P84074,Wellfield Medical Centre,M8 9JT,Manchester,53.512561,-2.242017,10152
+P84052,West Gorton Medical Practice,M12 5JE,Manchester,53.467205,-2.203859,7664
+P84027,West Point Medical Centre,M19 2AF,Manchester,53.445994,-2.197585,8194
+P84054,Whitley Road Medical Centre,M40 7QH,Manchester,53.494946,-2.222698,6075
+P84071,Wilbraham Surgery,M21 0UF,Manchester,53.442335,-2.271518,4411
+P84679,Willowbank Surgery,M9 4WH,Manchester,53.509946,-2.208316,2230
+P84626,Wilmslow Road Surgery,M14 5LQ,Manchester,53.45217,-2.222821,4950
+P84665,Withington Medical Practice,M20 4BA,Manchester,53.430946,-2.228399,5193
+P84672,Woodlands Medical Practice,M23 9RL,Manchester,53.40664,-2.31213,3689
+P85015,Alexandra Group Med Pract,OL4 1YN,Oldham,53.537802,-2.095093,7050
+P85011,Ch Medical Practice,OL9 8NH,Oldham,53.533131,-2.145081,12427
+P85004,Chadderton Medical Practice,OL9 0LH,Oldham,53.545575,-2.14218,6449
+P85622,Glodwick Medical Practice,OL4 1YN,Oldham,53.537802,-2.095093,10782
+P85021,Greenbank Medical Practice,OL4 1BN,Oldham,53.537945,-2.096165,9316
+Y02753,Hill Top Surgery,OL8 2QD,Oldham,53.520126,-2.100755,6584
+Y02933,Hollinwood Medical Practice,OL8 3TR,Oldham,53.522114,-2.127652,9043
+P85014,Hopwood House Medical Practice,OL4 1JN,Oldham,53.542125,-2.095465,6545
+P85601,Jalal Practice,OL1 1NL,Oldham,53.54384,-2.116942,2900
+Y02827,John Street Medical Practice,OL8 1DF,Oldham,53.540449,-2.119272,4932
+P85615,Kapur Family Care,OL9 7AY,Oldham,53.53731,-2.130534,11792
+P85022,Lees Medical Practice,OL4 3BP,Oldham,53.540297,-2.074879,5238
+P85005,Leesbrook Surgery,OL4 3DG,Oldham,53.538807,-2.072658,9309
+Y02875,Lindley House Health Centre,OL1 1NL,Oldham,53.54384,-2.116942,4784
+P85605,Littletown Family Med Pract,OL8 4LR,Oldham,53.529153,-2.134296,7394
+P85018,Md Family Practice,OL9 7AY,Oldham,53.53731,-2.130534,4284
+P85610,Medlock Medical Practice,M35 0AD,Oldham,53.509855,-2.156748,7297
+P85606,Moorside Medical Practice,OL1 4JU,Oldham,53.561455,-2.076954,7219
+P85017,Oak Gables Medical Practice,OL2 8BF,Oldham,53.584419,-2.090183,8911
+P85007,Oldham Family Practice,OL1 1NL,Oldham,53.54384,-2.116942,3799
+P85012,Oldham Medical Services,OL8 3HF,Oldham,53.525357,-2.111235,5876
+P85608,Perkins Practice,OL1 1NL,Oldham,53.54384,-2.116942,2396
+P85026,Quayside Medical Practice,M35 0AD,Oldham,53.509855,-2.156748,15692
+P85019,Royton Medical Centre,OL2 5QL,Oldham,53.566464,-2.12611,7150
+P85016,Saddleworth Medical Practice,OL3 6AH,Oldham,53.548348,-2.004955,13899
+P85020,Springfield House,OL4 2RJ,Oldham,53.54893,-2.082712,6875
+P85002,St Mary's Medical Centre,OL1 3UL,Oldham,53.543642,-2.108552,6784
+P85003,The Chowdhury Practice,OL1 1NL,Oldham,53.54384,-2.116942,5862
+P85013,The Royton & Crompton Family Practice,OL2 6QW,Oldham,53.566109,-2.121594,20696
+P85614,Village Medical Practice,OL2 8BF,Oldham,53.584419,-2.090183,5448
+P85612,Werneth Medical Practice,OL9 7AY,Oldham,53.53731,-2.130534,3795
+P85010,Woodlands Medical Practice,OL9 0LH,Oldham,53.545575,-2.14218,13938
+P86006,Ashworth Street Surgery,OL12 6RT,Rochdale,53.619581,-2.16565,16817
+Y02718,Birtle View Medical Practice,OL10 4PW,Rochdale,53.595039,-2.227878,4910
+P86009,Castleton Health Centre,OL11 3HY,Rochdale,53.597049,-2.182984,10451
+P86014,Croft Shifa Health Centre,OL16 2UP,Rochdale,53.622652,-2.139598,7338
+P86614,Dr A Hamid,OL11 1DN,Rochdale,53.611678,-2.154253,4462
+P86002,Dr Gwd Bhima,OL11 1DN,Rochdale,53.611678,-2.154253,1932
+P86619,Dr Mb Ghafoor & Partners,OL11 1DN,Rochdale,53.611678,-2.154253,6415
+P86019,Durnford Medical Centre,M24 6DL,Rochdale,53.554054,-2.197031,9668
+P86003,Edenfield Road Surgery,OL11 5AQ,Rochdale,53.622297,-2.188672,10368
+P86606,Family Practice,M24 4EN,Rochdale,53.55473,-2.216356,4334
+P86602,Heady Hill Surgery,OL10 4RG,Rochdale,53.593673,-2.241619,3378
+P86013,Healey Surgery,OL12 0SN,Rochdale,53.633103,-2.162785,5797
+P86016,Heywood Health,OL10 3SD,Rochdale,53.587386,-2.239333,8284
+P86023,Hopwood Medical Centre,OL10 2BS,Rochdale,53.587159,-2.21205,9882
+P86017,Inspire Medical Centre,OL16 2UY,Rochdale,53.622762,-2.138252,4441
+Y02721,Kirkholt Medical Practice,OL11 2JG,Rochdale,53.593878,-2.156198,5283
+P86018,Littleborough Group Practice,OL15 8HF,Rochdale,53.643011,-2.103348,8452
+P86011,Longford Street Medical Centre,OL10 4NH,Rochdale,53.594275,-2.218522,8269
+P86008,Mark Street Surgery,OL12 9BE,Rochdale,53.624246,-2.144638,10130
+Y02795,Middleton Health Centre,M24 4EL,Rochdale,53.548259,-2.201049,5301
+P86001,Milnrow Village Practice,OL16 4JF,Rochdale,53.603292,-2.103839,8244
+P86021,Pennine Surgery,OL15 8HF,Rochdale,53.643011,-2.103348,3794
+P86004,Peterloo Medical Centre,M24 4DZ,Rochdale,53.546776,-2.206158,8993
+P86015,Rochdale Road Medical Centre,M24 2PU,Rochdale,53.556752,-2.195701,6125
+P86022,Stonefield Street Surgery,OL16 4JF,Rochdale,53.603292,-2.103839,8751
+P86609,The Dale Medical Practice,OL11 1DN,Rochdale,53.611678,-2.154253,2338
+P86026,The Dawes Family Practice,OL12 6RX,Rochdale,53.619473,-2.165423,7317
+Y00726,The Hive Health Centre,M24 2YJ,Rochdale,53.556846,-2.18767,5561
+P86010,The Junction Surgery,M24 2AU,Rochdale,53.541873,-2.174913,8478
+Y02720,The Kingsway Practice,OL16 4AT,Rochdale,53.612168,-2.135588,4842
+P86608,The Village Medical Ctr.,OL15 8AQ,Rochdale,53.642773,-2.097993,4180
+P86624,Trinity Medical Centre,OL15 8AR,Rochdale,53.642457,-2.099399,4232
+P86007,Wellfield Health Centre,OL11 1AD,Rochdale,53.607039,-2.147617,13613
+P86620,Windermere Surgery,M24 5WF,Rochdale,53.559845,-2.206056,2880
+P86012,Woodside Medical Centre,M24 5QL,Rochdale,53.556363,-2.213285,8805
+P86005,Yorkshire St Surgery,OL16 2DN,Rochdale,53.620462,-2.152214,6054
+P87657,(Irlam) Salford Care Ctrs Medical Practi,M44 6DP,Salford,53.449123,-2.417072,4468
+P87620,1/Monton Medical Practice,M30 8AR,Salford,53.491879,-2.356977,9243
+P87004,1/Salford Medical Practice,M6 5PP,Salford,53.487223,-2.294576,16766
+P87024,3/Springfield House Medical Practice,M30 8QD,Salford,53.480268,-2.362017,11298
+Y02622,Blackfriars,M3 6AF,Salford,53.484151,-2.254242,15704
+Y02625,Care Homes Medical Practice,M6 5FW,Salford,53.48872,-2.289025,1200
+P87649,Chapel Group Medical Centre,M44 6FE,Salford,53.44911,-2.418292,6053
+P87630,Cherry Medical Practice,M28 0BB,Salford,53.527408,-2.41855,3282
+P87634,Clarendon Surgery,M6 5FX,Salford,53.488361,-2.284742,11306
+P87613,Cleggs Lane Medical Practice/129,M38 9RS,Salford,53.534956,-2.419334,5187
+P87639,Cornerstone Medical Practice,M6 5QQ,Salford,53.483802,-2.296918,3933
+P87625,Dearden Avenue Medical Practice,M28 0BB,Salford,53.527408,-2.41855,2749
+P87654,Dr A Chaudhry & Dr I Jeet,M7 1RD,Salford,53.493606,-2.258805,10547
+P87624,Ellenbrook Medical Centre,M28 1PB,Salford,53.511202,-2.41355,5077
+P87027,Langworthy Medical Practice,M6 5WW,Salford,53.489371,-2.294772,18226
+P87661,Manchester Road East Medical Practice,M28 0BB,Salford,53.527408,-2.41855,2251
+P87022,Mocha Parade Medical Practice,M7 3SE,Salford,53.50229,-2.278111,2153
+P87026,Newbury Green Medical Practice,M7 4NX,Salford,53.506995,-2.26047,17001
+P87627,Orchard Medical Practice,M28 1LZ,Salford,53.502916,-2.420948,3407
+P87035,Ordsall Health Surgery,M5 3PH,Salford,53.473998,-2.28097,11285
+P87032,Orient Road Medical Practice,M6 8LE,Salford,53.494199,-2.325433,6580
+P87015,Pendleton Medical Centre,M6 5FX,Salford,53.488361,-2.284742,9578
+P87648,Reut Medical Practice,M7 4NX,Salford,53.506995,-2.26047,8541
+Y00445,Salford Primary Care Together,M28 0BB,Salford,53.527408,-2.41855,18610
+P87019,Silverdale Medical Practice,M27 8HP,Salford,53.518811,-2.331473,12170
+P87040,Sorrel Bank Medical Practice,M6 7HL,Salford,53.493361,-2.294814,7921
+P87020,St Andrews Medical Centre,M30 0NU,Salford,53.484892,-2.339618,15487
+P87028,The Gill Medical Practice,M28 3DR,Salford,53.524304,-2.398383,9892
+Y02767,The Height General Practice,M6 7NJ,Salford,53.500688,-2.308734,6890
+P87025,The Lakes Medical Practice,M27 4AF,Salford,53.509205,-2.333721,9909
+P87017,The Limes Medical Practice,M28 3AT,Salford,53.522959,-2.397525,4779
+P87610,The Mosslands Medical Practice,M44 5LH,Salford,53.437941,-2.432257,12295
+P87002,The Poplars Medical Practice,M27 0NA,Salford,53.51062,-2.341708,11428
+P87016,The Sides Medical Practice,M27 0EW,Salford,53.505945,-2.35423,14035
+P87658,The Willows Medical Practice,M5 5JR,Salford,53.485478,-2.309137,3497
+P87008,Walkden Medical Centre,M28 3AT,Salford,53.522959,-2.397525,8776
+P88014,Adshall Road Medical Prac,SK8 2JN,Stockport,53.390078,-2.191161,4799
+P88019,Alvanley Family Practice,SK6 1ND,Stockport,53.426306,-2.09966,5338
+P88625,Archwood Medical Practice,SK6 1ND,Stockport,53.426306,-2.09966,7583
+P88012,Beech House Medical Pract,SK7 4QR,Stockport,53.379423,-2.118146,7744
+P88031,Bracondale Medical Centre,SK2 6EQ,Stockport,53.394015,-2.147088,5843
+P88016,Bramhall & Shaw Heath Medical Group,SK7 3EP,Stockport,53.376054,-2.162343,13094
+P88015,Bramhall Health Centre,SK7 2DY,Stockport,53.360143,-2.163049,12208
+P88044,Bredbury Medical Centre,SK6 2AH,Stockport,53.422931,-2.114052,6416
+P88043,Brinnington Surgery,SK5 8BS,Stockport,53.427667,-2.132365,9361
+P88013,Caritas General Practice Partnership,SK3 0RQ,Stockport,53.400391,-2.194606,12039
+P88017,Chadsfield Medical Practice,SK6 4QR,Stockport,53.415015,-2.089929,6509
+P88007,Cheadle Hulme Medical Group,SK8 6LU,Stockport,53.366492,-2.191356,14743
+P88020,Cheadle Medical Practice,SK8 1BH,Stockport,53.393761,-2.213539,11967
+P88005,Family Surgery,SK5 6RN,Stockport,53.44592,-2.156963,11249
+P88042,Finney Lane Surgery,SK8 3JD,Stockport,53.369894,-2.229275,6838
+P88024,Gatley Medical Centre,SK8 4DG,Stockport,53.39381,-2.235344,10233
+P88023,Heald Green Health Centre 2,SK8 3JD,Stockport,53.369894,-2.229275,7436
+P88008,Heaton Mersey Med.Pract.,SK4 3BT,Stockport,53.412535,-2.205117,8466
+P88026,Heaton Moor Medical Group,SK4 4NX,Stockport,53.424835,-2.180391,54460
+P88011,Heaton Norris Medical Practice,SK4 1JX,Stockport,53.416548,-2.167929,10536
+P88623,High Lane Medical Centre,SK6 8DR,Stockport,53.364995,-2.075293,7657
+P88025,Hulme Hall Medical Group,SK8 6LU,Stockport,53.366492,-2.191356,10105
+P88003,Manor Medical Practice,SK2 5AR,Stockport,53.403483,-2.136712,9892
+P88002,Marple Bridge Surgery,SK6 5AA,Stockport,53.40061,-2.053322,6285
+P88006,Marple Cottage Surgery,SK6 6BW,Stockport,53.392741,-2.061041,11462
+P88021,Marple Medical Practice,SK6 6AB,Stockport,53.39495,-2.064954,6744
+P88018,Park View Group Practice,SK5 6ET,Stockport,53.445493,-2.160575,9992
+P88606,Springfield Surgery,SK7 4AA,Stockport,53.382114,-2.122934,5723
+P88632,Stockport Medical Group,SK3 9NX,Stockport,53.40289,-2.177787,17777
+P88041,The Village Surgery,SK7 2DN,Stockport,53.359196,-2.165224,8669
+P88615,Vernon Park Surgery,SK1 2EX,Stockport,53.41846,-2.142839,3455
+P88009,Woodley Village Surgery,SK6 1ND,Stockport,53.426306,-2.09966,2970
+P89003,Albion Medical Practice,OL6 6HF,Tameside,53.48962,-2.088476,9588
+Y02586,Ashton GP Service,OL6 7SR,Tameside,53.485827,-2.099981,5069
+P89008,Ashton Medical Group,OL6 6EW,Tameside,53.489521,-2.088807,16676
+P89004,Awburn House Medical Practice,SK14 6LA,Tameside,53.458121,-2.010999,6076
+P89012,Clarendon Medical Centre,SK14 2AQ,Tameside,53.452657,-2.079951,6663
+P89018,Denton Medical Practice,M34 3JE,Tameside,53.459953,-2.115523,8516
+P89016,Donneybrook Medical Centre,SK14 2AH,Tameside,53.452647,-2.080237,7747
+Y02663,Droylsden Medical Practice,M43 7NP,Tameside,53.487182,-2.145663,4496
+P89021,Dukinfield Medical Practice,SK16 4DB,Tameside,53.476555,-2.083417,11129
+P89011,Gordon Street Medical Centre,OL6 6NE,Tameside,53.492926,-2.078052,4879
+P89026,Grosvenor Medical Centre,SK15 1RZ,Tameside,53.481468,-2.059105,6168
+Y02713,Guide Bridge Medical Practice,M34 5HY,Tameside,53.471605,-2.11328,4330
+P89013,Hattersley Group Practice,SK14 3EH,Tameside,53.450245,-2.027425,4852
+P89014,Haughton Thornley Medical Centres,SK14 1JY,Tameside,53.446763,-2.076115,12536
+P89020,Ht Practice,OL7 0NW,Tameside,53.478322,-2.110496,7236
+P89022,King Street Medical Centre,SK16 4JZ,Tameside,53.478606,-2.093456,3172
+P89005,Lockside Medical Centre,SK15 2PT,Tameside,53.484961,-2.046285,8296
+P89029,Market Street Medical Practice,M43 6DE,Tameside,53.478958,-2.145619,7990
+P89010,Medlock Vale Medical Practice,M43 7BW,Tameside,53.479078,-2.142501,7414
+Y02936,Millbrook Medical Practice,SK15 3BJ,Tameside,53.492282,-2.03428,3443
+P89015,Millgate Healthcare Partnership,M34 2AJ,Tameside,53.455618,-2.118463,20660
+P89612,Mossley Medical Practice,OL5 9AB,Tameside,53.51405,-2.040631,2199
+P89006,Pennine Medical Centre,OL5 9AJ,Tameside,53.515354,-2.040964,11048
+P89618,Pike Medical Practice,OL5 0HE,Tameside,53.517878,-2.045641,3299
+P89023,St. Andrew's House Surgery,SK15 2AU,Tameside,53.484668,-2.059094,5941
+P89609,Stamford House,OL6 9QH,Tameside,53.493663,-2.078641,5205
+P89007,Staveleigh Medical Centre,SK15 2AE,Tameside,53.484587,-2.05825,8298
+P89002,The Brooke Surgery,SK14 1AT,Tameside,53.452152,-2.081214,20322
+P89602,The Smithy Surgery,SK14 8LJ,Tameside,53.461079,-1.995802,3564
+P89025,Town Hall Surgery,SK16 4LD,Tameside,53.47839,-2.092973,2715
+P89613,Waterloo Medical Centre,OL7 9EJ,Tameside,53.498794,-2.103916,3912
+P89030,West End Medical Centre,OL7 0LH,Tameside,53.48085,-2.107519,3703
+P91004,Altrincham Medical Practice,WA14 2DD,Trafford,53.384527,-2.351613,8269
+P91603,Barrington Medical Centre,WA14 1PF,Trafford,53.387183,-2.352958,7668
+P91017,Bodmin Road Health Centre,M33 5JH,Trafford,53.428139,-2.351718,8662
+P91013,Boundary House Medical Centre,M33 2RH,Trafford,53.415652,-2.288937,11035
+P91035,Conway Road Medical Practice,M33 2TB,Trafford,53.417889,-2.303562,13654
+P91009,Davyhulme Medical Centre,M41 7WJ,Trafford,53.459499,-2.366781,10616
+P91018,Delamere Medical Practice,M32 0DF,Trafford,53.450859,-2.30738,14328
+P91617,Family Surgery,WA14 1LL,Trafford,53.39621,-2.346055,2226
+P91021,Firsway Health Centre,M33 4BR,Trafford,53.421305,-2.355468,15191
+P91029,Flixton Road Medical Centre,M41 5BG,Trafford,53.448267,-2.362664,11484
+P91020,Limelight Health And Wellbeing Hub,M16 9NW,Trafford,53.461412,-2.26197,8589
+P91627,Lostock Medical Centre,M32 9PA,Trafford,53.45464,-2.32852,8563
+P91629,North Trafford Group Practice,M32 0PA,Trafford,53.453953,-2.299421,14967
+P91003,Park Medical Practice,WA15 7XR,Trafford,53.398559,-2.315695,7594
+P91019,Partington Central Surgery,M31 4FL,Trafford,53.417784,-2.42617,3930
+P91026,Partington Family Practice,M31 4FL,Trafford,53.417784,-2.42617,6694
+P91012,Primrose Surgery,M41 7AB,Trafford,53.456175,-2.35731,7645
+P91631,Riddings Family Health Centre,WA15 6BP,Trafford,53.40444,-2.331292,3776
+P91008,Shay Lane Medical Centre (Kelman),WA15 8NZ,Trafford,53.372205,-2.315559,6063
+P91011,Shay Lane Medical Centre (Patel),WA15 8NZ,Trafford,53.372205,-2.315559,5303
+P91604,St Johns Medical Centre,WA14 1PF,Trafford,53.387183,-2.352958,16022
+P91007,Timperley Health Centre (Westwood),WA15 6PH,Trafford,53.397244,-2.323566,6257
+P91006,Urmston Group Practice,M41 8AA,Trafford,53.452491,-2.394066,12968
+P91623,Village Surgery,WA15 6PH,Trafford,53.397244,-2.323566,7827
+P91014,Washway Road Medical Centre,M33 7SS,Trafford,53.422417,-2.328392,15725
+P91016,West Timperley Medical Centre,WA14 5PF,Trafford,53.402715,-2.353117,9233
+P92041,Ashton Medical Centre,WN4 9SU,Wigan,53.494807,-2.642856,8151
+P92015,Aspull Surgery,WN2 1XH,Wigan,53.569614,-2.586036,6214
+P92637,Astley General Practice,M29 7BY,Wigan,53.500432,-2.458265,4417
+P92633,Bee Fold Medical Centre,M46 0BD,Wigan,53.521389,-2.499758,3813
+P92010,Beech Hill Medical Practice,WN6 7PD,Wigan,53.555669,-2.644351,11165
+P92605,Boothstown Medical Centre,M29 8RZ,Wigan,53.51096,-2.431266,7915
+P92008,Bradshaw Medical Centre,WN5 0AB,Wigan,53.537904,-2.688594,8675
+P92002,Braithwaite Rd Surgery,WA3 2HY,Wigan,53.477428,-2.574985,4976
+P92023,Brookmill Medical Centre,WN7 2RB,Wigan,53.496457,-2.509579,8480
+P92034,Bryn Cross Surgery,WN4 0AR,Wigan,53.500913,-2.647441,5410
+Y02378,Bryn Street Surgery,WN4 9AZ,Wigan,53.487546,-2.639264,6323
+P92006,Dr Ahmad & Ptnrs,WN2 5NG,Wigan,53.522295,-2.595924,5978
+P92042,Dr Kk Chan & Partners,M46 9DE,Wigan,53.524202,-2.489022,8763
+P92030,Dr Seabrook,WN1 2AZ,Wigan,53.551445,-2.632499,4128
+P92004,Dr Tun & Partners,WN2 3HQ,Wigan,53.532117,-2.583571,6850
+P92646,Dr Vardhan's Surgery,M29 7HG,Wigan,53.500786,-2.447912,3547
+P92635,Dr Vasanth,M46 0LE,Wigan,53.527505,-2.500811,1693
+P92028,Elliott Street Surgery,M29 8FL,Wigan,53.514151,-2.469211,4677
+P92639,Family Medical Practice,WA3 3GS,Wigan,53.47988,-2.595496,3058
+P92602,Foxleigh Family Surgery,WN7 2PE,Wigan,53.493535,-2.511926,2302
+P92630,Golborne Surgery,WA3 3GS,Wigan,53.47988,-2.595496,2942
+P92607,Grasmere Surgery,WN7 1HR,Wigan,53.503236,-2.511455,7490
+P92012,High Street Surgery,WA3 3GS,Wigan,53.47988,-2.595496,4478
+P92620,Ince Surgery,WN3 4NW,Wigan,53.534937,-2.614585,8231
+P92024,Kumar Family Practice,WN3 5HL,Wigan,53.529408,-2.643772,5194
+Y02322,Leigh Family Practice,WN7 2PE,Wigan,53.493535,-2.511926,10010
+Y02886,Leigh Sports Village,WN7 4JY,Wigan,53.489469,-2.531078,4772
+Y00050,Lilford & Pennington Park Surgery,WN7 2PE,Wigan,53.493535,-2.511926,6941
+P92026,Longshoot Medical Practice,WN1 3NH,Wigan,53.549685,-2.620126,7097
+P92651,Lowton & Platt Bridge Surgery,WA3 2AQ,Wigan,53.471912,-2.561186,5662
+Y02885,Marsh Green Medical Practice,WN5 0QL,Wigan,53.549233,-2.667301,4542
+P92642,Marus Bridge Practice,WN3 5HL,Wigan,53.529408,-2.643772,5388
+P92626,Meadowview Surgery,M46 0LE,Wigan,53.527505,-2.500811,6779
+P92001,Medicentre,WN4 9AZ,Wigan,53.487546,-2.639264,5653
+P92634,Mesnes View Surgery,WN1 1ST,Wigan,53.550822,-2.633048,4748
+P92021,Newtown Medical Practice,WN5 9QX,Wigan,53.538479,-2.669697,6037
+P92007,Old Henry Street Med Ctr,WN7 2PG,Wigan,53.493535,-2.511926,5956
+P92019,Pemberton Surgery,WN5 9QX,Wigan,53.538479,-2.669697,10179
+P92016,Pennygate Medical Centre,WN2 2QG,Wigan,53.540018,-2.57627,19323
+P92031,Platt House Surgery,WN2 5NG,Wigan,53.522295,-2.595924,4926
+Y02321,Poplar Street Surgery,M29 8AX,Wigan,53.516732,-2.468998,5690
+P92621,Premier Health Team,WN7 2PE,Wigan,53.493535,-2.511926,4449
+Y02274,Rivington Way Surgery,WN3 4NW,Wigan,53.534937,-2.614585,3785
+P92038,Saxena L,WN3 6JN,Wigan,53.521306,-2.668959,3236
+P92017,Shevington Surgery,WN6 8ET,Wigan,53.574057,-2.69942,13804
+P92020,Sivakumar & Partner,M29 7BS,Wigan,53.500119,-2.455593,4987
+P92648,Slag Lane Mc,WA3 2EZ,Wigan,53.478584,-2.575633,6098
+P92647,South Wigan Medical Practice,WN3 5HL,Wigan,53.529408,-2.643772,6515
+P92014,Standish Medical Practice,WN6 0HD,Wigan,53.584471,-2.660453,12750
+P92011,Sullivan Way Surgery,WN1 3TB,Wigan,53.549169,-2.622533,7703
+P92615,The Avenue Surgery,WN7 1HR,Wigan,53.503236,-2.511455,4806
+P92003,The Dicconson Group Practice,WN6 7LB,Wigan,53.549482,-2.644891,9478
+P92033,"The Surgery, Tyldesley",M29 8AL,Wigan,53.514626,-2.469684,4638
+P92029,Westleigh Medical Practice,WN7 5JE,Wigan,53.510867,-2.526023,4380
+Y07697,Wigan Borough Specialist Services,WN3 6PR,Wigan,53.528915,-2.658337,150
+P92005,Zaman,WN3 5HL,Wigan,53.529408,-2.643772,4332

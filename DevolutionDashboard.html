@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tfl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='white' stroke='%231E2330' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Hammersmith+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="portfolio/portfolio.css">
   <title>UK devolution dashboard | Ibrahim Al Jahwari</title>
@@ -28,7 +28,7 @@
 <main id="main" class="wrap">
   <div class="pagehead">
     <h1>UK devolution dashboard</h1>
-    <p class="intro">Long-term sickness as a reason for being out of work, in the three devolved nations, England and London, with the UK for comparison. PP434 coding challenge 6: <a href="portfolio.html#cc6">back to the portfolio</a>.</p>
+    <p class="intro"><a href="portfolio.html#cc6">Back to the portfolio</a></p>
   </div>
 
   <div class="controls">
@@ -75,7 +75,7 @@
     {slug: "scotland", name: "Scotland", note: "Scottish Parliament since 1999"},
     {slug: "wales", name: "Wales", note: "Senedd (Welsh Parliament) since 1999"},
     {slug: "northern_ireland", name: "Northern Ireland", note: "Northern Ireland Assembly since 1998"},
-    {slug: "england", name: "England", note: "No parliament of its own; combined-authority mayors since 2017"},
+    {slug: "england", name: "England", note: "Combined-authority mayors since 2017"},
     {slug: "london", name: "London", note: "Greater London Authority since 2000"},
     {slug: "united_kingdom", name: "United Kingdom", note: "Whole of the UK"}
   ];
@@ -92,18 +92,18 @@
 
   function makeSpec(s, compareSlug) {
     const layers = [
-      {data: {values: pandemic}, mark: {type: "rect", color: "#EEEFF2"},
+      {data: {values: pandemic}, mark: {type: "rect", color: "#EEF0F4"},
        encoding: {x: {field: "start", type: "temporal"}, x2: {field: "end"}}}
     ];
     if (compareSlug !== "none" && compareSlug !== s.slug) {
-      layers.push({data: dataFor(compareSlug), mark: {type: "line", color: "#B9BDC6", strokeWidth: 1.6},
+      layers.push({data: dataFor(compareSlug), mark: {type: "line", color: "#B6BAC5", strokeWidth: 1.6},
                    encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"}}});
     }
-    layers.push({data: dataFor(s.slug), mark: {type: "line", color: "#8E3A93", strokeWidth: 2.2},
+    layers.push({data: dataFor(s.slug), mark: {type: "line", color: "#0019A8", strokeWidth: 2.2},
                  encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"},
-                            tooltip: [{field: "period", title: "12 months to"}, {field: "value", title: s.name + " (%)", format: ".1f"}]}});
+                            tooltip: [{field: "period", title: "Period"}, {field: "value", title: s.name + " (%)", format: ".1f"}]}});
     layers.push({data: dataFor(s.slug), transform: latest,
-                 mark: {type: "text", align: "left", dx: 4, fontSize: 11, fontWeight: 700, color: "#8E3A93"},
+                 mark: {type: "text", align: "left", dx: 4, fontSize: 11, fontWeight: 700, color: "#0019A8"},
                  encoding: {x: {field: "date", type: "temporal"}, y: {field: "value", type: "quantitative"},
                             text: {field: "value", type: "quantitative", format: ".0f"}}});
     layers.push({data: dataFor(s.slug), transform: latest,
@@ -116,9 +116,10 @@
       width: "container", height: 170,
       config: {background: "white", view: {stroke: "transparent"},
                font: "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
-               title: {anchor: "start", fontSize: 15, fontWeight: 700, color: "#1E2330", subtitleColor: "#5B6272",
+               title: {anchor: "start", font: "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif", fontSize: 18, fontWeight: "normal",
+                       subtitleFont: "Atkinson Hyperlegible, system-ui, sans-serif", color: "#1A1F36", subtitleColor: "#5B6272",
                        subtitleFontSize: 10.5, subtitleFontStyle: "italic", offset: 8},
-               axis: {labelColor: "#5B6272", gridColor: "#E2E4E9", domainColor: "#B9BDC6", tickColor: "#B9BDC6", labelFontSize: 10.5}},
+               axis: {labelColor: "#5B6272", gridColor: "#E2E4E9", domainColor: "#B6BAC5", tickColor: "#B6BAC5", labelFontSize: 10.5}},
       encoding: {
         x: {type: "temporal", title: null, axis: {format: "%Y", tickCount: 4, grid: false}},
         y: {type: "quantitative", title: null, scale: {domain: [0, 50]}, axis: {labelExpr: "datum.label + '%'", values: [0, 10, 20, 30, 40, 50]}}

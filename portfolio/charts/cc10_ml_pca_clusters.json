@@ -5,7 +5,7 @@
     "text": "Six kinds of electricity system: k-means clusters, 2024",
     "subtitle": [
       "109 countries placed by the first two principal components of their electricity mix. Bubble size: total generation.",
-      "PC1 rises with wind, bioenergy and other renewables; PC2 rises with hydro and falls with gas. Source: Our World in Data",
+      "PC1 rises with wind, bioenergy and solar; PC2 rises with hydro and falls with gas. Source: Our World in Data",
       ""
     ]
   },
@@ -17,22 +17,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -52,7 +54,7 @@
     "x": {
       "field": "pc1",
       "type": "quantitative",
-      "title": "PC1 (28% of variance)",
+      "title": "PC1 (23% of variance)",
       "axis": {
         "grid": false
       }
@@ -60,7 +62,7 @@
     "y": {
       "field": "pc2",
       "type": "quantitative",
-      "title": "PC2 (17% of variance)"
+      "title": "PC2 (18% of variance)"
     }
   },
   "layer": [
@@ -92,17 +94,17 @@
               "Coal and gas",
               "Gas-dominated",
               "Oil-dominated",
-              "Mixed: gas, nuclear, hydro",
+              "Mixed: hydro, wind, nuclear",
               "Hydro-dominated",
-              "Wind and other renewables"
+              "Hydro and other renewables"
             ],
             "range": [
               "#5B6272",
-              "#D2601A",
-              "#9C6B30",
-              "#8E3A93",
-              "#2F6DB5",
-              "#2E9C7A"
+              "#DC241F",
+              "#B36305",
+              "#9B0056",
+              "#0019A8",
+              "#00782A"
             ]
           },
           "legend": {
@@ -182,7 +184,7 @@
               "Norway",
               "Russia",
               "Denmark",
-              "Saudi Arabia"
+              "Saudi Arabia", "Germany", "New Zealand"
             ]
           }
         }
@@ -192,14 +194,46 @@
         "align": "left",
         "dx": 7,
         "dy": -6,
-        "fontSize": 10.5
+        "fontSize": 10.5,
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "color": "white"
       },
       "encoding": {
         "text": {
           "field": "country"
-        },
-        "color": {
-          "value": "#5B6272"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": {
+            "field": "country",
+            "oneOf": [
+              "China",
+              "United States",
+              "France",
+              "Norway",
+              "Russia",
+              "Denmark",
+              "Saudi Arabia", "Germany", "New Zealand"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -6,
+        "fontSize": 10.5,
+        "color": "#1A1F36"
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
         }
       }
     },
@@ -216,7 +250,31 @@
         "dy": -7,
         "fontSize": 11.5,
         "fontWeight": "bold",
-        "color": "#1E2330"
+        "color": "white",
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "text": {
+          "field": "country"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.country == 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "dy": -7,
+        "fontSize": 11.5,
+        "fontWeight": "bold",
+        "color": "#1A1F36"
       },
       "encoding": {
         "text": {

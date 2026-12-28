@@ -1,15 +1,15 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "UK CPI inflation since October 2016 against the 2% target, with peak and latest values labelled",
+  "description": "UK CPI inflation since 1989 against the 2% target, with major shocks marked and peak and latest values labelled",
   "title": {
-    "text": "UK inflation against the 2% target, 2016–2026",
+    "text": "UK inflation against the 2% target, 1989–2026",
     "subtitle": [
       "CPI, % change on a year earlier, monthly. Source: ONS (series D7G7)",
       ""
     ]
   },
   "width": 380,
-  "height": 230,
+  "height": 260,
   "config": {
     "background": "white",
     "view": {
@@ -18,22 +18,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -49,24 +51,187 @@
     },
     "url": "portfolio/data/cc4_cpi_d7g7.csv"
   },
-  "transform": [
-    {
-      "filter": "datum.date >= utc(2016, 9, 1)"
-    }
-  ],
   "encoding": {
     "x": {
       "field": "date",
       "type": "temporal",
       "title": null,
+      "scale": {
+        "domain": [
+          {
+            "year": 1989
+          },
+          {
+            "year": 2026,
+            "month": 12
+          }
+        ]
+      },
       "axis": {
         "format": "%Y",
-        "tickCount": 6,
+        "tickCount": 8,
         "grid": false
       }
     }
   },
   "layer": [
+    {
+      "data": {
+        "values": [
+          {
+            "date": "1992-09-16",
+            "t": "ERM exit",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2008-09-15",
+            "t": "2008 crash",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2016-06-23",
+            "t": "Brexit vote",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2020-03-23",
+            "t": "Covid",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2022-02-24",
+            "t": "Ukraine war",
+            "y0": -1,
+            "y1": 12.2
+          }
+        ]
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          2,
+          3
+        ],
+        "color": "#8A909E"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": {
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              -1,
+              16
+            ],
+            "nice": false
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          },
+          "field": "y0"
+        },
+        "y2": {
+          "field": "y1"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "date": "1992-09-16",
+            "t": "ERM exit",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2008-09-15",
+            "t": "2008 crash",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2016-06-23",
+            "t": "Brexit vote",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2020-03-23",
+            "t": "Covid",
+            "y0": -1,
+            "y1": 12.2
+          },
+          {
+            "date": "2022-02-24",
+            "t": "Ukraine war",
+            "y0": -1,
+            "y1": 12.2
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "angle": 270,
+        "align": "left",
+        "baseline": "middle",
+        "dx": 3,
+        "fontSize": 10,
+        "color": "#5B6272"
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal"
+        },
+        "y": {
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              -1,
+              16
+            ],
+            "nice": false
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          },
+          "field": "y1"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
     {
       "transform": [
         {
@@ -80,19 +245,19 @@
       ],
       "mark": {
         "type": "area",
-        "color": "#D2601A",
-        "opacity": 0.12
+        "color": "#DC241F",
+        "opacity": 0.15
       },
       "encoding": {
         "y": {
-          "field": "target",
           "type": "quantitative",
           "title": null,
           "scale": {
             "domain": [
-              0,
-              12
-            ]
+              -1,
+              16
+            ],
+            "nice": false
           },
           "axis": {
             "labelExpr": "datum.label + '%'",
@@ -106,7 +271,8 @@
               12
             ],
             "labelOverlap": false
-          }
+          },
+          "field": "target"
         },
         "y2": {
           "field": "upper"
@@ -114,21 +280,29 @@
       }
     },
     {
+      "data": {
+        "values": [
+          {
+            "y": 2
+          }
+        ]
+      },
       "mark": {
-        "type": "line",
-        "color": "#D2601A",
-        "strokeWidth": 2.4
+        "type": "rule",
+        "strokeWidth": 1.8,
+        "color": "#1A1F36"
       },
       "encoding": {
+        "x": null,
         "y": {
-          "field": "cpi",
           "type": "quantitative",
           "title": null,
           "scale": {
             "domain": [
-              0,
-              12
-            ]
+              -1,
+              16
+            ],
+            "nice": false
           },
           "axis": {
             "labelExpr": "datum.label + '%'",
@@ -142,7 +316,42 @@
               12
             ],
             "labelOverlap": false
-          }
+          },
+          "field": "y"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "color": "#DC241F",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              -1,
+              16
+            ],
+            "nice": false
+          },
+          "axis": {
+            "labelExpr": "datum.label + '%'",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ],
+            "labelOverlap": false
+          },
+          "field": "cpi"
         },
         "tooltip": [
           {
@@ -162,51 +371,8 @@
       "data": {
         "values": [
           {
-            "y": 2
-          }
-        ]
-      },
-      "mark": {
-        "type": "rule",
-        "strokeDash": [
-          4,
-          3
-        ],
-        "color": "#5B6272"
-      },
-      "encoding": {
-        "y": {
-          "field": "y",
-          "type": "quantitative",
-          "axis": {
-            "labelExpr": "datum.label + '%'",
-            "values": [
-              0,
-              2,
-              4,
-              6,
-              8,
-              10,
-              12
-            ],
-            "labelOverlap": false
-          },
-          "title": null,
-          "scale": {
-            "domain": [
-              0,
-              12
-            ]
-          }
-        }
-      }
-    },
-    {
-      "data": {
-        "values": [
-          {
             "y": 2,
-            "date": "2019-11-15",
+            "date": "1998-01-01",
             "t": "2% target"
           }
         ]
@@ -214,9 +380,10 @@
       "mark": {
         "type": "text",
         "align": "left",
-        "dy": -7,
-        "fontSize": 10.5,
-        "color": "#5B6272"
+        "dy": -8,
+        "fontSize": 11,
+        "fontWeight": 700,
+        "color": "#1A1F36"
       },
       "encoding": {
         "x": {
@@ -224,8 +391,15 @@
           "type": "temporal"
         },
         "y": {
-          "field": "y",
           "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              -1,
+              16
+            ],
+            "nice": false
+          },
           "axis": {
             "labelExpr": "datum.label + '%'",
             "values": [
@@ -239,13 +413,7 @@
             ],
             "labelOverlap": false
           },
-          "title": null,
-          "scale": {
-            "domain": [
-              0,
-              12
-            ]
-          }
+          "field": "y"
         },
         "text": {
           "field": "t"
@@ -255,10 +423,19 @@
     {
       "transform": [
         {
-          "filter": "(utcyear(datum.date) == 2022 && utcmonth(datum.date) == 9) || (utcyear(datum.date) == 2026 && utcmonth(datum.date) == 9)"
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "date",
+              "as": "last"
+            }
+          ]
         },
         {
-          "calculate": "utcyear(datum.date) == 2022 ? 'Peak: ' + format(datum.cpi, '.1f') + '% (Oct 2022)' : format(datum.cpi, '.1f') + '% (Oct 2026)'",
+          "filter": "utcyear(datum.date) == 2022 && utcmonth(datum.date) == 9"
+        },
+        {
+          "calculate": "'Peak: ' + format(datum.cpi, '.1f') + '%|' + utcFormat(datum.date, '%b %Y')",
           "as": "label"
         }
       ],
@@ -267,13 +444,21 @@
           "mark": {
             "type": "point",
             "filled": true,
-            "size": 40,
-            "color": "#D2601A"
+            "size": 45,
+            "color": "#DC241F",
+            "opacity": 1
           },
           "encoding": {
             "y": {
-              "field": "cpi",
               "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [
+                  -1,
+                  16
+                ],
+                "nice": false
+              },
               "axis": {
                 "labelExpr": "datum.label + '%'",
                 "values": [
@@ -287,30 +472,32 @@
                 ],
                 "labelOverlap": false
               },
-              "title": null,
-              "scale": {
-                "domain": [
-                  0,
-                  12
-                ]
-              }
+              "field": "cpi"
             }
           }
         },
         {
           "mark": {
             "type": "text",
-            "align": "right",
-            "dx": -6,
-            "dy": -8,
+            "align": "left",
+            "dx": 7,
+            "dy": 0,
             "fontSize": 11,
             "fontWeight": 700,
-            "color": "#1E2330"
+            "color": "#1A1F36",
+            "lineBreak": "|"
           },
           "encoding": {
             "y": {
-              "field": "cpi",
               "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [
+                  -1,
+                  16
+                ],
+                "nice": false
+              },
               "axis": {
                 "labelExpr": "datum.label + '%'",
                 "values": [
@@ -324,13 +511,107 @@
                 ],
                 "labelOverlap": false
               },
+              "field": "cpi"
+            },
+            "text": {
+              "field": "label"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "transform": [
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "date",
+              "as": "last"
+            }
+          ]
+        },
+        {
+          "filter": "time(datum.date) == time(datum.last)"
+        },
+        {
+          "calculate": "format(datum.cpi, '.1f') + '%|' + utcFormat(datum.date, '%b %Y')",
+          "as": "label"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 45,
+            "color": "#DC241F",
+            "opacity": 1
+          },
+          "encoding": {
+            "y": {
+              "type": "quantitative",
               "title": null,
               "scale": {
                 "domain": [
+                  -1,
+                  16
+                ],
+                "nice": false
+              },
+              "axis": {
+                "labelExpr": "datum.label + '%'",
+                "values": [
                   0,
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
                   12
-                ]
-              }
+                ],
+                "labelOverlap": false
+              },
+              "field": "cpi"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "dx": 7,
+            "dy": -3,
+            "fontSize": 11,
+            "fontWeight": 700,
+            "color": "#1A1F36",
+            "lineBreak": "|"
+          },
+          "encoding": {
+            "y": {
+              "type": "quantitative",
+              "title": null,
+              "scale": {
+                "domain": [
+                  -1,
+                  16
+                ],
+                "nice": false
+              },
+              "axis": {
+                "labelExpr": "datum.label + '%'",
+                "values": [
+                  0,
+                  2,
+                  4,
+                  6,
+                  8,
+                  10,
+                  12
+                ],
+                "labelOverlap": false
+              },
+              "field": "cpi"
             },
             "text": {
               "field": "label"

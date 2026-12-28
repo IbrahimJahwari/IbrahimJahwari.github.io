@@ -64,15 +64,15 @@
     <h2>Tools</h2>
     <p class="prose" data-wc="prose">Crowding is TfL’s Wi-Fi-based index, measured against each station’s own busiest level since July 2019, so levels cannot be compared across stations. So I rescale each weekly pattern so its busiest quarter-hour is 100 (for the network, Tuesday/Wednesday 08:45-09:00). Supply is the number of trains with a live arrival prediction. Wait is the time until the next one.</p>
     <p class="prose" data-wc="prose">‘Expected crowding’ is the station’s median reading from other days of the same type, using the same quarter-hour and the quarter-hours just before and after. ‘Excess crowding’ is then constructed as the actual minus expected crowding. I then flag a station as ‘strained’ when the relative deviation exceeds twice a robust estimate of the station’s usual variation for that part of the day. A moment counts as ‘strained’ when excess exceeds two robust standard deviations of that station's usual variation.</p>
-    <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many other started sporadically reporting false “0” crowding. I treated 18,570 suspect zero readings as missing and excluded crowding readings from 318 affected quarter-hours. This is a conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak strains are mainly between 30 October-17 November (the pre-feed fault period).</p>
+    <p class="prose" data-wc="prose">The biggest challenge was a TfL API feed fault from 18 November onwards. About 89 stations stopped reporting and many others started sporadically reporting false “0” crowding. I treated 18,570 suspect zero readings as missing and excluded crowding readings from 318 affected quarter-hours. This is a conservative cleaning approach to make sure I never over-exaggerate peak crowding. Hence, peak strains are mainly between 30 October-17 November (the pre-feed fault period).</p>
   </section>
 
   <section class="aud" id="findings">
     <h2>Findings</h2>
     <figure class="chart" id="p1">
-      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 1</span> <span>Crowding has predicatble patterns, and supply is rigid</span></h3>
+      <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 1</span> <span>Crowding has predictable patterns, and supply is rigid</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Crowding rises sharply around 08:45, eases around midday and rises again more gradually in the evening. On Fridays and weekends, the peak is later and lower. Supply is more rigid and almost uniformly distributed! Use the daily toggle to look at separately daily lines.</p>
+        <p class="prose" data-wc="prose">Crowding rises sharply around 08:45, eases around midday and rises again more gradually in the evening. On Fridays and weekends, the peak is later and lower. Supply is more rigid and almost uniformly distributed! Use the daily toggle to look at separate daily lines.</p>
       </div>
       <div class="plot" data-chart="p1"></div>
     </figure>
@@ -88,7 +88,7 @@
     <figure class="chart" id="p3">
       <h3 class="ptitle" data-wc="chart"><span class="badge nowords">Plot 3</span> <span>Most stations are ‘Commuter’ or ‘All-Day’ stations, few are ‘Tourist’</span></h3>
       <div class="finding">
-        <p class="prose" data-wc="prose">Classifying stations based their crowding patterns. These groups offer a starting point for checking when stations need staff.</p>
+        <p class="prose" data-wc="prose">Classifying stations based on their crowding patterns. These groups offer a starting point for checking when stations need staff.</p>
       </div>
       <div class="plot" data-chart="p3"></div>
     </figure>
@@ -132,9 +132,9 @@
 
   <section class="text" id="conclusions">
     <h2>Conclusions</h2>
-    <p class="prose" data-wc="prose">TfL could use these network-level crowding and station-level profiles to identify where to allocate train supply and staffing interventions effectively. They can also track the consequences of crowding and supply shocks and how long they persistent and where. The longer this project keeps running, the more reliable and powerful these estimations become.</p>
-    <p class="prose" data-wc="prose">Some limitations are worth mentioning and they guide policy interpretation and also future analysis directions. ‘Crowding’ tracks Wi-Fi activity in stations, not how full trains are; ‘supply’ counts trains, not capacity; non-reporting and mis-reporting stations are potentially not random; and anlaysis does not include the Elizabeth and Overground lines. The current short observation period, loss of peak-time readings after 18 November, and aforementioned limitations limit how far these findings can be generalised.</p>
-    <p class="prose" data-wc="prose">TfL (assumably) has the internal data that would allow the exact ideas to be explored further interally.  Additionally, for the fellow econometricians out there, there is also an interesting follow-up question of reverse causality… do disruptions precede crowding, or vice versa, or mutually reinforcing?</p>
+    <p class="prose" data-wc="prose">TfL could use these network-level crowding and station-level profiles to identify where to allocate train supply and staffing interventions effectively. They can also track the consequences of crowding and supply shocks and how long they persist and where. The longer this project keeps running, the more reliable and powerful these estimations become.</p>
+    <p class="prose" data-wc="prose">Some limitations are worth mentioning and they guide policy interpretation and also future analysis directions. ‘Crowding’ tracks Wi-Fi activity in stations, not how full trains are; ‘supply’ counts trains, not capacity; non-reporting and mis-reporting stations are potentially not random; and analysis does not include the Elizabeth and Overground lines. The current short observation period, loss of peak-time readings after 18 November, and aforementioned limitations limit how far these findings can be generalised.</p>
+    <p class="prose" data-wc="prose">TfL (presumably) has the internal data that would allow the exact ideas to be explored further internally.  Additionally, for the fellow econometricians out there, there is also an interesting follow-up question of reverse causality… do disruptions precede crowding, or vice versa, or mutually reinforcing?</p>
     <p class="wordcount nowords">Word count: 799</p>
   </section>
 </main>

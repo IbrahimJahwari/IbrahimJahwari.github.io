@@ -18,22 +18,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -116,10 +118,10 @@
               "Apprentice"
             ],
             "range": [
-              "#2F6DB5",
-              "#7FA6D6",
-              "#D2601A",
-              "#8E3A93",
+              "#0019A8",
+              "#6F8FE6",
+              "#DC241F",
+              "#9B0056",
               "#8A909C"
             ]
           },
@@ -217,10 +219,10 @@
               "Apprentice"
             ],
             "range": [
-              "#2F6DB5",
-              "#7FA6D6",
-              "#D2601A",
-              "#8E3A93",
+              "#0019A8",
+              "#6F8FE6",
+              "#DC241F",
+              "#9B0056",
               "#8A909C"
             ]
           },
@@ -267,13 +269,77 @@
         {
           "calculate": "'Age ' + datum.nlw_age + '+'",
           "as": "lab"
+        },
+        {
+          "filter": "datum.year == 2019"
         }
       ],
       "mark": {
         "type": "text",
         "dy": -11,
         "fontSize": 10,
-        "color": "#2F6DB5"
+        "color": "#0019A8",
+        "align": "left",
+        "dx": -3
+      },
+      "encoding": {
+        "y": {
+          "field": "rate_gbp",
+          "type": "quantitative",
+          "axis": {
+            "labelExpr": "'£' + datum.label",
+            "values": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "labelOverlap": false
+          },
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              14
+            ]
+          }
+        },
+        "text": {
+          "field": "lab"
+        },
+        "opacity": {
+          "condition": {
+            "test": "band_pick == 'All' || band_pick == 'National Living Wage'",
+            "value": 1
+          },
+          "value": 0
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.band == 'National Living Wage' && (datum.year == 2019 || datum.year == 2021 || datum.year == 2024)"
+        },
+        {
+          "calculate": "'Age ' + datum.nlw_age + '+'",
+          "as": "lab"
+        },
+        {
+          "filter": "datum.year != 2019"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -12,
+        "fontSize": 10,
+        "color": "#0019A8",
+        "align": "center",
+        "dx": -8
       },
       "encoding": {
         "y": {

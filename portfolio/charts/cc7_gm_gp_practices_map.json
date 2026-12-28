@@ -4,7 +4,8 @@
   "title": {
     "text": "Greater Manchester: GP practices",
     "subtitle": [
-      "Each circle is a practice, sized by registered patients. Sources: NHS England, postcodes.io, ONS boundaries",
+      "Each circle is a practice, sized by registered patients.",
+      "Sources: NHS England, postcodes.io, ONS boundaries",
       ""
     ]
   },
@@ -16,22 +17,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -77,7 +80,7 @@
       ],
       "mark": {
         "type": "geoshape",
-        "fill": "#EEEFF2",
+        "fill": "#EEF0F4",
         "stroke": "white",
         "strokeWidth": 1.5
       },
@@ -150,10 +153,10 @@
           }
         },
         "color": {
-          "value": "#2F6DB5"
+          "value": "#0019A8"
         },
         "opacity": {
-          "value": 0.65
+          "value": 0.5
         },
         "tooltip": [
           {
@@ -211,7 +214,59 @@
         "type": "text",
         "fontSize": 10,
         "fontWeight": 700,
-        "color": "#5B6272",
+        "color": "white",
+        "dy": -12,
+        "stroke": "white",
+        "strokeWidth": 3.5,
+        "strokeJoin": "round",
+        "opacity": 0.85
+      },
+      "encoding": {
+        "longitude": {
+          "field": "properties.LONG",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "properties.LAT",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.LAD21NM"
+        }
+      }
+    },
+    {
+      "data": {
+        "format": {
+          "type": "json",
+          "property": "features"
+        },
+        "url": "portfolio/data/cc7_gm_boroughs.geojson"
+      },
+      "transform": [
+        {
+          "filter": {
+            "field": "properties.LAD21CD",
+            "oneOf": [
+              "E08000001",
+              "E08000002",
+              "E08000003",
+              "E08000004",
+              "E08000005",
+              "E08000006",
+              "E08000007",
+              "E08000008",
+              "E08000009",
+              "E08000010"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": 700,
+        "color": "#1A1F36",
         "dy": -12
       },
       "encoding": {

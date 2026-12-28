@@ -4,7 +4,8 @@
   "title": {
     "text": "Wales: Welsh speakers by local authority, 2021",
     "subtitle": [
-      "% of residents aged 3+ able to speak Welsh. Source: Census 2021 (ONS and Welsh Government)",
+      "% of residents aged 3+ able to speak Welsh.",
+      "Source: Census 2021 (ONS and Welsh Government)",
       ""
     ]
   },
@@ -18,22 +19,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -92,10 +95,13 @@
       "type": "quantitative",
       "title": "%",
       "scale": {
-        "scheme": "greens",
         "domain": [
           0,
           70
+        ],
+        "range": [
+          "#E3E7F7",
+          "#0019A8"
         ]
       },
       "legend": {
@@ -138,7 +144,7 @@
       "condition": {
         "param": "la",
         "empty": false,
-        "value": "#1E2330"
+        "value": "#1A1F36"
       },
       "value": "white"
     }

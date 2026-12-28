@@ -4,7 +4,8 @@
   "title": {
     "text": "UK gas: home production, demand and a scenario to 2036",
     "subtitle": [
-      "Terawatt-hours. Solid: actual. Dashed: scenario set with the sliders. Source: Energy Institute, via Our World in Data",
+      "Terawatt-hours. Solid: actual. Dashed: scenario set with the sliders.",
+      "Source: Energy Institute, via Our World in Data",
       ""
     ]
   },
@@ -18,22 +19,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -100,7 +103,7 @@
       ],
       "mark": {
         "type": "area",
-        "color": "#D2601A",
+        "color": "#DC241F",
         "opacity": 0.13
       },
       "encoding": {
@@ -177,7 +180,7 @@
               "UK consumption"
             ],
             "range": [
-              "#D2601A",
+              "#DC241F",
               "#8A909C"
             ]
           },
@@ -242,7 +245,7 @@
       ],
       "mark": {
         "type": "area",
-        "color": "#D2601A",
+        "color": "#DC241F",
         "opacity": 0.07
       },
       "encoding": {
@@ -349,7 +352,7 @@
               "pcons"
             ],
             "range": [
-              "#D2601A",
+              "#DC241F",
               "#8A909C"
             ]
           },
@@ -410,28 +413,16 @@
       "mark": {
         "type": "text",
         "align": "right",
-        "dx": -2,
         "fontSize": 11,
         "fontWeight": 700,
-        "color": "#1E2330"
+        "color": "#1A1F36"
       },
       "encoding": {
         "x": {
           "field": "pyear"
         },
         "y": {
-          "field": "mid",
-          "type": "quantitative",
-          "scale": {
-            "domain": [
-              0,
-              1200
-            ]
-          },
-          "axis": {
-            "format": ",.0f",
-            "tickCount": 5
-          }
+          "value": 10
         },
         "text": {
           "field": "lab"

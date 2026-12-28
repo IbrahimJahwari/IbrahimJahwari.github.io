@@ -16,22 +16,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -170,9 +172,9 @@
         "color": {
           "condition": {
             "test": "datum.picked",
-            "value": "#D2601A"
+            "value": "#DC241F"
           },
-          "value": "#2F6DB5"
+          "value": "#0019A8"
         },
         "opacity": {
           "condition": {
@@ -225,7 +227,7 @@
         "dy": -10,
         "fontSize": 12,
         "fontWeight": 700,
-        "color": "#D2601A"
+        "color": "#DC241F"
       },
       "encoding": {
         "text": {

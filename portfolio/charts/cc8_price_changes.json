@@ -1,11 +1,11 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-  "description": "Distribution of week-on-week supermarket price changes in the AutoCPI data",
+  "description": "Distribution of year-on-year price changes for the same item at the same venue",
   "title": {
-    "text": "When supermarket prices move, how far do they move?",
+    "text": "How much do menu prices change in a year?",
     "subtitle": [
-      "Week-on-week price changes across all products, share of product-weeks in each 2-point band. Changes beyond ±40% are grouped at the ends.",
-      "Source: AutoCPI daily prices, my calculations",
+      "Same item at the same London venue, a year apart, 2018 to July 2026. Share of all matched prices in each 5-point band.",
+      "Source: LSE Growth Lab, AutoCPI (menu photos)",
       ""
     ]
   },
@@ -17,22 +17,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -59,21 +61,19 @@
           "field": "bin_start",
           "bin": {
             "binned": true,
-            "step": 2
+            "step": 5
           },
           "type": "quantitative",
-          "title": "Price change on the week (%)",
+          "title": "Price change on a year earlier",
           "axis": {
             "values": [
-              -40,
-              -30,
-              -20,
-              -10,
+              -50,
+              -25,
               0,
-              10,
-              20,
-              30,
-              40
+              25,
+              50,
+              75,
+              100
             ],
             "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'"
           }
@@ -86,15 +86,15 @@
           "type": "quantitative",
           "title": null,
           "axis": {
-            "format": ".1%"
+            "format": ".2~%"
           }
         },
         "color": {
           "condition": {
             "test": "datum.bin_start < 0",
-            "value": "#2F6DB5"
+            "value": "#0019A8"
           },
-          "value": "#D2601A"
+          "value": "#DC241F"
         },
         "tooltip": [
           {
@@ -107,7 +107,7 @@
           },
           {
             "field": "share",
-            "title": "Share of product-weeks",
+            "title": "Share of matches",
             "format": ".2%"
           }
         ]
@@ -125,19 +125,19 @@
           ]
         },
         {
-          "calculate": "'No change in ' + format(datum.u, '.0%') + ' of product-weeks (not shown)'",
+          "calculate": "'No change in ' + format(datum.u, '.0%') + ' of matches (not shown)'",
           "as": "t"
         }
       ],
       "mark": {
         "type": "text",
         "align": "left",
-        "baseline": "top",
-        "x": 4,
-        "y": 2,
+        "baseline": "bottom",
+        "x": 0,
+        "y": -6,
         "fontSize": 12,
         "fontWeight": 700,
-        "color": "#1E2330"
+        "color": "#1A1F36"
       },
       "encoding": {
         "text": {
@@ -150,11 +150,11 @@
         "values": [
           {
             "t": "Cuts",
-            "x": -20
+            "x": -30
           },
           {
             "t": "Rises",
-            "x": 20
+            "x": 60
           }
         ]
       },
@@ -176,9 +176,9 @@
         "color": {
           "condition": {
             "test": "datum.x < 0",
-            "value": "#2F6DB5"
+            "value": "#0019A8"
           },
-          "value": "#D2601A"
+          "value": "#DC241F"
         }
       }
     }

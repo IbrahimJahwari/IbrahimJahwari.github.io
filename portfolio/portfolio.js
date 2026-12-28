@@ -9,8 +9,8 @@ const C = "portfolio/charts/", D = "portfolio/data/", N = "portfolio/notebooks/"
 
 const charts = [
   // CC1 hosting: two charts from the course chart library
-  { id: "chart1", spec: C + "cc1_global_debt.json", data: [D + "cc1_global_debt.csv"] },
-  { id: "chart2", spec: C + "cc1_beach_litter.json", data: [D + "cc1_beach_litter.csv"] },
+  { id: "chart1", spec: C + "cc1_global_debt.json", data: [D + "cc1_global_debt.csv"], ownTitle: true },
+  { id: "chart2", spec: C + "cc1_beach_litter.json", data: [D + "cc1_beach_litter.csv"], ownTitle: true },
   // CC2 building
   { id: "chart3", spec: C + "cc2_uk_power_mix.json", data: [D + "cc2_uk_power_mix.csv"] },
   { id: "chart4", spec: C + "cc2_g7_low_carbon.json", data: [D + "cc2_g7_low_carbon.csv"] },
@@ -18,17 +18,17 @@ const charts = [
   { id: "chart5", spec: C + "cc3_oil_gas_production.json", data: [D + "cc3_uk_oil_gas.csv"] },
   { id: "chart6", spec: C + "cc3_gas_gap.json", data: [D + "cc3_uk_oil_gas.csv"] },
   // CC4 replication
-  { id: "chart7", spec: C + "cc4_ons_replica.json", data: [D + "cc4_cpi_d7g7.csv"] },
-  { id: "chart8", spec: C + "cc4_improved.json", data: [D + "cc4_cpi_d7g7.csv"] },
+  { id: "chart7", spec: C + "cc4_ons_replica.json", data: [D + "cc4_cpi_d7g7.csv"], ownTitle: true },
+  { id: "chart8", spec: C + "cc4_improved.json", data: [D + "cc4_cpi_d7g7.csv"], ownTitle: true },
   // CC5 API (live) and scraper
   { id: "chart9", spec: C + "cc5_api_carbon_generation.json", data: [], live: "https://api.carbonintensity.org.uk/generation" },
   { id: "chart10", spec: C + "cc5_scraper_min_wage.json", data: [D + "cc5_minimum_wage_tidy.csv"], notebook: N + "cc5_scraper_minimum_wage.ipynb" },
   // CC7 maps
   { id: "chart17", spec: C + "cc7_gm_gp_practices_map.json", data: [D + "cc7_gm_gp_practices.csv", D + "cc7_gm_boroughs.geojson"], notebook: N + "cc7_gm_gp_practices.ipynb", needsRun: true },
   { id: "chart18", spec: C + "cc7_wales_choropleth.json", data: [D + "cc7_wales_boundaries.geojson", D + "cc7_wales_welsh_speakers.csv"] },
-  // CC8 big data (AutoCPI): the data files are written by the notebook
-  { id: "chart19", spec: C + "cc8_category_index.json", data: [D + "cc8_category_index.csv"], notebook: N + "cc8_autocpi_big_data.ipynb", needsRun: true },
-  { id: "chart20", spec: C + "cc8_price_changes.json", data: [D + "cc8_price_changes.csv"], notebook: N + "cc8_autocpi_big_data.ipynb", needsRun: true },
+  // CC8 big data (AutoCPI menu prices)
+  { id: "chart19", spec: C + "cc8_category_index.json", data: [D + "cc8_category_index.csv"], notebook: N + "cc8_autocpi_big_data.ipynb" },
+  { id: "chart20", spec: C + "cc8_price_changes.json", data: [D + "cc8_price_changes.csv"], notebook: N + "cc8_autocpi_big_data.ipynb" },
   // CC9 interactive
   { id: "chart21", spec: C + "cc9_bubble_year_slider.json", data: [D + "cc9_co2_gdp_by_year.csv"], notebook: N + "cc9_cc10_owid_data.ipynb" },
   { id: "chart22", spec: C + "cc9_unemployment_brush.json", data: [D + "cc9_unemployment_long.csv"], notebook: N + "cc9_ons_unemployment_download.ipynb" },
@@ -46,6 +46,22 @@ function narrowTo(spec, maxWidth) {
   (spec.vconcat || []).forEach(view => narrowTo(view, maxWidth));
   return spec;
 }
+
+// As on the project page, a chart's title sits beside its badge as a heading, so take it out of the drawing.
+// The spec file keeps its title, for the Vega editor.
+function useHeading(spec, el) {
+  if (!spec.title) return;
+  const figure = el.closest("figure");
+  figure.querySelector(".ptitle span:last-child").textContent = spec.title.text;
+  figure.querySelector(".sub").textContent = [].concat(spec.title.subtitle || []).filter(Boolean).join(" ");
+  delete spec.title;
+}
+
+// Vega measures text as it draws, so give the web fonts a moment to arrive first
+const fontsReady = Promise.race([
+  Promise.all(["17px 'Hammersmith One'", "12px 'Atkinson Hyperlegible'"].map(f => document.fonts.load(f))),
+  new Promise(done => setTimeout(done, 2500))
+]).catch(() => {});
 
 // Links under each chart: the spec and data on GitHub, the notebook in Colab, and the spec itself.
 function addMeta(chart) {
@@ -71,7 +87,7 @@ function addMeta(chart) {
 }
 
 // Vega draws an empty chart if a data file is missing, so check first where that can happen:
-// the AutoCPI files (made by running the CC8 notebook) and the live API.
+// a file its notebook has not made yet, and the live API.
 function checkData(chart) {
   if (chart.needsRun) return fetch(chart.data[0], { method: "HEAD" }).then(r => r.ok);
   if (chart.live) return fetch(chart.live).then(r => r.ok).catch(() => false);
@@ -92,10 +108,12 @@ charts.forEach(chart => {
 });
 
 function embed(chart, el) {
-  fetch(chart.spec)
-    .then(r => r.json())
-    .then(spec => vegaEmbed("#" + chart.id, narrowTo(spec, el.clientWidth - AXIS_AND_LEGEND_ROOM),
-                            { renderer: "svg", actions: { export: true, source: false, compiled: false, editor: true } }))
+  Promise.all([fetch(chart.spec).then(r => r.json()), fontsReady])
+    .then(([spec]) => {
+      if (!chart.ownTitle) useHeading(spec, el);
+      return vegaEmbed("#" + chart.id, narrowTo(spec, el.clientWidth - AXIS_AND_LEGEND_ROOM),
+                       { renderer: "svg", actions: { export: true, source: false, compiled: false, editor: true } });
+    })
     .catch(err => {
       el.innerHTML = `<p class="missing">This chart could not load (${err.message}). Check that <code>${chart.spec}</code> and its data are in the repository.</p>`;
     });

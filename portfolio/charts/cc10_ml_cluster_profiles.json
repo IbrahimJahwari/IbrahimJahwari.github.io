@@ -16,22 +16,24 @@
     "font": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif",
     "title": {
       "anchor": "start",
-      "fontSize": 15,
-      "color": "#1E2330",
+      "fontSize": 17,
+      "color": "#1A1F36",
       "subtitleColor": "#5B6272",
       "subtitleFontSize": 11,
       "subtitleFontStyle": "italic",
       "subtitlePadding": 4,
       "offset": 12,
-      "fontWeight": 700
+      "fontWeight": "normal",
+      "font": "Hammersmith One, Gill Sans, Trebuchet MS, sans-serif",
+      "subtitleFont": "Atkinson Hyperlegible, system-ui, -apple-system, Segoe UI, sans-serif"
     },
     "axis": {
       "labelColor": "#5B6272",
       "titleColor": "#5B6272",
       "titleFontWeight": "normal",
       "gridColor": "#E2E4E9",
-      "domainColor": "#B9BDC6",
-      "tickColor": "#B9BDC6",
+      "domainColor": "#B6BAC5",
+      "tickColor": "#B6BAC5",
       "labelFontSize": 11,
       "titleFontSize": 11
     },
@@ -79,9 +81,9 @@
         "Coal and gas",
         "Gas-dominated",
         "Oil-dominated",
-        "Mixed: gas, nuclear, hydro",
+        "Mixed: hydro, wind, nuclear",
         "Hydro-dominated",
-        "Wind and other renewables"
+        "Hydro and other renewables"
       ],
       "title": null,
       "axis": {
@@ -102,10 +104,13 @@
           "field": "share",
           "type": "quantitative",
           "scale": {
-            "scheme": "blues",
             "domain": [
               0,
               80
+            ],
+            "range": [
+              "#EEF0F4",
+              "#0019A8"
             ]
           },
           "legend": null
@@ -140,7 +145,7 @@
             "test": "datum.share > 45",
             "value": "white"
           },
-          "value": "#1E2330"
+          "value": "#1A1F36"
         }
       }
     }

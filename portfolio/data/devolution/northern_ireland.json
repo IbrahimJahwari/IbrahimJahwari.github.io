@@ -1,0 +1,439 @@
+{
+ "source": "ONS Annual Population Survey, via Nomis",
+ "variable": "% of economically inactive long-term sick",
+ "api_call": "https://www.nomisweb.co.uk/api/v01/dataset/NM_17_5.data.csv?geography=2092957702&variable=1496&measures=20599&date=latestMINUS71-latest&select=date,date_name,geography_name,variable_name,obs_value",
+ "data": [
+  {
+   "date": "2008-09-15",
+   "period": "Oct 2007-Sep 2008",
+   "area": "Northern Ireland",
+   "value": 29.7
+  },
+  {
+   "date": "2008-12-15",
+   "period": "Jan 2008-Dec 2008",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2009-03-15",
+   "period": "Apr 2008-Mar 2009",
+   "area": "Northern Ireland",
+   "value": 29.8
+  },
+  {
+   "date": "2009-06-15",
+   "period": "Jul 2008-Jun 2009",
+   "area": "Northern Ireland",
+   "value": 29.9
+  },
+  {
+   "date": "2009-09-15",
+   "period": "Oct 2008-Sep 2009",
+   "area": "Northern Ireland",
+   "value": 30.6
+  },
+  {
+   "date": "2009-12-15",
+   "period": "Jan 2009-Dec 2009",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2010-03-15",
+   "period": "Apr 2009-Mar 2010",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2010-06-15",
+   "period": "Jul 2009-Jun 2010",
+   "area": "Northern Ireland",
+   "value": 30.0
+  },
+  {
+   "date": "2010-09-15",
+   "period": "Oct 2009-Sep 2010",
+   "area": "Northern Ireland",
+   "value": 29.4
+  },
+  {
+   "date": "2010-12-15",
+   "period": "Jan 2010-Dec 2010",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2011-03-15",
+   "period": "Apr 2010-Mar 2011",
+   "area": "Northern Ireland",
+   "value": 27.8
+  },
+  {
+   "date": "2011-06-15",
+   "period": "Jul 2010-Jun 2011",
+   "area": "Northern Ireland",
+   "value": 29.1
+  },
+  {
+   "date": "2011-09-15",
+   "period": "Oct 2010-Sep 2011",
+   "area": "Northern Ireland",
+   "value": 29.5
+  },
+  {
+   "date": "2011-12-15",
+   "period": "Jan 2011-Dec 2011",
+   "area": "Northern Ireland",
+   "value": 30.2
+  },
+  {
+   "date": "2012-03-15",
+   "period": "Apr 2011-Mar 2012",
+   "area": "Northern Ireland",
+   "value": 29.0
+  },
+  {
+   "date": "2012-06-15",
+   "period": "Jul 2011-Jun 2012",
+   "area": "Northern Ireland",
+   "value": 28.4
+  },
+  {
+   "date": "2012-09-15",
+   "period": "Oct 2011-Sep 2012",
+   "area": "Northern Ireland",
+   "value": 27.9
+  },
+  {
+   "date": "2012-12-15",
+   "period": "Jan 2012-Dec 2012",
+   "area": "Northern Ireland",
+   "value": 26.3
+  },
+  {
+   "date": "2013-03-15",
+   "period": "Apr 2012-Mar 2013",
+   "area": "Northern Ireland",
+   "value": 26.8
+  },
+  {
+   "date": "2013-06-15",
+   "period": "Jul 2012-Jun 2013",
+   "area": "Northern Ireland",
+   "value": 26.1
+  },
+  {
+   "date": "2013-09-15",
+   "period": "Oct 2012-Sep 2013",
+   "area": "Northern Ireland",
+   "value": 25.2
+  },
+  {
+   "date": "2013-12-15",
+   "period": "Jan 2013-Dec 2013",
+   "area": "Northern Ireland",
+   "value": 25.8
+  },
+  {
+   "date": "2014-03-15",
+   "period": "Apr 2013-Mar 2014",
+   "area": "Northern Ireland",
+   "value": 26.9
+  },
+  {
+   "date": "2014-06-15",
+   "period": "Jul 2013-Jun 2014",
+   "area": "Northern Ireland",
+   "value": 27.7
+  },
+  {
+   "date": "2014-09-15",
+   "period": "Oct 2013-Sep 2014",
+   "area": "Northern Ireland",
+   "value": 28.2
+  },
+  {
+   "date": "2014-12-15",
+   "period": "Jan 2014-Dec 2014",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2015-03-15",
+   "period": "Apr 2014-Mar 2015",
+   "area": "Northern Ireland",
+   "value": 29.9
+  },
+  {
+   "date": "2015-06-15",
+   "period": "Jul 2014-Jun 2015",
+   "area": "Northern Ireland",
+   "value": 30.1
+  },
+  {
+   "date": "2015-09-15",
+   "period": "Oct 2014-Sep 2015",
+   "area": "Northern Ireland",
+   "value": 30.5
+  },
+  {
+   "date": "2015-12-15",
+   "period": "Jan 2015-Dec 2015",
+   "area": "Northern Ireland",
+   "value": 31.0
+  },
+  {
+   "date": "2016-03-15",
+   "period": "Apr 2015-Mar 2016",
+   "area": "Northern Ireland",
+   "value": 31.2
+  },
+  {
+   "date": "2016-06-15",
+   "period": "Jul 2015-Jun 2016",
+   "area": "Northern Ireland",
+   "value": 30.3
+  },
+  {
+   "date": "2016-09-15",
+   "period": "Oct 2015-Sep 2016",
+   "area": "Northern Ireland",
+   "value": 30.2
+  },
+  {
+   "date": "2016-12-15",
+   "period": "Jan 2016-Dec 2016",
+   "area": "Northern Ireland",
+   "value": 30.9
+  },
+  {
+   "date": "2017-03-15",
+   "period": "Apr 2016-Mar 2017",
+   "area": "Northern Ireland",
+   "value": 30.4
+  },
+  {
+   "date": "2017-06-15",
+   "period": "Jul 2016-Jun 2017",
+   "area": "Northern Ireland",
+   "value": 30.9
+  },
+  {
+   "date": "2017-09-15",
+   "period": "Oct 2016-Sep 2017",
+   "area": "Northern Ireland",
+   "value": 29.9
+  },
+  {
+   "date": "2017-12-15",
+   "period": "Jan 2017-Dec 2017",
+   "area": "Northern Ireland",
+   "value": 29.6
+  },
+  {
+   "date": "2018-03-15",
+   "period": "Apr 2017-Mar 2018",
+   "area": "Northern Ireland",
+   "value": 29.3
+  },
+  {
+   "date": "2018-06-15",
+   "period": "Jul 2017-Jun 2018",
+   "area": "Northern Ireland",
+   "value": 29.9
+  },
+  {
+   "date": "2018-09-15",
+   "period": "Oct 2017-Sep 2018",
+   "area": "Northern Ireland",
+   "value": 29.4
+  },
+  {
+   "date": "2018-12-15",
+   "period": "Jan 2018-Dec 2018",
+   "area": "Northern Ireland",
+   "value": 28.6
+  },
+  {
+   "date": "2019-03-15",
+   "period": "Apr 2018-Mar 2019",
+   "area": "Northern Ireland",
+   "value": 28.5
+  },
+  {
+   "date": "2019-06-15",
+   "period": "Jul 2018-Jun 2019",
+   "area": "Northern Ireland",
+   "value": 30.0
+  },
+  {
+   "date": "2019-09-15",
+   "period": "Oct 2018-Sep 2019",
+   "area": "Northern Ireland",
+   "value": 31.6
+  },
+  {
+   "date": "2019-12-15",
+   "period": "Jan 2019-Dec 2019",
+   "area": "Northern Ireland",
+   "value": 33.1
+  },
+  {
+   "date": "2020-03-15",
+   "period": "Apr 2019-Mar 2020",
+   "area": "Northern Ireland",
+   "value": 33.2
+  },
+  {
+   "date": "2020-06-15",
+   "period": "Jul 2019-Jun 2020",
+   "area": "Northern Ireland",
+   "value": 33.4
+  },
+  {
+   "date": "2020-09-15",
+   "period": "Oct 2019-Sep 2020",
+   "area": "Northern Ireland",
+   "value": 35.3
+  },
+  {
+   "date": "2020-12-15",
+   "period": "Jan 2020-Dec 2020",
+   "area": "Northern Ireland",
+   "value": 35.4
+  },
+  {
+   "date": "2021-03-15",
+   "period": "Apr 2020-Mar 2021",
+   "area": "Northern Ireland",
+   "value": 35.4
+  },
+  {
+   "date": "2021-06-15",
+   "period": "Jul 2020-Jun 2021",
+   "area": "Northern Ireland",
+   "value": 32.9
+  },
+  {
+   "date": "2021-09-15",
+   "period": "Oct 2020-Sep 2021",
+   "area": "Northern Ireland",
+   "value": 30.7
+  },
+  {
+   "date": "2021-12-15",
+   "period": "Jan 2021-Dec 2021",
+   "area": "Northern Ireland",
+   "value": 30.7
+  },
+  {
+   "date": "2022-03-15",
+   "period": "Apr 2021-Mar 2022",
+   "area": "Northern Ireland",
+   "value": 31.3
+  },
+  {
+   "date": "2022-06-15",
+   "period": "Jul 2021-Jun 2022",
+   "area": "Northern Ireland",
+   "value": 33.2
+  },
+  {
+   "date": "2022-09-15",
+   "period": "Oct 2021-Sep 2022",
+   "area": "Northern Ireland",
+   "value": 34.2
+  },
+  {
+   "date": "2022-12-15",
+   "period": "Jan 2022-Dec 2022",
+   "area": "Northern Ireland",
+   "value": 35.4
+  },
+  {
+   "date": "2023-03-15",
+   "period": "Apr 2022-Mar 2023",
+   "area": "Northern Ireland",
+   "value": 35.2
+  },
+  {
+   "date": "2023-06-15",
+   "period": "Jul 2022-Jun 2023",
+   "area": "Northern Ireland",
+   "value": 35.7
+  },
+  {
+   "date": "2023-09-15",
+   "period": "Oct 2022-Sep 2023",
+   "area": "Northern Ireland",
+   "value": 37.9
+  },
+  {
+   "date": "2023-12-15",
+   "period": "Jan 2023-Dec 2023",
+   "area": "Northern Ireland",
+   "value": 37.8
+  },
+  {
+   "date": "2024-03-15",
+   "period": "Apr 2023-Mar 2024",
+   "area": "Northern Ireland",
+   "value": 37.4
+  },
+  {
+   "date": "2024-06-15",
+   "period": "Jul 2023-Jun 2024",
+   "area": "Northern Ireland",
+   "value": 37.8
+  },
+  {
+   "date": "2024-09-15",
+   "period": "Oct 2023-Sep 2024",
+   "area": "Northern Ireland",
+   "value": 36.6
+  },
+  {
+   "date": "2024-12-15",
+   "period": "Jan 2024-Dec 2024",
+   "area": "Northern Ireland",
+   "value": 36.1
+  },
+  {
+   "date": "2025-03-15",
+   "period": "Apr 2024-Mar 2025",
+   "area": "Northern Ireland",
+   "value": 36.2
+  },
+  {
+   "date": "2025-06-15",
+   "period": "Jul 2024-Jun 2025",
+   "area": "Northern Ireland",
+   "value": 36.3
+  },
+  {
+   "date": "2025-09-15",
+   "period": "Oct 2024-Sep 2025",
+   "area": "Northern Ireland",
+   "value": 35.9
+  },
+  {
+   "date": "2025-12-15",
+   "period": "Jan 2025-Dec 2025",
+   "area": "Northern Ireland",
+   "value": 36.3
+  },
+  {
+   "date": "2026-03-15",
+   "period": "Apr 2025-Mar 2026",
+   "area": "Northern Ireland",
+   "value": 37.3
+  },
+  {
+   "date": "2026-06-15",
+   "period": "Jul 2025-Jun 2026",
+   "area": "Northern Ireland",
+   "value": 35.5
+  }
+ ]
+}
