@@ -1,13 +1,13 @@
 {
- "generated_utc": "2026-12-28T06:32:40Z",
- "latest_run_utc": "2026-12-28T06:32:00Z",
- "latest_observation_utc": "2026-12-28T06:26:00.000Z",
- "runs_today": 29,
+ "generated_utc": "2026-12-28T06:47:33Z",
+ "latest_run_utc": "2026-12-28T06:47:00Z",
+ "latest_observation_utc": "2026-12-28T06:41:00.000Z",
+ "runs_today": 30,
  "stations_total": 272,
- "stations_with_data": 249,
- "zero_readings_set_aside": 3,
+ "stations_with_data": 248,
+ "zero_readings_set_aside": 4,
  "feed_glitch": false,
- "median_crowding": 0.023,
+ "median_crowding": 0.027,
  "lines_not_good_service": [
   "district",
   "elizabeth",
@@ -17,6 +17,6 @@
   "suffragette",
   "waterloo-city"
  ],
- "stations_with_lift_out": 12,
+ "stations_with_lift_out": 11,
  "failed_source_calls_today": 0
 }
