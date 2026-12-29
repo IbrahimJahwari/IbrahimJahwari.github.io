@@ -1,21 +1,20 @@
 {
- "generated_utc": "2026-12-29T19:32:42Z",
- "latest_run_utc": "2026-12-29T19:32:00Z",
- "latest_observation_utc": "2026-12-29T19:26:00.000Z",
- "runs_today": 82,
+ "generated_utc": "2026-12-29T19:48:05Z",
+ "latest_run_utc": "2026-12-29T19:47:00Z",
+ "latest_observation_utc": "2026-12-29T19:41:00.000Z",
+ "runs_today": 83,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.123,
+ "median_crowding": 0.116,
  "lines_not_good_service": [
   "central",
   "district",
   "elizabeth",
   "hammersmith-city",
   "piccadilly",
-  "suffragette",
-  "victoria"
+  "suffragette"
  ],
  "stations_with_lift_out": 10,
  "failed_source_calls_today": 0
