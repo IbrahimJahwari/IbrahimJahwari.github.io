@@ -1,16 +1,15 @@
 {
- "generated_utc": "2026-12-30T21:03:08Z",
- "latest_run_utc": "2026-12-30T21:02:00Z",
- "latest_observation_utc": "2026-12-30T20:56:00.000Z",
- "runs_today": 88,
+ "generated_utc": "2026-12-30T21:17:32Z",
+ "latest_run_utc": "2026-12-30T21:17:00Z",
+ "latest_observation_utc": "2026-12-30T21:11:00.000Z",
+ "runs_today": 89,
  "stations_total": 272,
- "stations_with_data": 252,
- "zero_readings_set_aside": 0,
+ "stations_with_data": 251,
+ "zero_readings_set_aside": 1,
  "feed_glitch": false,
- "median_crowding": 0.085,
+ "median_crowding": 0.081,
  "lines_not_good_service": [
   "bakerloo",
-  "district",
   "elizabeth",
   "piccadilly"
  ],
