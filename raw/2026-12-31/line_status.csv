@@ -193,3 +193,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2026-12-31T02:02:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
 2026-12-31T02:02:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service will resume later this morning.
 2026-12-31T02:02:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,bakerloo,tube,0,20,Service Closed,Bakerloo Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,central,tube,0,20,Service Closed,Central Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,circle,tube,0,20,Service Closed,Circle Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,district,tube,0,20,Service Closed,District Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,dlr,dlr,0,20,Service Closed,Docklands Light Railway: Service will resume later this morning.
+2026-12-31T02:17:00Z,elizabeth,elizabeth-line,0,5,Part Closure,"ELIZABETH LINE: From Sunday 27 December until Sunday 3 January, no service between Stratford and Romford. The limited services to/from Liverpool Street National Rail station will also not operate - all Elizabeth line trains will run from the Elizabeth line station at Liverpool Street. There will also be no GREATER ANGLIA services between Liverpool Street and Shenfield. Replacement bus service C operates between Stratford City Bus Station (for Stratford and Maryland) and Romford via Forest Gate (Romford Road), Manor Park (Romford Road), Ilford, Seven Kings, Goodmayes (High Road) and Chadwell Heath (Wangey Road). GREATER ANGLIA also operate connecting non-stop replacement bus services between Newbury Park (for Central line) and Shenfield / Ingatestone."
+2026-12-31T02:17:00Z,elizabeth,elizabeth-line,1,20,Service Closed,Service will resume later this morning. There will be no service between West Drayton and Slough and between Stratford and Romford due to planned engineering work.
+2026-12-31T02:17:00Z,hammersmith-city,tube,0,20,Service Closed,Hammersmith and City Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,jubilee,tube,0,20,Service Closed,Jubilee Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,liberty,overground,0,20,Service Closed,Liberty Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,lioness,overground,0,20,Service Closed,Lioness Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,metropolitan,tube,0,20,Service Closed,Metropolitan Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,mildmay,overground,0,20,Service Closed,Mildmay Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,northern,tube,0,20,Service Closed,Northern Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,piccadilly,tube,0,5,Part Closure,"PICCADILLY LINE: Boxing Day, 26 December to Sunday 3 January, no service between Rayners Lane and Uxbridge due to our amended Christmas timetable. Please use METROPOLITAN LINE services instead."
+2026-12-31T02:17:00Z,piccadilly,tube,1,20,Service Closed,Piccadilly Line: Service will resume later this morning. There will be no service between Rayners Lane and Uxbridge due to planned engineering work.
+2026-12-31T02:17:00Z,suffragette,overground,0,20,Service Closed,Suffragette Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,tram,tram,0,20,Service Closed,London Tramlink: Service will resume later this morning.
+2026-12-31T02:17:00Z,victoria,tube,0,20,Service Closed,Victoria Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,waterloo-city,tube,0,20,Service Closed,Waterloo and City Line: Service will resume at 06:00.
+2026-12-31T02:17:00Z,weaver,overground,0,20,Service Closed,Weaver Line: Service will resume later this morning.
+2026-12-31T02:17:00Z,windrush,overground,0,20,Service Closed,Windrush Line: Service will resume later this morning.
