@@ -22,7 +22,7 @@ naptan,name,hub_code,lat,lon,lines,lifts,has_typical
 940GZZLUBLR,Blackhorse Road,HUBBHO,51.586919,-0.04115,victoria,0,True
 940GZZLUBMY,Bermondsey,,51.49775,-0.063993,jubilee,1,True
 940GZZLUBND,Bond Street,HUBBDS,51.514304,-0.149723,central;jubilee,1,True
-940GZZLUBNK,Bank,HUBBAN,51.51225,-0.087792,central;northern;waterloo-city,5,True
+940GZZLUBNK,Bank,HUBBAN,51.513356,-0.088899,central;northern;waterloo-city,5,True
 940GZZLUBOR,Borough,,51.501199,-0.09337,northern,2,True
 940GZZLUBOS,Boston Manor,,51.495635,-0.324939,piccadilly,0,True
 940GZZLUBSC,Barons Court,,51.490311,-0.213427,district;piccadilly,0,True
