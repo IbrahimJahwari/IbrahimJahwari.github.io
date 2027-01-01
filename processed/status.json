@@ -1,16 +1,17 @@
 {
- "generated_utc": "2027-01-01T12:32:44Z",
- "latest_run_utc": "2027-01-01T12:32:00Z",
- "latest_observation_utc": "2027-01-01T12:26:00.000Z",
- "runs_today": 53,
+ "generated_utc": "2027-01-01T12:47:27Z",
+ "latest_run_utc": "2027-01-01T12:47:00Z",
+ "latest_observation_utc": "2027-01-01T12:41:00.000Z",
+ "runs_today": 54,
  "stations_total": 272,
  "stations_with_data": 252,
  "zero_readings_set_aside": 0,
  "feed_glitch": false,
- "median_crowding": 0.067,
+ "median_crowding": 0.07,
  "lines_not_good_service": [
   "bakerloo",
   "elizabeth",
+  "jubilee",
   "mildmay",
   "piccadilly",
   "waterloo-city"
