@@ -1004,3 +1004,25 @@ run_utc,line_id,mode,status_index,severity,description,reason
 2027-01-01T10:32:00Z,waterloo-city,tube,1,4,Planned Closure,"Waterloo & City line: service operates 0600 until 0030, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays. Services finish at around 2320 Christmas Eve. The line does not run from Christmas Day, 25 December to Monday 28 December, or on New Years Eve and New Years Day."
 2027-01-01T10:32:00Z,weaver,overground,0,10,Good Service,
 2027-01-01T10:32:00Z,windrush,overground,0,10,Good Service,
+2027-01-01T10:47:00Z,bakerloo,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,central,tube,0,9,Minor Delays,Central Line: Minor delays due to an earlier faulty train at North Acton.
+2027-01-01T10:47:00Z,circle,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,district,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,dlr,dlr,0,10,Good Service,
+2027-01-01T10:47:00Z,elizabeth,elizabeth-line,0,5,Part Closure,"ELIZABETH LINE: Thursday 31 December, New Years Day 1 January and Saturday 2 January, no service between West Drayton and Reading. Use GWR services between Slough and Reading. There will also be no GWR services between Paddington and Slough / Greenford, with some long distance services diverted to/from Euston, not serving Reading. Replacement buses operate."
+2027-01-01T10:47:00Z,elizabeth,elizabeth-line,1,5,Part Closure,"ELIZABETH LINE: From Sunday 27 December until Sunday 3 January, no service between Stratford and Romford. The limited services to/from Liverpool Street National Rail station will also not operate - all Elizabeth line trains will run from the Elizabeth line station at Liverpool Street. There will also be no GREATER ANGLIA services between Liverpool Street and Shenfield. Replacement bus service C operates between Stratford City Bus Station (for Stratford and Maryland) and Romford via Forest Gate (Romford Road), Manor Park (Romford Road), Ilford, Seven Kings, Goodmayes (High Road) and Chadwell Heath (Wangey Road). GREATER ANGLIA also operate connecting non-stop replacement bus services between Newbury Park (for Central line) and Shenfield / Ingatestone."
+2027-01-01T10:47:00Z,hammersmith-city,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,jubilee,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,liberty,overground,0,2,Suspended,Liberty Line: No service due to train cancellations.
+2027-01-01T10:47:00Z,lioness,overground,0,10,Good Service,
+2027-01-01T10:47:00Z,metropolitan,tube,0,9,Minor Delays,Metropolitan Line: Minor delays between Moor Park and Watford due to train cancellations. GOOD SERVICE on the rest of the line.
+2027-01-01T10:47:00Z,mildmay,overground,0,9,Minor Delays,Mildmay Line: Minor delays due to train cancellations.
+2027-01-01T10:47:00Z,northern,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,piccadilly,tube,0,5,Part Closure,"PICCADILLY LINE: Boxing Day, 26 December to Sunday 3 January, no service between Rayners Lane and Uxbridge due to our amended Christmas timetable. Please use METROPOLITAN LINE services instead."
+2027-01-01T10:47:00Z,suffragette,overground,0,10,Good Service,
+2027-01-01T10:47:00Z,tram,tram,0,10,Good Service,
+2027-01-01T10:47:00Z,victoria,tube,0,10,Good Service,
+2027-01-01T10:47:00Z,waterloo-city,tube,0,4,Planned Closure,"WATERLOO & CITY LINE: Thursday 31 December to Sunday 3 January, no service on the line."
+2027-01-01T10:47:00Z,waterloo-city,tube,1,4,Planned Closure,"Waterloo & City line: service operates 0600 until 0030, Monday to Friday only. There is no service on Saturdays, Sundays and on bank/public holidays. Services finish at around 2320 Christmas Eve. The line does not run from Christmas Day, 25 December to Monday 28 December, or on New Years Eve and New Years Day."
+2027-01-01T10:47:00Z,weaver,overground,0,10,Good Service,
+2027-01-01T10:47:00Z,windrush,overground,0,10,Good Service,
